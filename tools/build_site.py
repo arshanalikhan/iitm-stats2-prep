@@ -114,7 +114,13 @@ def main():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Distressed&text=SARANDA&display=swap">
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <link rel="stylesheet" href="{css_url}">
-<script>try {{ var t0 = localStorage.getItem("s2prep-theme"); if (t0 === "light" || t0 === "dark") document.documentElement.setAttribute("data-theme", t0); var z0 = {{ s: 0.9, m: 1, l: 1.12, xl: 1.25 }}[localStorage.getItem("s2prep-size")]; if (z0) document.documentElement.style.setProperty("--reading-scale", z0); }} catch (e) {{}}</script>
+<script>try {{ var d = document.documentElement, t0 = localStorage.getItem("s2prep-theme"); if (t0 === "light" || t0 === "dark") d.setAttribute("data-theme", t0);
+var rd = function (k) {{ try {{ return JSON.parse(localStorage.getItem(k)); }} catch (e) {{ return null; }} }}, own = rd("s2prep-reading"), sv = own || rd("gate-reading") || {{}};
+var F = {{ hyper: 1, serif: 1, system: 1 }}, Z = {{ xs: 1, s: 1, m: 1, l: 1, xl: 1 }}, f = F[sv.font] ? sv.font : "hyper", z = Z[sv.size] ? sv.size : "m";
+if (!own) {{ var s0 = localStorage.getItem("s2prep-size"); if (Z[s0]) z = s0; }}
+d.setAttribute("data-font", f); d.setAttribute("data-size", z); d.setAttribute("data-spacing", sv.spacing === "wide" ? "wide" : "normal");
+if (f === "serif") {{ var l = document.createElement("link"); l.id = "font-literata"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&display=swap"; document.head.appendChild(l); }}
+}} catch (e) {{}}</script>
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/contrib/auto-render.min.js" onload="window.s2MathReady && window.s2MathReady()"></script>
 </head>

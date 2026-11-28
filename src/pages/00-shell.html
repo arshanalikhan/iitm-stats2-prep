@@ -1,34 +1,71 @@
+<a class="skip" href="#main" id="skipLink">Skip to content</a>
 <button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-<aside class="sidebar" aria-label="Pages">
-  <a class="brand" href="#home" aria-label="Home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-bg"/><path d="M6 24c3 0 4-12 10-12s7 12 10 12" fill="none" stroke-width="2.6" stroke-linecap="round" class="brand-curve"/><path d="M6 25.5h20" stroke-width="1.6" stroke-linecap="round" class="brand-curve"/></svg><span>Stats 2 Prep<small>IITM BS · MA1004 · Quiz 1</small></span></a>
-  <nav class="side-nav">
-      <a href="#home" data-page="home"><i data-lucide="layout-dashboard"></i><span>Home</span></a>
-      <a href="#notes" data-page="notes"><i data-lucide="book-open"></i><span>Week notes</span></a>
-      <a href="#ga" data-page="ga"><i data-lucide="clipboard-check"></i><span>Graded assignments</span></a>
-      <a href="#formulas" data-page="formulas"><i data-lucide="sigma"></i><span>Formula sheet</span></a>
-      <a href="#worked" data-page="worked"><i data-lucide="calculator"></i><span>Worked examples</span></a>
-      <a href="#patterns" data-page="patterns"><i data-lucide="repeat"></i><span>Past quiz patterns</span></a>
-      <a href="#practice" data-page="practice"><i data-lucide="list-checks"></i><span>Practice</span></a>
-      <a href="#drills" data-page="drills"><i data-lucide="dices"></i><span>Number drills</span></a>
-      <a href="#mock" data-page="mock"><i data-lucide="timer"></i><span>Mock quizzes</span></a>
-      <a href="#traps" data-page="traps"><i data-lucide="triangle-alert"></i><span>Traps</span></a>
-      <a href="#resources" data-page="resources"><i data-lucide="library"></i><span>Resources</span></a>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Stats 2 prep, home"><img class="brand-mark" src="assets/saranda-emblem.png" alt="" width="30" height="30"><span class="brand-text">Stats 2 <b>Quiz 2</b></span></a>
+  <p class="topbar-title" id="topTitle">Home</p>
+  <div class="search" role="search">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search notes, formulas, drills, patterns" autocomplete="off" spellcheck="false" aria-label="Search the site" aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list" role="combobox">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <button class="icon-btn searchbtn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="focusbtn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode: hide the menus and time your study"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Focus</span></button>
+  <button class="sizebtn" id="readBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="readPanel" aria-label="Reading settings" title="Reading settings: font, size, spacing">Aa</button>
+  <button class="themebtn" type="button" aria-label="Switch color theme"></button>
+  <div class="read-panel" id="readPanel" role="dialog" aria-label="Reading settings" hidden></div>
+  <div class="focus-chip" id="focusChip" hidden><span class="focus-time" id="focusTime">0 min</span><button type="button" class="focus-exit" id="focusExit">Exit focus</button></div>
+  <div class="read-progress" id="readProgress" aria-hidden="true"><i></i></div>
+</header>
+
+<aside class="sidebar" aria-label="Site">
+  <nav class="side-nav" aria-label="Pages">
+    <div class="nav-sec">
+      <p class="nav-title">Start here</p>
+      <a class="nav-link" href="#home" data-page="home">Home</a>
+      <a class="nav-link" href="#plan" data-anchor="plan">One week to Quiz 2</a>
+      <a class="nav-link" href="#formulas" data-page="formulas">Formula sheet</a>
+      <a class="nav-link" href="#traps" data-page="traps">Last-minute traps</a>
+    </div>
+    <div class="nav-sec">
+      <p class="nav-title">Week notes</p>
+      <a class="nav-link nav-week" href="#w0" data-week="w0"><span class="nav-rank">0</span><span>Stats 1 recap</span></a>
+      <a class="nav-link nav-week" href="#w1" data-week="w1"><span class="nav-rank">1</span><span>Joint, marginal, conditional</span></a>
+      <a class="nav-link nav-week" href="#w2" data-week="w2"><span class="nav-rank">2</span><span>Independence, functions</span></a>
+      <a class="nav-link nav-week" href="#w3" data-week="w3"><span class="nav-rank">3</span><span>Expectation, variance, bounds</span></a>
+      <a class="nav-link nav-week" href="#w4" data-week="w4"><span class="nav-rank">4</span><span>Continuous variables</span></a>
+      <a class="nav-link nav-week q2" href="#w5" data-week="w5"><span class="nav-rank">5</span><span>g(X), expectations, mixed</span></a>
+      <a class="nav-link nav-week q2" href="#w6" data-week="w6"><span class="nav-rank">6</span><span>Joint densities</span></a>
+      <a class="nav-link nav-week q2" href="#w7" data-week="w7"><span class="nav-rank">7</span><span>Samples, sums, weak law</span></a>
+      <a class="nav-link nav-week q2" href="#w8" data-week="w8"><span class="nav-rank">8</span><span>MGFs and the CLT</span></a>
+    </div>
+    <div class="nav-sec">
+      <p class="nav-title">Practice</p>
+      <a class="nav-link" href="#practice" data-page="practice">Practice questions</a>
+      <a class="nav-link" href="#drills" data-page="drills">Number drills</a>
+      <a class="nav-link" href="#mock" data-page="mock">Mock quizzes <span class="nav-badge">Timed</span></a>
+      <a class="nav-link" href="#worked" data-page="worked">Worked examples</a>
+    </div>
+    <div class="nav-sec">
+      <p class="nav-title">Analysis and answers</p>
+      <a class="nav-link" href="#patterns" data-page="patterns">Past quiz patterns</a>
+      <a class="nav-link" href="#ga" data-page="ga">Graded assignments</a>
+    </div>
+    <div class="nav-sec">
+      <p class="nav-title">More</p>
+      <a class="nav-link" href="#resources" data-page="resources">Resources</a>
+      <a class="nav-link" href="#about" data-anchor="about">About and share</a>
+    </div>
   </nav>
   <div class="side-foot">
     <div class="side-count"><b id="sidecd">7</b><span id="sidecdl">days to Quiz 2</span></div>
     <a class="side-star" href="https://github.com/arshanalikhan/iitm-stats2-prep" target="_blank" rel="noopener"><i data-lucide="star"></i><span>Star on GitHub</span><b class="starcount" hidden></b></a>
-    <a class="side-by" href="#about"><img class="house-av" src="assets/saranda-emblem.png" alt="" width="34" height="34"><span><b>A Saranda House initiative</b><br>Built by Arshan Ali Khan</span></a>
-    <div class="side-tools"><button class="sizebtn" type="button" aria-label="Text size"></button><button class="themebtn" type="button" aria-label="Switch color theme"></button></div>
+    <a class="side-by" href="#about"><img class="house-av" src="assets/saranda-emblem.png" alt="" width="30" height="30"><span><b>A Saranda House initiative</b><br>Built by Arshan Ali Khan</span></a>
   </div>
 </aside>
 
-<header class="topbar">
-  <a class="brand" href="#home" aria-label="Home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-bg"/><path d="M6 24c3 0 4-12 10-12s7 12 10 12" fill="none" stroke-width="2.6" stroke-linecap="round" class="brand-curve"/><path d="M6 25.5h20" stroke-width="1.6" stroke-linecap="round" class="brand-curve"/></svg></a>
-  <p class="topbar-title" id="topTitle">Home</p>
-  <button class="sizebtn" type="button" aria-label="Text size"></button>
-  <button class="themebtn" type="button" aria-label="Switch color theme"></button>
-</header>
+<aside class="toc" id="toc" aria-label="On this page"></aside>
 
 <nav class="bottombar" aria-label="Pages">
   <a href="#home" data-page="home"><i data-lucide="layout-dashboard"></i><span>Home</span></a>
@@ -45,11 +82,11 @@
       <a href="#ga" data-page="ga"><i data-lucide="clipboard-check"></i><span><b>Graded assignments</b><small>Answers after each deadline, with practice twins</small></span></a>
       <a href="#formulas" data-page="formulas"><i data-lucide="sigma"></i><span><b>Formula sheet</b><small>Every formula for Weeks 1–8, plus what the exam gives you</small></span></a>
       <a href="#worked" data-page="worked"><i data-lucide="calculator"></i><span><b>Worked examples</b><small>Step-by-step solutions in the quiz style</small></span></a>
-      <a href="#patterns" data-page="patterns"><i data-lucide="repeat"></i><span><b>Past quiz patterns</b><small>13 past papers analysed, with a prediction</small></span></a>
+      <a href="#patterns" data-page="patterns"><i data-lucide="repeat"></i><span><b>Past quiz patterns</b><small>Every past Quiz 1 and Quiz 2 analysed, with a prediction</small></span></a>
       <a href="#traps" data-page="traps"><i data-lucide="triangle-alert"></i><span><b>Traps</b><small>Read on quiz morning</small></span></a>
       <a href="#resources" data-page="resources"><i data-lucide="library"></i><span><b>Resources</b><small>Lectures, slides, Seek links</small></span></a>
       <a href="#about" data-page="about"><i data-lucide="heart-handshake"></i><span><b>About &amp; share</b><small>Who made this, star it, share it</small></span></a>
   </div>
 </div>
 
-<main>
+<main id="main">

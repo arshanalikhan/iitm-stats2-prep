@@ -620,7 +620,7 @@ const GA = [
       {
         q: "13", mk: 1, p: "X1", topic: "Choose a to minimise an expected cost",
         idea: R`Write $E[f(X)]$ as a function of $a$ and set its derivative to 0.`,
-        work: R`$E[f(X)]=\frac1{100}\left[\int_0^a2(a-x)dx+\int_a^{100}(x-a)dx\right]=\frac1{100}\left[a^2+\frac{(100-a)^2}2\right]$. Derivative: $2a-(100-a)=0$, so $a=\frac{100}3$.`,
+        work: R`$E[f(X)]=\frac1{100}\left[\int_0^a2(a-x)dx+\int_a^{100}(x-a)dx\right]$ $=\frac1{100}\left[a^2+\frac{(100-a)^2}2\right]$. Derivative: $2a-(100-a)=0$, so $a=\frac{100}3$.`,
         ans: R`$33.33$ (Seek accepts 33.31 to 33.35)`,
         twin: { w: 5, t: "num", q: R`$X\sim\text{Uniform}[0,60]$ and $f(x)=3(a-x)$ for $x\le a$, $f(x)=x-a$ for $x\gt a$. Find the value of $a$ that minimises $E[f(X)]$.`, n: [15, 0.006], e: R`$E[f(X)]=\frac1{60}\left[\frac32a^2+\frac{(60-a)^2}2\right]$; derivative $3a-(60-a)=0$, so $a=15$.` }
       },

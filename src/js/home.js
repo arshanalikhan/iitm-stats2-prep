@@ -4,7 +4,8 @@ function renderHome() {
   const done = QIDS.filter(id => store[id] && store[id].done), ok = done.filter(id => store[id].ok).length;
   const dstats = Object.values(dstate.stats || {}), mastered = DRILLS.filter(d => drillStats(d.id).best >= 3).length, dright = dstats.reduce((a, s) => a + s.right, 0);
   const bestMock = Object.values(best).reduce((m, b) => Math.max(m, b && typeof b.got === "number" ? b.got : -1), -1);
-  const wk = WEEK_IDS.filter(id => reviewed[id]).length, nextWeek = WEEK_IDS.find(id => !reviewed[id]);
+  // Quiz 2 order: Weeks 5-8 first, then the recap and Weeks 1-4
+  const wk = WEEK_IDS.filter(id => reviewed[id]).length, nextWeek = ["w5", "w6", "w7", "w8", "w0", "w1", "w2", "w3", "w4"].filter(id => WEEK_IDS.includes(id)).find(id => !reviewed[id]);
   const cards = [
     { icon: "calendar-check", href: "#" + (nextWeek || curWeek), label: "Weeks reviewed", v: wk + "/" + WEEK_IDS.length, sub: nextWeek ? "next up: " + weekLabel(nextWeek) : "all done", pct: wk / WEEK_IDS.length },
     { icon: "list-checks", href: "#practice", label: "Practice", v: done.length + "/" + QS.length, sub: done.length ? Math.round(ok * 100 / done.length) + "% correct so far" : "not started yet", pct: done.length / QS.length },
@@ -34,7 +35,7 @@ function renderHome() {
   const tf = document.getElementById("todayFocus");
   if (tf) { tf.hidden = cur < 0; if (cur >= 0) { tf.innerHTML = ""; tf.append(el("span", "tf-l", "This week"), el("span", "tf-v", dayCards[cur].querySelector("h3").textContent + " — see the plan")); } }
   const cta = document.getElementById("cta-notes");
-  if (cta) { const target = nextWeek || curWeek; cta.href = "#" + target; cta.textContent = wk === 0 && curWeek === "w1" ? "Start Week 5 notes" : "Continue: " + weekLabel(target); if (wk === 0 && curWeek === "w1") cta.href = "#w5"; }
+  if (cta) { const target = wk === 0 ? curWeek : (nextWeek || curWeek); cta.href = "#" + target; cta.textContent = wk === 0 && target === "w5" ? "Start Week 5 notes" : "Continue: " + weekLabel(target); }
   const kp = document.getElementById("kit-practice"); if (kp) kp.textContent = QS.length + " questions";
   const kd = document.getElementById("kit-drills"); if (kd) kd.textContent = DRILLS.length + " drills · endless problems";
   const kw = document.getElementById("kit-worked"); if (kw) kw.textContent = document.querySelectorAll("#worked .wx").length + " problems";
