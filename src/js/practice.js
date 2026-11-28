@@ -1,6 +1,6 @@
 /* ---------- Practice ---------- */
 let store = loadJSON(KEY, {});
-let filter = loadJSON(KEY + "-f", "1");
+let filter = loadJSON(KEY + "-f", "5");
 let reveal = false, order = QS.map((_, i) => i), qpage = 0;
 const QIDS = QS.map(qid);
 const PER_PAGE = 10;
@@ -16,7 +16,7 @@ function inSet(i) {
 function visible() { return order.filter(inSet); }
 function buildChips() {
   const box = document.getElementById("chips"); if (!box) return;
-  const defs = [["0", "W0 recap"], ["1", "Week 1"], ["2", "Week 2"], ["3", "Week 3"], ["4", "Week 4"], ["all", "All"], ["num", "Numeric only"], ["todo", "Not answered"], ["wrong", "Got wrong"]];
+  const defs = [["5", "Week 5"], ["6", "Week 6"], ["7", "Week 7"], ["8", "Week 8"], ["0", "W0 recap"], ["1", "Week 1"], ["2", "Week 2"], ["3", "Week 3"], ["4", "Week 4"], ["all", "All"], ["num", "Numeric only"], ["todo", "Not answered"], ["wrong", "Got wrong"]];
   box.innerHTML = "";
   defs.forEach(([id, label]) => {
     const n = QS.filter((_, i) => { const f = filter; filter = id; const r = inSet(i); filter = f; return r; }).length;

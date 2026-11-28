@@ -111,3 +111,5 @@
 footer .wrap{padding-block:28px;color:var(--muted);font-size:.86rem}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
 html{scroll-behavior:smooth}
+.papers-h{margin:22px 0 10px;font-size:1.05rem}
+.drillgroup{grid-column:1/-1;margin:10px 0 2px;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}

@@ -1,15 +1,26 @@
 <section id="patterns" class="page" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Every Stats 2 Quiz 1 since June 2022</p>
+      <p class="eyebrow" data-quiz="2">Every Stats 2 Quiz 2 since July 2022</p>
+      <p class="eyebrow" data-quiz="1" hidden>Every Stats 2 Quiz 1 since June 2022</p>
       <h2>Past quiz patterns</h2>
-      <p>I read and tagged every question from 13 Quiz 1 sittings (June 2022 to July 2026): 82 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a> plus the answer-keyed Feb and Jun 2026 papers on Seek. Duplicate sets were merged, leaving the distinct questions below. Each one was tagged with the pattern it tests. Nothing here copies a question; it counts them.</p>
+      <p data-quiz="2">I read and tagged every question from 12 Quiz 2 sittings (July 2022 to August 2026): 68 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a>, cross-checked against the answer-keyed Apr and Aug 2026 papers on Seek. Duplicate sets were merged, leaving the distinct questions below, each tagged with the pattern it tests. The December 2025 paper is not on quizpractice and is not counted yet. Nothing here copies a question; it counts them.</p>
+      <p data-quiz="1" hidden>I read and tagged every question from 13 Quiz 1 sittings (June 2022 to July 2026): 82 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a> plus the answer-keyed Feb and Jun 2026 papers on Seek. Duplicate sets were merged, leaving the distinct questions below. Each one was tagged with the pattern it tests. Nothing here copies a question; it counts them.</p>
     </div>
+    <div class="chips quizswitch" id="patQuiz" role="group" aria-label="Which quiz"></div>
 
     <div class="tiles" id="patTiles"></div>
 
     <h3>What the data says</h3>
-    <div class="insights">
+    <div class="insights" data-quiz="2">
+      <div class="insight"><b>Five patterns are in almost every paper</b><p>Sums and sample means of i.i.d. samples (12 of 12 sittings), the central limit theorem (11), Chebyshev for the sample mean (11), a uniform distribution on a region (10) and moment generating functions (10). Next come joint densities (9) and Bayes with a mixed discrete and continuous pair (8).</p></div>
+      <div class="insight"><b>Weeks 5–8 carry the paper</b><p>The syllabus is Weeks 1–8, but about 33 of the 40 marks come from Weeks 5–8. Weeks 1–4 add about 7, usually a function of two dice (Week 2) or a probability from a PDF (Week 4). Week 8 has only ever asked MGFs and the CLT: gamma, beta and chi-square have not appeared.</p></div>
+      <div class="insight"><b>Seek's own mock is a real past paper</b><p>"Mock For Quiz 2" on the May 2026 term's Seek page is the August 2025 Quiz 2, question for question. Do it, but don't treat a good score there as a prediction.</p></div>
+      <div class="insight"><b>Setups come back with new numbers</b><p>Two groups with normal scores and "this person scored 60, which group?" (2022, 2023, 2026); a data file of 400 or 500 bits with error probability 0.1 and the CLT (2022, 2023); a dart with PDF kx(1 − x) or kx(1 − x²) (2023, 2025); uniform on a quarter disc (2025, 2026); |X − Y| or |7 − X − Y| for two dice (2022, 2023, 2024).</p></div>
+      <div class="insight"><b>A fill-in-the-blanks set since April 2026</b><p>A worked solution with blanks A–E (0.5 or 1 mark each, about 3 marks): type the option number. So far: the marginal of a uniform quarter disc, and the smallest sample size from the CLT.</p></div>
+      <div class="insight"><b>Traps the papers keep setting</b><p>"Bits without error" means p = 0.9, not 0.1. Chebyshev for X̄ uses σ²/n, not σ². For a sum use mean nμ and SD σ√n. Var(X̄₁ − X̄₂) adds the variances. The marginal of a triangle or a disc is not uniform even though the joint is.</p></div>
+    </div>
+    <div class="insights" data-quiz="1" hidden>
       <div class="insight"><b>Six patterns are in almost every paper</b><p>Normalising a PDF (12 of 13 sittings), expectation from a PMF (12), max/min of i.i.d. variables (11), a probability from a PDF or CDF (11), variance (11) and Chebyshev (11). Master these six and you have roughly half the paper.</p></div>
       <div class="insight"><b>Seek's own mock is a real past paper</b><p>"Mock For Quiz 1" on the Jun 2026 Seek page (visible to students of that term) is the Oct 2023 Quiz 1, question for question, and "Mock for Week 1 and 2" is mostly the Jun 2022 paper. Do both, but don't treat a good score there as a prediction.</p></div>
       <div class="insight"><b>Setups come back with new numbers</b><p>Exact repeats across sittings: none. Same setup, new numbers: often. Formula joint PMFs like (2x + y)/27, the "book store" pair of Poissons, U = XY from three coin tosses, a PDF drawn as a graph with α and β, and "roll a die, then toss that many coins" each appeared in two or more sittings.</p></div>
@@ -19,7 +30,7 @@
     </div>
 
     <h3>Marks by week in each paper</h3>
-    <p class="muted-p">Marks per week, scaled to a 40-mark paper (the Oct 2022 sitting had two different papers and is averaged). Hover a bar for exact values.</p>
+    <p class="muted-p">Marks per week, scaled to a 40-mark paper (older papers had 35 marks). Hover a bar for exact values.</p>
     <div class="weekchart" id="weekChart"></div>
 
     <h3>Pattern heatmap</h3>
@@ -27,7 +38,8 @@
     <div class="chips" id="patFilter"></div>
     <div class="heatwrap"><table class="heat" id="heat"></table></div>
 
-    <h3>The likely Quiz 1 on 15 Nov 2026</h3>
+    <h3 data-quiz="2">The likely Quiz 2 on 5 Dec 2026</h3>
+    <h3 data-quiz="1" hidden>The likely Quiz 1 (15 Nov 2026)</h3>
     <p class="muted-p">A blueprint built from the chances above, with each week's marks matching the usual split. Take it as a timed paper from Mock quizzes ("Predicted paper"): every question is a fresh drill of that pattern.</p>
     <div class="blueprint" id="blueprint"></div>
     <p><a class="btn primary" href="#mock">Take the predicted paper →</a></p>

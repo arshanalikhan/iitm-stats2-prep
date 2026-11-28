@@ -1,19 +1,22 @@
-"""Turn the hand tags of past Quiz 1 questions into src/data/patterns-data.js.
-Usage: python tools/analysis/qp_stats.py
-Inputs: raw/qp/items.json (from qp_sheets.py) and raw/qp/tags.tsv (k <TAB> code <TAB> note, one line per distinct question).
-Output: PAT = { sittings, papers, distinct, patterns: [{c, w, name, desc, trap, drill, m: {date: marks}, n}] , weeks: {date: {week: marks}} }
+"""Turn the hand tags of past quiz questions into the pattern statistics the site shows.
+Usage: python tools/analysis/qp_stats.py [1|2]          (quiz number, default 1)
+Inputs: raw/qp{,2}/items.json (from qp_sheets.py) and raw/qp{,2}/tags.tsv (k <TAB> code <TAB> note, one line per
+distinct question; code DUP marks a near-duplicate the image check missed, FB a fill-in-the-blank set).
+Output: src/data/patterns-data.js (PAT, Quiz 1) or src/data/patterns2-data.js (PAT2, Quiz 2):
+  { sittings, papers, distinct, fb, patterns: [{c, w, name, desc, trap, drill, m: {date: marks}, n}], weeks: {date: {week: marks}} }
 Only counts and my own pattern descriptions are published; no question text."""
-import collections, json, os
+import collections, json, os, sys
 
+QUIZ = sys.argv[1] if len(sys.argv) > 1 else "1"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-QP = os.path.join(ROOT, "raw", "qp")
+QP = os.path.join(ROOT, "raw", "qp" if QUIZ == "1" else "qp" + QUIZ)
 items = json.load(open(os.path.join(QP, "items.json"), encoding="utf-8"))
-tags = {}
+tags, notes = {}, {}
 for line in open(os.path.join(QP, "tags.tsv"), encoding="utf-8"):
     k, c, note = line.rstrip("\n").split("\t")
-    tags[int(k)] = c
-# fill-in-the-blank sets: count them under the topic they test
-FB_TOPIC = {572: "J1", 681: "M1", 710: "P2"}
+    tags[int(k)], notes[int(k)] = c, note
+# fill-in-the-blank sets: count them under the topic they test (key = first item of the set)
+FB_TOPIC = {"1": {572: "J1", 681: "M1", 710: "P2"}, "2": {575: "U1", 592: "L1"}}[QUIZ]
 
 CAT = {
     "J1": (1, "Probability from a joint table", "Read event, marginal or conditional probabilities off a joint PMF table; often fill missing cells from given marginals first.", "Divide by the probability of the condition, not of the event.", "jointcond"),
@@ -38,37 +41,101 @@ CAT = {
     "D1": (4, "Discrete CDF", "Read PMF values from a CDF, or fill unknowns in a PMF/CDF pair.", "P(X = a) is the jump of F at a.", "discretecdf"),
     "P1": (4, "Normalising a PDF", "Find k, c or an end point a so that a PDF integrates to 1 (polynomial, piecewise, exponential, triangle from a graph).", "Set the area to 1, not the height.", "pdfk"),
     "P2": (4, "Probability from a PDF or CDF", "Interval or conditional probability from a PDF/CDF; pick the PDF that matches a CDF.", "P(A | B) with A inside B is P(A)/P(B).", "pdfprob"),
-    "P3": (4, "Uniform, exponential, normal", "Exponential tails, memorylessness and percentiles; uniform conditionals.", "Mean 50 means λ = 1/50.", "named"),
+    "P3": (4, "Uniform, exponential, normal", "Exponential tails, memorylessness and percentiles; uniform conditionals; normal probabilities through F_Z.", "Mean 50 means λ = 1/50.", "named"),
     "P5": (4, "Mean or variance of a continuous variable", "E[X] or Var(X) by integrating x f(x) (rare in Quiz 1).", "Var = E[X²] − (E[X])².", "pdfk"),
-    "W0": (0, "Week 0 distributions", "Geometric range, PMF or tail.", "Geometric starts at 1: P(X > k) = (1 − p)^k.", "maxmin"),
+    "W0": (0, "Week 0 distributions", "Geometric range, PMF or tail; a PMF with an unknown constant.", "Geometric starts at 1: P(X > k) = (1 − p)^k.", "maxmin"),
 }
+# Weeks 5-8 patterns (Quiz 2). Quiz 2 also tests Weeks 1-4, using the codes above.
+CAT2 = {
+    "T1": (5, "PDF or CDF of g(X)", "Density or CDF of aX + b, X², √X, 1/X, −log X or a capped X, for a uniform, exponential or polynomial X; pick the matching formula.", "Find the range of Y first; for a decreasing g, P(Y ≤ y) = P(X ≥ g⁻¹(y)).", "transform"),
+    "X1": (5, "Mean and variance of a continuous variable", "E[X], Var(X) or E[g(X)] by integrating against the PDF (polynomial, piecewise, uniform), often right after finding k.", "Var = E[X²] − (E[X])²; E[g(X)] = ∫ g(x) f(x) dx, not g(E[X]).", "contexp"),
+    "H1": (5, "Mixed discrete and continuous (Bayes with densities)", "X picks a group (Bernoulli or uniform on {1, 2}); Y given X is normal, exponential or uniform. Find the density of Y, or P(X = x | Y = y).", "The marginal is Σ p(x) f(y | x); in Bayes the √(2π) factors cancel but different σ's do not.", "mixbayes"),
+    "K1": (6, "Joint density: constant and region probability", "Find k so a joint PDF integrates to 1 (cxy, x + cy², c(x + y), e^−(ax+by)), then P(X < Y), P(X + Y < 1) or a rectangle probability.", "Draw the region; on a triangle the inner limits depend on the outer variable.", "jointk"),
+    "K2": (6, "Marginal density", "f_X(x) = ∫ f(x, y) dy from a joint PDF on a square or triangle; read exponential parameters off a factorised PDF.", "Integrate over y only where f(x, y) > 0; the answer is a function of x with its own range.", "jointk"),
+    "K3": (6, "Independence of continuous variables", "Decide independence from a joint PDF or a uniform region; a PDF that factorises on a rectangle means independent.", "A triangle or disc region is never independent, even if the formula factorises.", "jointk"),
+    "K4": (6, "Conditional density", "f_{X|Y}(x | y) = f(x, y)/f_Y(y), then P(X < a | Y = y), from a polynomial joint PDF.", "Fix y first, then the conditional range in x may shrink (e.g. 0 < x < 1 − y).", "condpdf"),
+    "U1": (6, "Uniform on a region", "(X, Y) uniform on a rectangle, triangle, staircase or quarter disc: joint density 1/area, marginals, conditionals and region probabilities by areas.", "P(A) = area(A ∩ D)/area(D); the marginal of a triangle or disc is not uniform.", "uniregion"),
+    "S1": (7, "Sums and sample means of i.i.d. samples", "E and Var of X̄, of a sum, of a linear combination such as 3X₁ − 2X₂ + X₃, of X̄₁ − X̄₂; how Var(X̄) = σ²/n changes with n.", "Var adds with squared coefficients and never subtracts: Var(X₁ − X₂) = 2σ².", "samplemean"),
+    "S2": (7, "Empirical distribution of a sample", "Empirical PMF, sample mean and distribution mean from a small data set.", "The sample mean uses the data; the distribution mean uses the model.", "samplemean"),
+    "S3": (7, "Distribution of a sum", "Name the distribution of a count or sum (Binomial(n, p) for successes, a normal for a linear combination of independent normals) and use it.", "Count what the question counts: 'without error' means p = 0.9, not 0.1.", "normsum"),
+    "S4": (7, "Chebyshev and the weak law for the sample mean", "Bound P(|X̄ − μ| ≥ c) ≤ σ²/(nc²), a lower bound for P(|X̄ − μ| < c), or the smallest n for a target probability.", "Use Var(X̄) = σ²/n, not σ²; round n up.", "chebyn"),
+    "G1": (8, "Moment generating functions", "MGF of a PMF, PMF from an MGF, moments from M(λ), MGF of a sum (product of MGFs) or of X̄ (M(λ/n)ⁿ); recognise a normal MGF.", "M_{X+Y} = M_X M_Y only for independent variables; for aX + b it is e^{bλ} M_X(aλ).", "mgf"),
+    "L1": (8, "Central limit theorem", "Approximate a sum, mean, count or proportion by a normal; P(sum > a), P(a < X̄ < b), or solve for a or n from a given probability.", "Sum: mean nμ, variance nσ²; mean: μ and σ²/n. Standardise before using F_Z.", "clt"),
+}
+if QUIZ == "2":
+    CAT = {**CAT, **CAT2}
 
 dates = sorted({it["date"] for it in items})
 marks = collections.defaultdict(lambda: collections.defaultdict(float))
 weeks = collections.defaultdict(lambda: collections.defaultdict(float))
 fb_dates = set()
-cur_fb = None
-for it in items:
-    if it["dup_of"] is not None:
-        continue
-    c = tags[it["k"]]
-    if c == "FB":
-        fb_dates.add(it["date"])
-        if it["k"] in FB_TOPIC:
-            cur_fb = FB_TOPIC[it["k"]]
-        c = cur_fb
-    marks[c][it["date"]] += it["marks"]
-    weeks[it["date"]][CAT[c][0]] += it["marks"]
+if QUIZ == "1":
+    # Quiz 1 (published Oct 2026): each distinct question counts once, in the first sitting it appeared in.
+    cur_fb = None
+    for it in items:
+        if it["dup_of"] is not None:
+            continue
+        c = tags[it["k"]]
+        if c == "FB":
+            fb_dates.add(it["date"])
+            if it["k"] in FB_TOPIC:
+                cur_fb = FB_TOPIC[it["k"]]
+            c = cur_fb
+        marks[c][it["date"]] += it["marks"]
+        weeks[it["date"]][CAT[c][0]] += it["marks"]
+else:
+    # Each sitting is counted from its own paper sets: a question repeated in a later sitting (same hash or same
+    # content) counts there too, under the tag of its first appearance. Fill-in blanks take the topic of their
+    # sitting's fill-in set. The site scales every sitting to 40 marks.
+    raw = json.load(open(os.path.join(QP, f"stats2-quizpractice-q{QUIZ}.json"), encoding="utf-8"))
+    order = sorted(raw["papers"], key=lambda p: (p["date"], p["name"] or ""))
+    hash_k, seen = {}, set()
+    for p in order:  # same enumeration as qp_sheets.py, so k matches items.json
+        for q in sorted(p["questions"], key=lambda q: q["question_number"] or 0):
+            if float(q["total_mark"] or 0) <= 0 or q["hash"] in seen:
+                continue
+            seen.add(q["hash"]); hash_k[q["hash"]] = len(hash_k)
+            assert items[hash_k[q["hash"]]]["id"] == q["id"], "items.json is out of date: rerun qp_sheets.py"
+    dup_to = {k: int(notes[k].split("#")[1].split()[0]) for k, c in tags.items() if c == "DUP"}
+    fb_topic = {items[k]["date"]: t for k, t in FB_TOPIC.items()}
+    per = collections.defaultdict(dict)
+    for p in order:
+        for q in p["questions"]:
+            mk = float(q["total_mark"] or 0)
+            if mk <= 0:
+                continue
+            k = hash_k[q["hash"]]
+            r = items[k]["dup_of"] if items[k]["dup_of"] is not None else k
+            r = dup_to.get(r, r)
+            per[p["date"]][r] = max(per[p["date"]].get(r, 0), mk)
+    for d, reps in per.items():
+        for r, mk in reps.items():
+            c = tags[r]
+            if c == "FB":
+                fb_dates.add(d)
+                c = fb_topic[d]
+            marks[c][d] += mk
+            weeks[d][CAT[c][0]] += mk
 
 pats = []
 for c, (w, name, desc, trap, drill) in CAT.items():
     m = {d: marks[c][d] for d in dates if marks[c].get(d)}
+    if QUIZ == "2" and not m:
+        continue
     pats.append({"c": c, "w": w, "name": name, "desc": desc, "trap": trap, "drill": drill, "m": m, "n": len(m)})
 pats.sort(key=lambda p: (-p["n"], -sum(p["m"].values())))
-out = {"sittings": dates, "papers": len(json.load(open(os.path.join(QP, "stats2-quizpractice-q1.json"), encoding="utf-8"))["papers"]),
-       "distinct": sum(1 for it in items if it["dup_of"] is None), "fb": sorted(fb_dates),
+papers = len(json.load(open(os.path.join(QP, f"stats2-quizpractice-q{QUIZ}.json"), encoding="utf-8"))["papers"])
+out = {"sittings": dates, "papers": papers,
+       "distinct": sum(1 for it in items if it["dup_of"] is None and tags[it["k"]] != "DUP"), "fb": sorted(fb_dates),
        "patterns": pats, "weeks": {d: dict(weeks[d]) for d in dates}}
-js = "/* ---------- Past Quiz 1 pattern statistics ---------- */\n// Generated by tools/analysis/qp_stats.py from hand-tagged past papers (13 sittings, Jun 2022 to Jul 2026). Counts only.\nconst PAT = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
-open(os.path.join(ROOT, "src", "data", "patterns-data.js"), "w", encoding="utf-8").write(js)
+span = f"{len(dates)} sittings, {dates[0][:7]} to {dates[-1][:7]}"
+name, var, fname = (("Quiz 1", "PAT", "patterns-data.js") if QUIZ == "1" else (f"Quiz {QUIZ}", f"PAT{QUIZ}", f"patterns{QUIZ}-data.js"))
+js = (f"/* ---------- Past {name} pattern statistics ---------- */\n"
+      f"// Generated by tools/analysis/qp_stats.py {QUIZ} from hand-tagged past papers ({span}). Counts only.\n"
+      f"const {var} = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
+open(os.path.join(ROOT, "src", "data", fname), "w", encoding="utf-8").write(js)
 for p in pats:
-    print(f'{p["c"]:3} {p["n"]:2}/13  {sum(p["m"].values()):5.1f}  {p["name"]}')
+    print(f'{p["c"]:3} w{p["w"]} {p["n"]:2}/{len(dates)}  {sum(p["m"].values()):5.1f}  {p["name"]}')
+print("marks per sitting by week:")
+for d in dates:
+    print(" ", d, {w: round(v, 1) for w, v in sorted(weeks[d].items())}, "total", round(sum(weeks[d].values()), 1))

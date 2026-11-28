@@ -34,7 +34,7 @@ function renderHome() {
   const tf = document.getElementById("todayFocus");
   if (tf) { tf.hidden = cur < 0; if (cur >= 0) { tf.innerHTML = ""; tf.append(el("span", "tf-l", "This week"), el("span", "tf-v", dayCards[cur].querySelector("h3").textContent + " — see the plan")); } }
   const cta = document.getElementById("cta-notes");
-  if (cta) { const target = nextWeek || curWeek; cta.href = "#" + target; cta.textContent = wk === 0 && curWeek === "w1" ? "Start week notes" : "Continue: " + weekLabel(target); }
+  if (cta) { const target = nextWeek || curWeek; cta.href = "#" + target; cta.textContent = wk === 0 && curWeek === "w1" ? "Start Week 5 notes" : "Continue: " + weekLabel(target); if (wk === 0 && curWeek === "w1") cta.href = "#w5"; }
   const kp = document.getElementById("kit-practice"); if (kp) kp.textContent = QS.length + " questions";
   const kd = document.getElementById("kit-drills"); if (kd) kd.textContent = DRILLS.length + " drills · endless problems";
   const kw = document.getElementById("kit-worked"); if (kw) kw.textContent = document.querySelectorAll("#worked .wx").length + " problems";
@@ -43,10 +43,10 @@ function updateCountdowns() {
   const days = daysToQuiz();
   const set = (nId, lId) => {
     const n = document.getElementById(nId), l = document.getElementById(lId); if (!n || !l) return;
-    if (days > 1) { n.textContent = days; l.textContent = "days to Quiz 1"; }
-    else if (days === 1) { n.textContent = "1"; l.textContent = "day to Quiz 1"; }
-    else if (days === 0) { n.textContent = "0"; l.textContent = "Quiz 1 is today"; }
-    else { n.textContent = "✓"; l.textContent = "Quiz 1 is done"; }
+    if (days > 1) { n.textContent = days; l.textContent = "days to Quiz 2"; }
+    else if (days === 1) { n.textContent = "1"; l.textContent = "day to Quiz 2"; }
+    else if (days === 0) { n.textContent = "0"; l.textContent = "Quiz 2 is today"; }
+    else { n.textContent = "✓"; l.textContent = "Quiz 2 is done"; }
   };
   set("cdnum", "cdlabel"); set("sidecd", "sidecdl");
   const c = document.getElementById("countdown");
