@@ -264,12 +264,270 @@ const GA = [
   {
     w: 3, title: "Graded Assignment 3", due: "2026-10-25T23:59:00+05:30",
     topics: "Expectation, variance, covariance and correlation; Markov and Chebyshev bounds",
-    items: []
+    items: [
+      {
+        q: "1", mk: 1, p: "B2", topic: "Chebyshev for a binomial count",
+        idea: R`Heads in 10 fair tosses is Binomial(10, 0.5): variance $np(1-p)=2.5$. Chebyshev: $P(|X-\mu|\ge c)\le\frac{\sigma^2}{c^2}$.`,
+        work: R`$\frac{2.5}{2^2}=0.625$.`,
+        ans: R`$0.63$ (Seek accepts 0.60 to 0.66)`,
+        twin: { w: 3, t: "num", q: R`16 fair coins are tossed. Using Chebyshev's inequality, find an upper bound for the probability that the number of heads differs from 8 by 3 or more. Enter the answer correct to two decimal places.`, n: [0.444444, 0.006], e: R`Variance $16\cdot\frac14=4$: $\frac4{9}=0.44$.` }
+      },
+      {
+        q: "2", mk: 1, p: "C1", topic: "Fill the table, then the correlation",
+        idea: R`Use the marginals to fill $a,b,c,d$, then $\mathrm{Cov}=E[XY]-E[X]E[Y]$.`,
+        work: R`$a=\frac16$, $d=\frac1{18}$, $b=\frac29$, $c=\frac23$. $E[X]=\frac23$, $E[Y]=\frac23$, $E[XY]=1\cdot\frac29+2\cdot\frac19=\frac49=E[X]E[Y]$. So $\mathrm{Cov}=0$ and $\rho=0$.`,
+        ans: R`$0$`,
+        twin: { w: 3, t: "num", q: R`$X$ is uniform on $\{-1,0,1\}$ and $Y=X^2$. Find the correlation coefficient of $X$ and $Y$.`, n: [0, 0.006], e: R`$\mathrm{Cov}=E[X^3]-E[X]E[X^2]=0-0=0$, so $\rho=0$, although $Y$ is a function of $X$.` }
+      },
+      {
+        q: "3", mk: 1, p: "C2", topic: "Covariance of standardised independent variables",
+        idea: R`Independent ⇒ $\mathrm{Cov}=0$, and shifting or scaling keeps it 0.`,
+        work: R`$\mathrm{Cov}(U,V)=\frac{\mathrm{Cov}(X,Y)}{\mathrm{SD}(X)\mathrm{SD}(Y)}=0$.`,
+        ans: R`$0$`,
+        twin: { w: 3, t: "num", q: R`$X$ and $Y$ are independent with variances 4 and 9. Find $\mathrm{Cov}(2X+Y,\ X-Y)$.`, n: [-1, 0.006], e: R`$2\mathrm{Var}(X)-\mathrm{Var}(Y)+(\text{cross terms }0)=8-9=-1$.` }
+      },
+      {
+        q: "4", mk: 1, p: "C1", topic: "Correlation when X + Y is fixed",
+        idea: R`Two balls are drawn, so $Y=2-X$: an exact decreasing straight line.`,
+        work: R`$Y=-X+2$ gives $\rho=-1$.`,
+        ans: R`$-1$`,
+        twin: { w: 3, t: "num", q: R`A coin is tossed 5 times; $X$ = number of heads and $Y$ = number of tails. Find the correlation coefficient of $X$ and $Y$.`, n: [-1, 0.006], e: R`$Y=5-X$, a decreasing line, so $\rho=-1$.` }
+      },
+      {
+        q: "5", mk: 1, p: "E2", topic: "Expected boys: linearity",
+        idea: R`Add the expected boys from each class: choosing 2 of 5 gives $2\times\frac{\text{boys}}5$.`,
+        work: R`$2\cdot\frac35+2\cdot\frac35+2\cdot\frac25=1.2+1.2+0.8=3.2$.`,
+        ans: R`$3.2$`,
+        twin: { w: 3, t: "num", q: R`Three groups of 6 students have 4, 3 and 2 boys. Three students are chosen at random from each group. Find the expected number of boys chosen. Enter the answer correct to one decimal place.`, n: [4.5, 0.006], e: R`$3\left(\frac46+\frac36+\frac26\right)=4.5$.` }
+      },
+      {
+        q: "6", mk: 1, p: "B1", topic: "Markov with a strict inequality",
+        idea: R`For a count, $X\gt50$ means $X\ge51$; Markov gives $\frac{\mu}{51}$.`,
+        work: R`$P(X\ge51)\le\frac{15}{51}$.`,
+        ans: R`Option (b): $P(X\gt50)\le\frac{15}{51}$`,
+        twin: { w: 3, t: "num", q: R`The number of orders in an hour has mean 12. Using Markov's inequality, find an upper bound for the probability of more than 40 orders. Enter the answer correct to three decimal places.`, n: [0.292683, 0.0006], e: R`$P(X\ge41)\le\frac{12}{41}=0.293$.` }
+      },
+      {
+        q: "7", mk: 1, p: "B2", topic: "Chebyshev between two numbers",
+        idea: R`$11\lt X\lt19$ is $|X-15|\lt4$.`,
+        work: R`$1-\frac{5}{16}=0.6875$.`,
+        ans: R`$0.69$ (Seek accepts 0.67 to 0.71)`,
+        twin: { w: 3, t: "num", q: R`$X$ has mean 20 and variance 8. Using Chebyshev's inequality, find a lower bound for $P(14\lt X\lt26)$. Enter the answer correct to two decimal places.`, n: [0.777778, 0.006], e: R`$1-\frac{8}{36}=0.78$.` }
+      },
+      {
+        q: "8", mk: 1, p: "W0", topic: "Variance of a geometric",
+        idea: R`Items set aside up to and including the first defective: Geometric($p=0.03$), variance $\frac{1-p}{p^2}$.`,
+        work: R`$\frac{0.97}{0.0009}=1077.78$.`,
+        ans: R`$1077.78$ (Seek accepts 1077.76 to 1077.80)`,
+        twin: { w: 3, t: "num", q: R`Each item is faulty with probability 0.05, independently. Items are checked until the first faulty one (inclusive). Find the variance of the number checked.`, n: [380, 0.006], e: R`$\frac{0.95}{0.05^2}=380$.` }
+      },
+      {
+        q: "9", mk: 1, p: "E2", topic: "Expected number of heads",
+        idea: R`Sum of indicators: $E[X]=P(H_1)+P(H_2)$.`,
+        work: R`$0.4+0.6=1$ (heads have probabilities 1 − 0.6 and 1 − 0.4).`,
+        ans: R`$1$`,
+        twin: { w: 3, t: "num", q: R`Three coins show heads with probabilities 0.2, 0.5 and 0.7. Find the expected number of heads. Enter the answer correct to one decimal place.`, n: [1.4, 0.006], e: R`$0.2+0.5+0.7=1.4$.` }
+      },
+      {
+        q: "10", mk: 1, p: "V1", topic: "Var(XY) for independent variables",
+        idea: R`$\mathrm{Var}(XY)=E[X^2]E[Y^2]-(E[X]E[Y])^2$, with $E[X^2]=\mathrm{Var}+\text{mean}^2$.`,
+        work: R`$(5+441)(3+121)-(21\cdot11)^2=55304-53361=1943$.`,
+        ans: R`$1943$`,
+        twin: { w: 3, t: "num", q: R`$X$ and $Y$ are independent with means 4 and 5 and variances 2 and 3. Find $\mathrm{Var}(XY)$.`, n: [104, 0.006], e: R`$(2+16)(3+25)-20^2=504-400=104$.` }
+      },
+      {
+        q: "11", mk: 1, p: "V1", topic: "Variance of a function of three variables",
+        idea: R`List the value of $XY+2Z$ at each of the three points, then $E$ and $E[\cdot^2]$.`,
+        work: R`Values 4, 6, −4 with probabilities 0.4, 0.2, 0.4: mean 1.2, $E[W^2]=20$, variance $20-1.44=18.56$.`,
+        ans: R`$18.56$ (Seek accepts 18.54 to 18.58)`,
+        twin: { w: 3, t: "num", q: R`$(X,Y,Z)$ takes the values $(1,1,0)$, $(0,2,1)$, $(2,1,-1)$ with probabilities 0.5, 0.3, 0.2. Find $\mathrm{Var}(XY-Z)$. Enter the answer correct to two decimal places.`, n: [1.96, 0.006], e: R`Values $1,-1,3$: mean 0.8, $E[W^2]=2.6$, variance $2.6-0.64=1.96$.` }
+      },
+      {
+        q: "12", mk: 1, p: "E2", topic: "Lottery: linearity over tickets",
+        idea: R`Each ticket is worth $\frac{\text{total prize}}{\text{tickets}}$ on average, with or without replacement.`,
+        work: R`$2\cdot\frac{1500}{500}=6$.`,
+        ans: R`Rs $6$ (Seek accepts 5.98 to 6.02)`,
+        twin: { w: 3, t: "num", q: R`A lottery has 400 tickets with prizes of Rs 2000 and Rs 400 on two of them. You buy 3 tickets. Find your expected winnings in rupees.`, n: [18, 0.006], e: R`$3\cdot\frac{2400}{400}=18$.` }
+      },
+      {
+        q: "13", mk: 1, p: "E1", topic: "Expected profit over two days",
+        idea: R`Independent daily factors: $E[\text{price}]=2000\cdot E[f_1]\cdot E[f_2]$.`,
+        work: R`$E[f_1]=0.3(1.5)+0.7(0.5)=0.8$, $E[f_2]=0.2(1.2)+0.8(0.7)=0.8$. Price $1280$, so profit $4(1280-2000)=-2880$.`,
+        ans: R`Option (c): $-2880$`,
+        twin: { w: 3, t: "num", q: R`A share costs Rs 1000. Day 1: up 20% or down 10% with probability 0.5 each. Day 2, independently: up 10% with probability 0.4, down 20% with probability 0.6. You buy 10 shares. Find the expected profit in rupees after two days.`, n: [-340, 0.006], e: R`$E[f_1]=1.05$, $E[f_2]=0.92$: price 966, profit $10(966-1000)=-340$.` }
+      },
+      {
+        q: "14", mk: 1, p: "V1", topic: "E of a square from mean and variance",
+        idea: R`$E[W^2]=\mathrm{Var}(W)+(E[W])^2$ with $W=2X+3Y$.`,
+        work: R`$\mathrm{Var}(W)=4\cdot2+9\cdot4=44$, $E[W]=11$: $44+121=165$.`,
+        ans: R`$165$`,
+        twin: { w: 3, t: "num", q: R`$X$ and $Y$ are independent with $E[X]=2$, $\mathrm{Var}(X)=1$, $E[Y]=-1$, $\mathrm{Var}(Y)=3$. Find $E[(X+2Y)^2]$.`, n: [13, 0.006], e: R`$\mathrm{Var}=1+12=13$ and $E=0$, so 13.` }
+      },
+      {
+        q: "15", mk: 1, p: "C1", topic: "Cov(X, X²) on {0, 1}",
+        idea: R`On $\{0,1\}$, $X^2=X$, so the covariance is $\mathrm{Var}(X)$.`,
+        work: R`$\frac12\cdot\frac12=0.25$.`,
+        ans: R`$0.25$ (Seek accepts 0.22 to 0.28)`,
+        twin: { w: 3, t: "num", q: R`$X$ is uniform on $\{0,1,2\}$ and $Y=X^2$. Find $\mathrm{Cov}(X,Y)$. Enter the answer correct to two decimal places.`, n: [1.333333, 0.006], e: R`$E[X^3]-E[X]E[X^2]=3-1\cdot\frac53=\frac43$.` }
+      },
+      {
+        q: "16", mk: 1, p: "C1", topic: "Covariance from a table with k",
+        idea: R`Find $k$ from the total, then $E[XY]-E[X]E[Y]$.`,
+        work: R`$2k+\frac56=1$ gives $k=\frac1{12}$. $E[Y]=0$ by symmetry and $E[XY]=k-k=0$, so $\mathrm{Cov}=0$.`,
+        ans: R`$0$`
+      },
+      {
+        q: "17", mk: 1, p: "C2", topic: "Cov(X, X + Y)",
+        idea: R`$\mathrm{Cov}(X,X+Y)=\mathrm{Var}(X)+\mathrm{Cov}(X,Y)$.`,
+        work: R`$P(X=-1)=\frac13$: $\mathrm{Var}(X)=\frac13-\frac19=\frac29$; plus 0.`,
+        ans: R`$0.22$ (Seek accepts 0.19 to 0.25)`,
+        twin: { w: 3, t: "num", q: R`$\mathrm{Var}(X)=2$ and $\mathrm{Cov}(X,Y)=0.5$. Find $\mathrm{Cov}(X,\ X+2Y)$.`, n: [3, 0.006], e: R`$2+2(0.5)=3$.` }
+      },
+      {
+        q: "18", mk: 1, p: "B1", topic: "Standardising, and where Markov applies",
+        idea: R`$Z=\frac{X-\mu}\sigma$ has mean 0 and variance 1. Markov needs a non-negative variable, so it applies to $X$ (if $X\ge0$) but not to $Z$.`,
+        work: R`(d): $P(X\ge64)\le\frac{10}{64}=0.156\le0.16$. (c) misuses Markov on $Z$; (e) claims an exact value.`,
+        ans: R`Options (a), (b) and (d)`,
+        twin: { w: 3, t: "num", q: R`A non-negative random variable has mean 6. Using Markov's inequality, find an upper bound for $P(X\ge30)$. Enter the answer correct to one decimal place.`, n: [0.2, 0.006], e: R`$\frac6{30}=0.2$.` }
+      },
+      {
+        q: "19–24", mk: 6, p: "B2", topic: "Fill-in set: smallest k from Chebyshev",
+        idea: R`Write the interval as $|X-25|\lt k$ and require $1-\frac{\sigma^2}{k^2}\ge0.90$.`,
+        work: R`A: $|X-25|\lt k$ (5). B: $1-\frac{\sigma^2}{k^2}$ (8). C: $1-\frac{16}{k^2}$ (11). D: 0.90 (7). E: $\le$ (9). $k^2\ge160$, so F: 12.65 (3).`,
+        ans: R`A 5, B 8, C 11, D 7, E 9, F 3`,
+        twin: { w: 3, t: "num", q: R`$X$ has mean 40 and variance 25. Using Chebyshev's inequality, find the smallest $k$ such that $P(40-k\lt X\lt40+k)\ge0.96$.`, n: [25, 0.006], e: R`$1-\frac{25}{k^2}\ge0.96\iff k^2\ge625\iff k\ge25$.` }
+      },
+      {
+        q: "25", mk: 1, p: "V1", topic: "Variance of the max of two dice",
+        idea: R`$P(Z=k)=\frac{2k-1}{36}$; then $E[Z]$ and $E[Z^2]$.`,
+        work: R`$E[Z]=\frac{161}{36}=4.472$, $E[Z^2]=\frac{791}{36}=21.972$, variance $21.972-20.001=1.97$.`,
+        ans: R`$1.97$ (Seek accepts 1.93 to 2.01)`,
+        twin: { w: 3, t: "num", q: R`Two fair four-sided dice (1 to 4) are rolled and $Z$ is the larger result. Find $\mathrm{Var}(Z)$. Enter the answer correct to two decimal places.`, n: [0.859375, 0.006], e: R`$P(Z=k)=\frac{2k-1}{16}$: $E[Z]=\frac{50}{16}$, $E[Z^2]=\frac{170}{16}$, variance $0.86$.` }
+      },
+      {
+        q: "26", mk: 1, p: "C1", topic: "Cov(X₁, max)",
+        idea: R`$E[X_1Z]$ over the 36 equally likely pairs, minus $E[X_1]E[Z]$.`,
+        work: R`$E[X_1Z]=\frac{1}{36}\sum x_1\max(x_1,x_2)=\frac{616}{36}=17.111$; $E[X_1]E[Z]=3.5\times4.4722=15.653$. Difference $1.458$.`,
+        ans: R`$1.46$ (Seek accepts 1.43 to 1.49)`,
+        twin: { w: 3, t: "num", q: R`Two fair four-sided dice (1 to 4) give $X_1$ and $X_2$, and $Z=\max(X_1,X_2)$. Find $\mathrm{Cov}(X_1,Z)$. Enter the answer correct to three decimal places.`, n: [0.625, 0.0006], e: R`$E[X_1Z]=\frac{135}{16}$ and $E[X_1]E[Z]=2.5\cdot\frac{50}{16}$: difference $\frac{10}{16}=0.625$.` }
+      }
+    ]
   },
   {
     w: 4, title: "Graded Assignment 4", due: "2026-11-01T23:59:00+05:30",
     topics: "Continuous random variables: CDF, PDF, uniform, exponential and normal",
-    items: []
+    items: [
+      {
+        q: "1", mk: 1, p: "P2", topic: "Median of kx²",
+        idea: R`Normalise ($k=3$), then solve $F(m)=0.5$.`,
+        work: R`$F(x)=x^3$ on $[0,1]$, so $m=0.5^{1/3}=0.7937$.`,
+        ans: R`$0.7937$ (Seek accepts 0.7933 to 0.7940)`,
+        twin: { w: 4, t: "num", q: R`$f_X(x)=kx^3$ on $[0,2]$. Find the median of $X$. Enter the answer correct to three decimal places.`, n: [1.681793, 0.0006], e: R`$k=\frac14$, $F(x)=\frac{x^4}{16}$: $m=2\cdot0.5^{1/4}=1.682$.` }
+      },
+      {
+        q: "2", mk: 1, p: "P2", topic: "Intersection of nested events",
+        idea: R`"More than 2" sits inside "more than 1", so $A\cap B=A$.`,
+        work: R`$P(X\gt2)=1-F(2)=1-\frac4{16}=0.75$.`,
+        ans: R`$0.75$ (Seek accepts 0.72 to 0.78)`
+      },
+      {
+        q: "3", mk: 1, p: "P2", topic: "Conditional probability from a CDF",
+        idea: R`$P(A\mid B)=\frac{P(A)}{P(B)}$ because $A\subset B$.`,
+        work: R`$\frac{0.75}{1-F(1)}=\frac{0.75}{7/8}=\frac67=0.857$.`,
+        ans: R`$0.86$ (Seek accepts 0.83 to 0.89)`,
+        twin: { w: 4, t: "num", q: R`$X$ has CDF $\frac x{10}$ on $[0,2)$, $\frac{x^2}{20}$ on $[2,\sqrt{20})$ and 1 after. Find $P(X\gt3\mid X\gt1)$. Enter the answer correct to two decimal places.`, n: [0.611111, 0.006], e: R`$\frac{1-9/20}{1-1/10}=\frac{0.55}{0.9}=0.61$.` }
+      },
+      {
+        q: "4", mk: 1, p: "P3", topic: "Tail of an exponential CDF",
+        idea: R`$P(X\gt x)=1-F(x)=e^{-\lambda x}$.`,
+        work: R`$e^{-70\cdot19}=e^{-1330}$.`,
+        ans: R`Option (d): $e^{-1330}$`,
+        twin: { w: 4, t: "num", q: R`$X$ has CDF $1-e^{-0.5x}$ for $x\ge0$. Find $P(X\gt3)$. Enter the answer correct to three decimal places.`, n: [0.22313, 0.0006], e: R`$e^{-1.5}=0.223$.` }
+      },
+      {
+        q: "5", mk: 1, p: "P3", topic: "An interval reaching below 0",
+        idea: R`$X\ge0$, so $P(-3\lt X\lt8)=F(8)-F(-3)=F(8)-0$.`,
+        work: R`$1-e^{-560}$.`,
+        ans: R`Option (d): $1-e^{-560}$`,
+        twin: { w: 4, t: "num", q: R`$X$ has CDF $1-e^{-0.5x}$ for $x\ge0$. Find $P(-2\lt X\lt2)$. Enter the answer correct to three decimal places.`, n: [0.632121, 0.0006], e: R`$F(2)-0=1-e^{-1}=0.632$.` }
+      },
+      {
+        q: "6", mk: 1, p: "P1", topic: "Normalise ke^{−x}",
+        idea: R`$\int_0^\infty e^{-x}dx=1$.`,
+        work: R`So $k=1$.`,
+        ans: R`$1$`
+      },
+      {
+        q: "7", mk: 1, p: "P3", topic: "Interval probability for Exp(1)",
+        idea: R`$P(a\lt X\lt b)=e^{-a}-e^{-b}$.`,
+        work: R`$e^{-16}-e^{-19}$.`,
+        ans: R`Option (a): $e^{-16}-e^{-19}$`,
+        twin: { w: 4, t: "num", q: R`$f_X(x)=ke^{-2x}$ for $x\ge0$. Find $P(1\lt X\lt2)$. Enter the answer correct to three decimal places.`, n: [0.11702, 0.0006], e: R`$k=2$: $e^{-2}-e^{-4}=0.117$.` }
+      },
+      {
+        q: "8", mk: 1, p: "P3", topic: "Exponential: lasting past the mean",
+        idea: R`Mean 600 means rate $\frac1{600}$; $P(X\gt600)=e^{-1}$.`,
+        work: R`$e^{-600/600}=e^{-1}$.`,
+        ans: R`Option (c): $e^{-1.00}$`,
+        twin: { w: 4, t: "num", q: R`A part's life is exponential with mean 400 hours. Find the probability that it lasts more than 200 hours. Enter the answer correct to three decimal places.`, n: [0.606531, 0.0006], e: R`$e^{-200/400}=e^{-0.5}=0.607$.` }
+      },
+      {
+        q: "9", mk: 1, p: "P2", topic: "Conditional probability for 5x⁴",
+        idea: R`$F(x)=x^5$; $P(X\le b\mid X\gt a)=\frac{F(b)-F(a)}{1-F(a)}$.`,
+        work: R`$\frac{(1/3)^5-(1/9)^5}{1-(1/9)^5}=0.0041$.`,
+        ans: R`$0.004$ (Seek accepts 0.002 to 0.006)`,
+        twin: { w: 4, t: "num", q: R`$f_X(x)=3x^2$ on $[0,1]$. Find $P(X\le0.5\mid X\gt0.25)$. Enter the answer correct to three decimal places.`, n: [0.111111, 0.0006], e: R`$\frac{0.125-0.015625}{1-0.015625}=0.111$.` }
+      },
+      {
+        q: "10", mk: 1, p: "P3", topic: "Warranty from a normal lifetime",
+        idea: R`At most 15.8% fail inside the warranty: $P(Z\lt-1)=0.158$, so the warranty is $\mu-\sigma$.`,
+        work: R`$333-44=289$ months.`,
+        ans: R`$289$`,
+        twin: { w: 4, t: "num", q: R`Lifetimes are Normal with mean 500 days and standard deviation 40 days. Using $P(Z\lt-2)=0.023$, find the warranty period (days) so that at most 2.3% fail within it.`, n: [420, 0.006], e: R`$\mu-2\sigma=500-80=420$.` }
+      },
+      {
+        q: "11–13", mk: 3, p: "D1", topic: "Point masses are the jumps of the CDF",
+        idea: R`$P(X=a)=F(a)-F(a^-)$: read the size of each jump.`,
+        work: R`At 0: $\frac13$. At 1: $\frac12-\frac13=\frac16$. At 2: $1-\frac12=\frac12$.`,
+        ans: R`$0.33$, $0.17$, $0.5$ (Seek accepts 0.3 to 0.4, 0.16 to 0.17, and 0.5)`,
+        twin: { w: 4, t: "num", q: R`$F(x)=0$ for $x\lt0$, $0.2$ on $[0,1)$, $0.5$ on $[1,3)$ and 1 for $x\ge3$. Find $P(X=1)$. Enter the answer correct to one decimal place.`, n: [0.3, 0.006], e: R`The jump at 1: $0.5-0.2=0.3$.` }
+      },
+      {
+        q: "14", mk: 1, p: "P3", topic: "Exponential tail from a CDF",
+        idea: R`$P(X\gt10)=1-F(10)=e^{-0.5\cdot10}$.`,
+        work: R`$e^{-5}=0.0067$.`,
+        ans: R`$0.0067$ (Seek accepts 0.0063 to 0.0070)`,
+        twin: { w: 4, t: "num", q: R`Daily rainfall has CDF $1-e^{-0.2x}$ for $x\ge0$. Find $P(X\gt15)$. Enter the answer correct to four decimal places.`, n: [0.049787, 0.00006], e: R`$e^{-3}=0.0498$.` }
+      },
+      {
+        q: "15", mk: 1, p: "P3", topic: "Uniform conditioned on a sub-interval",
+        idea: R`Given $X\lt20$, $X$ is uniform on $[0,20)$.`,
+        work: R`$\frac{10}{20}=0.5$.`,
+        ans: R`$0.5$`,
+        twin: { w: 4, t: "num", q: R`$X\sim\text{Uniform}[0,80]$. Find $P(X\lt30\mid X\lt50)$. Enter the answer correct to one decimal place.`, n: [0.6, 0.006], e: R`$\frac{30}{50}=0.6$.` }
+      },
+      {
+        q: "16–17", mk: 2, p: "P3", topic: "Uniform delay: a probability and a conditional",
+        idea: R`Uniform[5, 15]: probability = length ÷ 10, and conditioning gives a uniform on the smaller interval.`,
+        work: R`$P(D\lt8)=\frac3{10}$. Given $D\gt8$, $D$ is uniform on $(8,15)$: $P(D\lt12)=\frac47=0.571$.`,
+        ans: R`$0.3$ and $0.57$ (Seek accepts 0.3, and 0.54 to 0.60)`,
+        twin: { w: 4, t: "num", q: R`A delay is Uniform[10, 30] ms. Given that it exceeds 15 ms, find the probability that it is below 25 ms. Enter the answer correct to two decimal places.`, n: [0.666667, 0.006], e: R`Uniform on $(15,30)$: $\frac{10}{15}=0.67$.` }
+      },
+      {
+        q: "18", mk: 1, p: "P1", topic: "Percentile of kx",
+        idea: R`$k=\frac12$, so $F(x)=\frac{x^2}4$; solve $F=0.75$.`,
+        work: R`$x^2=3$, $x=\sqrt3=1.732$.`,
+        ans: R`$1.732$ (Seek accepts 1.729 to 1.735)`,
+        twin: { w: 4, t: "num", q: R`$f_X(x)=kx^2$ on $[0,3)$. Find the 90th percentile of $X$. Enter the answer correct to three decimal places.`, n: [2.896468, 0.0006], e: R`$k=\frac19$, $F(x)=\frac{x^3}{27}=0.9$: $x=24.3^{1/3}=2.896$.` }
+      },
+      {
+        q: "19–24", mk: 6, p: "D1", topic: "Fill-in set: find k from the CDF, then an interval",
+        idea: R`Use $F(4)=k+\frac{4-2}8$ to get $k$; then $P(1\le X\le5)=F(5)-F(1)$ for a continuous $X$.`,
+        work: R`A: $k+\frac14$ (4), so B: $k=\frac12$ (10). C: $X\le5$ (1). D: $F(5)=\frac12+\frac38=\frac78$ (8). E: $F(1)=\frac{k}{4}=\frac18$ (9). F: $\frac78-\frac18=\frac34$ (11).`,
+        ans: R`A 4, B 10, C 1, D 8, E 9, F 11`,
+        twin: { w: 4, t: "num", q: R`$X$ has CDF $\frac{kx^2}9$ on $[0,3)$, $k+\frac{x-3}{10}$ on $[3,8)$, 0 before and 1 after. Find $P(2\le X\le6)$. Enter the answer correct to two decimal places.`, n: [0.577778, 0.006], e: R`Continuity at 8: $k+\frac5{10}=1$, so $k=\frac12$. $F(6)-F(2)=0.8-\frac{2}{9}=0.58$.` }
+      }
+    ]
   },
   {
     w: 5, title: "Graded Assignment 5", due: "2026-11-11T23:59:00+05:30",
