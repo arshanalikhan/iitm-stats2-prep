@@ -3,9 +3,252 @@
     <div class="sec-head">
       <p class="eyebrow">Quiz style · step by step</p>
       <h2>Worked examples</h2>
-      <p>Each one copies the shape of a question from a recent Quiz 1 paper or assignment, with new numbers. Try it first, then open the working. The red line is the slip that loses the mark.</p>
+      <p>Each one copies the shape of a question from a past Quiz 1 or Quiz 2 paper or an assignment, with new numbers. The Quiz 2 weeks (5–8) come first. Try it first, then open the working. The red line is the slip that loses the mark.</p>
     </div>
     <div class="actions"><div class="left"><button class="btn" id="openAll" type="button">Open all workings</button></div></div>
+
+    <div class="wgroup"><h3>Week 5 · g(X), expectations, mixed pairs</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W5</span><span class="tag p">Numeric</span></div>
+        <h4>Density of 1/X, and its mean</h4>
+        <p class="wq">\(X\sim\)Uniform[1, 4] and \(Y=1/X\). Find the PDF of Y, \(P(Y\gt0.5)\) and \(E[Y]\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Range first: X runs over [1, 4], so Y runs over [1/4, 1]. \(g(x)=1/x\) is decreasing, so the inequality flips.</div></li>
+          <li><div>\(F_Y(y)=P(1/X\le y)=P(X\ge1/y)=\dfrac{4-1/y}{3}\) for \(\frac14\le y\le1\).</div></li>
+          <li><div>Differentiate: \(f_Y(y)=\dfrac{1}{3y^2}\) on \([\frac14,1]\).</div></li>
+          <li><div>\(P(Y\gt0.5)=P(X\lt2)=\frac13\).</div></li>
+          <li><div>\(E[Y]=\int_1^4\frac1x\cdot\frac13\,dx=\frac{\ln4}{3}=0.4621\).</div></li>
+        </ol><p class="wans">f_Y(y) = 1/(3y²) on [1/4, 1] · 1/3 · ≈ 0.462</p><p class="wtrap">Trap: \(E[1/X]=1/E[X]=1/2.5=0.4\). A mean does not pass through a curved function.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W5</span><span class="tag p">Numeric</span></div>
+        <h4>X² when the density is not symmetric</h4>
+        <p class="wq">X has PDF \(f(x)=\frac{1+x}{2}\) on [−1, 1], and \(Y=X^2\). Find \(F_Y(y)\), \(f_Y(0.25)\) and \(P(Y\le0.49)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Y lies in [0, 1], and \(x^2\) is not one-to-one on [−1, 1], so use the CDF method.</div></li>
+          <li><div>\(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=\int_{-\sqrt y}^{\sqrt y}\frac{1+x}{2}\,dx=\sqrt y\). The \(\frac x2\) part cancels over a symmetric interval.</div></li>
+          <li><div>\(f_Y(y)=\frac{1}{2\sqrt y}\), so \(f_Y(0.25)=1\).</div></li>
+          <li><div>\(P(Y\le0.49)=\sqrt{0.49}=0.7\).</div></li>
+        </ol><p class="wans">F_Y(y) = √y · 1 · 0.7</p><p class="wtrap">Trap: using only the root \(x=\sqrt y\), which gives 0.75 at y = 0.25. Both roots \(\pm\sqrt y\) lie in [−1, 1], so add both terms.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W5</span><span class="tag p">Numeric</span></div>
+        <h4>Find k, the mean and variance, then check Chebyshev</h4>
+        <p class="wq">\(f(x)=kx(3-x)\) on [0, 3]. Find k, \(E[X]\), \(\mathrm{Var}(X)\) and \(P(|X-E[X]|\lt1)\). How does Chebyshev's bound compare?</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(\int_0^3x(3-x)\,dx=\frac{27}{2}-9=4.5\), so \(k=\frac29\).</div></li>
+          <li><div>The density is symmetric about 1.5, so \(E[X]=1.5\).</div></li>
+          <li><div>\(E[X^2]=\frac29\int_0^3(3x^3-x^4)\,dx=\frac29\left(\frac{243}4-\frac{243}5\right)=2.7\), so \(\mathrm{Var}(X)=2.7-1.5^2=0.45\).</div></li>
+          <li><div><span class="calc">P(0.5 &lt; X &lt; 2.5) = (2/9)·[1.5x² − x³/3] from 0.5 to 2.5
+= (2/9)(3.8333) = 0.8519</span></div></li>
+          <li><div>Chebyshev only promises \(1-\frac{0.45}{1^2}=0.55\): true, but far below the exact 0.852.</div></li>
+        </ol><p class="wans">k = 2/9 · 1.5 · 0.45 · ≈ 0.852 (bound 0.55)</p><p class="wtrap">Trap: stopping at \(E[X^2]=2.7\). The variance is \(E[X^2]-(E[X])^2\).</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W5</span><span class="tag p">Numeric</span></div>
+        <h4>Bayes with two normal machines</h4>
+        <p class="wq">60% of bottles come from machine A, which fills Normal(500, 16) ml, and 40% from machine B, which fills Normal(505, 36) ml. A bottle holds 502 ml. Find the density of the fill at 502 and \(P(A\mid502)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>σ is 4 for A and 6 for B. Distances: \(\frac{502-500}{4}=0.5\) and \(\frac{502-505}{6}=-0.5\), so both exponents are \(e^{-0.125}\).</div></li>
+          <li><div><span class="calc">f_A(502) = e^(−0.125) / (4√(2π)) = 0.08802
+f_B(502) = e^(−0.125) / (6√(2π)) = 0.05868</span></div></li>
+          <li><div><span class="calc">f(502) = 0.6·0.08802 + 0.4·0.05868
+= 0.05281 + 0.02347 = 0.07628</span></div></li>
+          <li><div><span class="calc">P(A | 502) = 0.05281 / 0.07628 = 0.6923</span></div></li>
+        </ol><p class="wans">≈ 0.0763 · ≈ 0.69</p><p class="wtrap">Trap: cancelling the 1/σ factors along with √(2π). That gives back the prior, 0.6. Only the factor both groups share cancels.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W5</span><span class="tag p">Numeric</span></div>
+        <h4>A uniform with a random end point</h4>
+        <p class="wq">A program picks \(X=2\) with probability 0.4 or \(X=5\) with probability 0.6, then draws \(Y\sim\)Uniform[0, X]. Find the density of Y, \(P(Y\gt2)\), \(P(X=5\mid Y=1.5)\) and \(P(X=5\mid Y=3)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(f_Y(y)=0.4\cdot\frac12+0.6\cdot\frac15=0.32\) on [0, 2], and \(0.6\cdot\frac15=0.12\) on (2, 5]. Check: \(0.32\times2+0.12\times3=1\).</div></li>
+          <li><div>\(P(Y\gt2)=0.12\times3=0.36\).</div></li>
+          <li><div><span class="calc">P(X = 5 | Y = 1.5) = 0.12 / 0.32 = 0.375</span></div></li>
+          <li><div>Y = 3 cannot happen when X = 2, so \(P(X=5\mid Y=3)=1\).</div></li>
+        </ol><p class="wans">0.32 on [0, 2], 0.12 on (2, 5] · 0.36 · 0.375 · 1</p><p class="wtrap">Trap: weighting by 0.4 and 0.6 alone, which gives 0.6. Each uniform's height 1/x is part of the likelihood.</p></details>
+      </article>
+    </div></div>
+
+    <div class="wgroup"><h3>Week 6 · joint densities</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W6</span><span class="tag p">Numeric</span></div>
+        <h4>Find c, a slanted region, independence</h4>
+        <p class="wq">\(f_{XY}(x,y)=c\,xy^2\) on \(0\le x\le2,\ 0\le y\le1\). Find c and \(P(Y\lt X/2)\). Are X and Y independent?</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(\int_0^2x\,dx\cdot\int_0^1y^2\,dy=2\cdot\frac13=\frac23\), so \(c=\frac32\).</div></li>
+          <li><div>The line \(y=x/2\) runs from (0, 0) to the corner (2, 1). Below it, y goes from 0 to x/2.</div></li>
+          <li><div>\(\int_0^2\!\int_0^{x/2}1.5xy^2\,dy\,dx=\int_0^2\frac{x^4}{16}\,dx=\frac{32}{80}=0.4\).</div></li>
+          <li><div>The region is a rectangle and \(f=\frac x2\cdot3y^2\): independent, with \(f_X=\frac x2\) on [0, 2] and \(f_Y=3y^2\) on [0, 1].</div></li>
+        </ol><p class="wans">c = 1.5 · 0.4 · independent</p><p class="wtrap">Trap: inner limits from x/2 to 1. That is the region above the line, 0.6.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W6</span><span class="tag p">Numeric</span></div>
+        <h4>Uniform on a triangle</h4>
+        <p class="wq">(X, Y) is uniform on the triangle with corners (0, 0), (4, 0) and (0, 2). Find the joint density, \(P(X+2Y\lt2)\), \(f_X(1)\) and \(P(Y\gt0.5\mid X=2)\). Are X and Y independent?</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Area \(=\frac12\cdot4\cdot2=4\), so the density is \(\frac14\) on the triangle. The slanted side is \(x+2y=4\).</div></li>
+          <li><div>\(X+2Y\lt2\) is the smaller triangle (0, 0), (2, 0), (0, 1), of area 1: probability \(\frac14\).</div></li>
+          <li><div>The slice at x has height \(2-\frac x2\), so \(f_X(x)=\frac{2-x/2}{4}=\frac{4-x}{8}\) and \(f_X(1)=0.375\).</div></li>
+          <li><div>Given X = 2, Y is uniform on [0, 1]: \(P(Y\gt0.5\mid X=2)=0.5\).</div></li>
+          <li><div>Dependent: the range of Y shrinks as x grows.</div></li>
+        </ol><p class="wans">1/4 · 0.25 · 0.375 · 0.5 · dependent</p><p class="wtrap">Trap: \(f_X(x)=\frac14\) "because it is uniform". The marginal is slice length ÷ area, a falling line here.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W6</span><span class="tag p">Numeric</span></div>
+        <h4>Uniform on an L shape</h4>
+        <p class="wq">(X, Y) is uniform on the L-shaped region \([0,2]\times[0,1]\,\cup\,[0,1]\times[1,2]\). Find the density, \(f_X(0.5)\), \(f_X(1.5)\), \(P(X\gt1\mid Y\lt1)\) and \(E[Y]\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Area = 2 + 1 = 3, so the density is \(\frac13\).</div></li>
+          <li><div>Slice lengths: 2 for \(0\lt x\lt1\), 1 for \(1\lt x\lt2\). So \(f_X(0.5)=\frac23\) and \(f_X(1.5)=\frac13\).</div></li>
+          <li><div>Given \(Y\lt1\), (X, Y) is uniform on \([0,2]\times[0,1]\): \(P(X\gt1\mid Y\lt1)=\frac12\).</div></li>
+          <li><div>\(f_Y=\frac23\) on (0, 1) and \(\frac13\) on (1, 2).</div></li>
+          <li><div><span class="calc">E[Y] = (2/3)(1/2) + (1/3)(3/2) = 1/3 + 1/2 = 5/6 ≈ 0.833</span></div></li>
+        </ol><p class="wans">1/3 · 2/3 and 1/3 · 0.5 · ≈ 0.83</p><p class="wtrap">Trap: E[Y] = 1, the middle of [0, 2]. Two-thirds of the area lies below y = 1.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W6</span><span class="tag p">Numeric</span></div>
+        <h4>Read an exponential joint density</h4>
+        <p class="wq">\(f_{XY}(x,y)=c\,e^{-(x+4y)}\) for \(x,y\gt0\). Find c, \(P(X\lt Y)\) and \(P(X\gt1\mid Y\gt1)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>It splits as \(e^{-x}\cdot e^{-4y}\) on a product region: X ~ Exp(1) and Y ~ Exp(4), independent. So \(c=1\times4=4\).</div></li>
+          <li><div><span class="calc">P(X &lt; Y) = 1 / (1 + 4) = 0.2</span></div></li>
+          <li><div>Check by integrating: \(\int_0^\infty4e^{-4y}(1-e^{-y})\,dy=1-\frac45=0.2\).</div></li>
+          <li><div>Independent, so the condition on Y does not matter: \(P(X\gt1\mid Y\gt1)=P(X\gt1)=e^{-1}=0.3679\).</div></li>
+        </ol><p class="wans">4 · 0.2 · ≈ 0.368</p><p class="wtrap">Trap: P(X &lt; Y) = 4/5. Y has the larger rate, so Y is usually the smaller one; the rate of X goes on top.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W6</span><span class="tag p">Numeric</span></div>
+        <h4>Marginal and conditional on a triangle</h4>
+        <p class="wq">\(f_{XY}(x,y)=c(x+y)\) on \(0\lt y\lt x\lt1\). Find c, \(f_X\), \(f_Y\) and \(P(X\lt0.8\mid Y=0.5)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(\int_0^1\!\int_0^x(x+y)\,dy\,dx=\int_0^1\frac32x^2\,dx=\frac12\), so \(c=2\).</div></li>
+          <li><div>\(f_X(x)=\int_0^x2(x+y)\,dy=3x^2\) on (0, 1).</div></li>
+          <li><div>For fixed y, x runs from y to 1: \(f_Y(y)=\int_y^12(x+y)\,dx=1+2y-3y^2\), so \(f_Y(0.5)=1.25\).</div></li>
+          <li><div>\(f_{X\mid Y=0.5}(x)=\frac{2(x+0.5)}{1.25}\) on \(0.5\lt x\lt1\).</div></li>
+          <li><div><span class="calc">P(X &lt; 0.8 | Y = 0.5) = 1.6 · ∫ from 0.5 to 0.8 of (x + 0.5) dx
+= 1.6 · 0.345 = 0.552</span></div></li>
+        </ol><p class="wans">c = 2 · 3x² · 1 + 2y − 3y² · 0.552</p><p class="wtrap">Trap: integrating x over [0, 1] for \(f_Y\). On the triangle x only runs from y to 1; the wrong limits give \(f_Y(0.5)=2\).</p></details>
+      </article>
+    </div></div>
+
+    <div class="wgroup"><h3>Week 7 · samples, sums, the weak law</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W7</span><span class="tag p">Numeric</span></div>
+        <h4>A combination of i.i.d. samples</h4>
+        <p class="wq">\(X_1,\dots,X_4\) are i.i.d. with mean 3 and variance 2. Let \(W=2X_1-X_2+3X_3-X_4+5\). Find \(E[W]\), \(\mathrm{Var}(W)\), \(E[X_1^2]\) and \(\mathrm{Var}(\overline X)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div><span class="calc">E[W] = (2 − 1 + 3 − 1)·3 + 5 = 14</span></div></li>
+          <li><div>The +5 shifts W but does not spread it: <span class="calc">Var(W) = (2² + 1² + 3² + 1²)·2 = 15·2 = 30</span></div></li>
+          <li><div>\(E[X_1^2]=\sigma^2+\mu^2=2+9=11\).</div></li>
+          <li><div>\(\mathrm{Var}(\overline X)=\frac{\sigma^2}{n}=\frac24=0.5\).</div></li>
+        </ol><p class="wans">14 · 30 · 11 · 0.5</p><p class="wtrap">Trap: \((2-1+3-1)^2\cdot2=18\). Square each coefficient separately; a minus sign never lowers a variance.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W7</span><span class="tag p">Numeric</span></div>
+        <h4>How big a poll? (Chebyshev)</h4>
+        <p class="wq">A poll estimates a proportion p by the sample proportion \(\hat p\) of n people. Without knowing p, use Chebyshev to bound \(P(|\hat p-p|\ge0.05)\) when n = 400, and find the smallest n with \(P(|\hat p-p|\lt0.05)\ge0.9\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(\hat p\) is the mean of n Bernoulli(p) variables: \(\mathrm{Var}(\hat p)=\frac{p(1-p)}{n}\le\frac1{4n}\), since \(p(1-p)\le\frac14\).</div></li>
+          <li><div><span class="calc">n = 400: bound = (1/4) / (400 · 0.05²) = 0.25 / 1 = 0.25</span></div></li>
+          <li><div><span class="calc">(1/4) / (n · 0.0025) ≤ 0.1
+⇒ n ≥ 0.25 / 0.00025 = 1000</span></div></li>
+        </ol><p class="wans">≤ 0.25 · n = 1000</p><p class="wtrap">Trap: using \(\sigma^2=\frac14\) without dividing by n. That "bound" is 100, which says nothing.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W7</span><span class="tag p">Numeric</span></div>
+        <h4>Three independent normal legs</h4>
+        <p class="wq">A trip has three independent legs taking Normal(20, 4), Normal(35, 9) and Normal(15, 3) minutes. Find P(total &gt; 75) and the probability that leg 2 takes longer than legs 1 and 3 together. Use \(F_Z(1.25)=0.8944\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Total \(T\sim\) Normal(20 + 35 + 15, 4 + 9 + 3) = Normal(70, 16), SD 4.</div></li>
+          <li><div><span class="calc">P(T &gt; 75) = 1 − F_Z((75 − 70)/4)
+= 1 − F_Z(1.25) = 0.1056</span></div></li>
+          <li><div>\(D=L_2-L_1-L_3\sim\) Normal(35 − 20 − 15, 9 + 4 + 3) = Normal(0, 16), so \(P(D\gt0)=0.5\).</div></li>
+        </ol><p class="wans">≈ 0.106 · 0.5</p><p class="wtrap">Trap: subtracting variances for D (9 − 4 − 3). Means subtract; variances always add.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W7</span><span class="tag p">Numeric</span></div>
+        <h4>Sample mean, sample variance, empirical PMF</h4>
+        <p class="wq">Goals in 10 matches: 2, 0, 1, 3, 1, 1, 0, 2, 1, 4. Find the empirical probability of 1 goal, the sample mean and the sample variance \(S^2\). If goals are modelled as Poisson(1.2), what is the distribution mean?</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Four of the ten values are 1: empirical \(p(1)=0.4\).</div></li>
+          <li><div>\(\overline x=\frac{15}{10}=1.5\).</div></li>
+          <li><div><span class="calc">Σx² = 37
+Σ(x − x̄)² = 37 − 10·1.5² = 14.5
+S² = 14.5 / 9 = 1.611</span></div></li>
+          <li><div>The model's mean is 1.2, a fixed number. The data's mean, 1.5, is one value of the random \(\overline X\).</div></li>
+        </ol><p class="wans">0.4 · 1.5 · ≈ 1.61 · 1.2</p><p class="wtrap">Trap: dividing by n, which gives 1.45. The course's \(S^2\) divides by n − 1.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W7</span><span class="tag p">Numeric</span></div>
+        <h4>Sum of two uniforms</h4>
+        <p class="wq">X and Y are i.i.d. Uniform[0, 2] and \(S=X+Y\). Find the PDF of S, \(P(S\lt1)\) and \(P(1\lt S\lt3)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Convolution: \(f_S(s)=\int f_X(x)f_Y(s-x)\,dx=\frac14\times\) (length of the set of x with both \(x\) and \(s-x\) in [0, 2]).</div></li>
+          <li><div>That length is s for \(0\le s\le2\) and \(4-s\) for \(2\le s\le4\): \(f_S(s)=\frac s4\), then \(\frac{4-s}4\), a triangle peaking at 2.</div></li>
+          <li><div>\(P(S\lt1)=\int_0^1\frac s4\,ds=\frac18=0.125\).</div></li>
+          <li><div>By symmetry \(P(S\gt3)=0.125\) too, so \(P(1\lt S\lt3)=1-0.25=0.75\).</div></li>
+        </ol><p class="wans">triangle on [0, 4], peak 1/2 at s = 2 · 0.125 · 0.75</p><p class="wtrap">Trap: taking S as Uniform[0, 4], which gives 0.25 for P(S &lt; 1). Middle sums are more likely than extreme ones.</p></details>
+      </article>
+    </div></div>
+
+    <div class="wgroup"><h3>Week 8 · MGFs and the CLT</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W8</span><span class="tag p">Numeric</span></div>
+        <h4>MGF of a small PMF</h4>
+        <p class="wq">X takes the values −2, 1, 3 with probabilities 0.25, 0.5, 0.25. Find \(M_X(\lambda)\), \(E[X]\), \(\mathrm{Var}(X)\) and the MGF of \(2X+1\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(M_X(\lambda)=0.25e^{-2\lambda}+0.5e^{\lambda}+0.25e^{3\lambda}\).</div></li>
+          <li><div><span class="calc">M'(0) = 0.25(−2) + 0.5(1) + 0.25(3) = 0.75 = E[X]
+M''(0) = 0.25(4) + 0.5(1) + 0.25(9) = 3.75 = E[X²]</span></div></li>
+          <li><div><span class="calc">Var(X) = 3.75 − 0.75² = 3.1875</span></div></li>
+          <li><div>\(M_{2X+1}(\lambda)=e^{\lambda}M_X(2\lambda)=0.25e^{-3\lambda}+0.5e^{3\lambda}+0.25e^{7\lambda}\): the values −3, 3, 7 with the same probabilities.</div></li>
+        </ol><p class="wans">E[X] = 0.75 · Var(X) ≈ 3.19 · 0.25e^(−3λ) + 0.5e^(3λ) + 0.25e^(7λ)</p><p class="wtrap">Trap: \(M_{2X+1}=2M_X+1\). The scale goes inside the argument and the shift becomes the factor \(e^{\lambda}\).</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W8</span><span class="tag p">Numeric</span></div>
+        <h4>Recognise the MGF</h4>
+        <p class="wq">X and Y are independent with \(M_X(\lambda)=(0.6+0.4e^{\lambda})^4\) and \(M_Y(\lambda)=(0.6+0.4e^{\lambda})^6\). Name the distribution of X + Y and find \(P(X+Y=4)\). Another variable W has \(M_W(\lambda)=e^{-\lambda+8\lambda^2}\): name it and find \(P(-5\lt W\lt3)\), using \(F_Z(1)=0.8413\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(M_{X+Y}=M_XM_Y=(0.6+0.4e^{\lambda})^{10}\), so X + Y ~ Binomial(10, 0.4).</div></li>
+          <li><div>\(P(X+Y=4)=\binom{10}{4}(0.4)^4(0.6)^6=210\times0.0256\times0.046656=0.2508\).</div></li>
+          <li><div>Match \(e^{\mu\lambda+\sigma^2\lambda^2/2}\): \(\mu=-1\) and \(\sigma^2/2=8\), so W ~ Normal(−1, 16) and σ = 4.</div></li>
+          <li><div><span class="calc">P(−5 &lt; W &lt; 3) = P(−1 &lt; Z &lt; 1)
+= 2(0.8413) − 1 = 0.6826</span></div></li>
+        </ol><p class="wans">Binomial(10, 0.4), ≈ 0.251 · Normal(−1, 16), ≈ 0.683</p><p class="wtrap">Trap: reading \(\sigma^2=8\) straight off the exponent. The exponent is \(\sigma^2\lambda^2/2\), so σ² = 16.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W8</span><span class="tag p">Numeric</span></div>
+        <h4>MGF of a linear change and of a mean</h4>
+        <p class="wq">\(X\sim\)Exp(3), so \(M_X(\lambda)=\frac{3}{3-\lambda}\) for \(\lambda\lt3\). Find the MGF of \(Y=2X-1\), use it to get \(E[Y]\), and find the MGF of the mean \(\overline X\) of 5 i.i.d. copies of X.</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(M_Y(\lambda)=e^{-\lambda}M_X(2\lambda)=\dfrac{3e^{-\lambda}}{3-2\lambda}\) for \(\lambda\lt\frac32\).</div></li>
+          <li><div>\(M_Y'(\lambda)=-\dfrac{3e^{-\lambda}}{3-2\lambda}+\dfrac{6e^{-\lambda}}{(3-2\lambda)^2}\), so \(E[Y]=M_Y'(0)=-1+\frac69=-\frac13\). Check: \(2\cdot\frac13-1=-\frac13\).</div></li>
+          <li><div>\(M_{\overline X}(\lambda)=\big(M_X(\lambda/5)\big)^5=\left(\dfrac{3}{3-\lambda/5}\right)^5=\left(\dfrac{15}{15-\lambda}\right)^5\) for \(\lambda\lt15\).</div></li>
+        </ol><p class="wans">3e^(−λ)/(3 − 2λ) · −1/3 · (15/(15 − λ))^5</p><p class="wtrap">Trap: \(M_X(\lambda/5)\) alone, or \((M_X(\lambda))^5\). The mean needs both steps: divide λ by n, then raise to the power n.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W8</span><span class="tag p">Numeric</span></div>
+        <h4>CLT for a total between two values</h4>
+        <p class="wq">Parcel weights are i.i.d. with mean 2.4 kg and SD 0.5 kg. A van carries 100 parcels. Find P(235 &lt; total &lt; 248) approximately. Use \(F_Z(1)=0.8413\) and \(F_Z(1.6)=0.9452\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Total ≈ Normal(100 × 2.4, 100 × 0.5²) = Normal(240, 25), SD 5.</div></li>
+          <li><div><span class="calc">z: (235 − 240)/5 = −1,  (248 − 240)/5 = 1.6</span></div></li>
+          <li><div><span class="calc">F_Z(1.6) − F_Z(−1) = 0.9452 − (1 − 0.8413) = 0.7865</span></div></li>
+        </ol><p class="wans">≈ 0.79</p><p class="wtrap">Trap: using 0.5/√100 = 0.05 as the SD. That is the SD of the mean; the total's SD is \(\sigma\sqrt n=5\).</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W8</span><span class="tag p">Numeric</span></div>
+        <h4>How many samples: CLT against Chebyshev</h4>
+        <p class="wq">Measurements have SD 3. How large must n be for \(P(|\overline X-\mu|\lt0.5)\ge0.95\): (a) by the CLT, using \(F_Z(1.96)=0.975\); (b) by Chebyshev?</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>CLT: \(\overline X\approx\) Normal(μ, 9/n). Need \(\frac{0.5\sqrt n}{3}\ge1.96\), so \(\sqrt n\ge11.76\).</div></li>
+          <li><div><span class="calc">n ≥ 11.76² = 138.3  ⇒  n = 139</span></div></li>
+          <li><div><span class="calc">Chebyshev: 9 / (n · 0.5²) ≤ 0.05  ⇒  n ≥ 720</span></div></li>
+          <li><div>Chebyshev holds for every distribution, so it asks for about five times as much data; the CLT uses the normal shape of \(\overline X\).</div></li>
+        </ol><p class="wans">139 · 720</p><p class="wtrap">Trap: rounding 138.3 down. n = 138 gives just under 0.95, so round up.</p></details>
+      </article>
+    </div></div>
 
     <div class="wgroup"><h3>Week 1 · joint, marginal, conditional</h3><div class="wgrid">
 
