@@ -168,6 +168,8 @@ function initWeekPages() {
 function setWeekTab(w, tab) {
   curTab = WEEK_TABS.some(([t]) => t === tab) ? tab : "notes";
   const art = document.getElementById(w); if (!art) return;
+  const h2 = document.querySelector("#notes .sec-head h2"), lecs = art.querySelector(".rail .lecs");
+  if (h2) h2.textContent = weekLabel(w) + (lecs ? ": " + lecs.lastChild.textContent.trim() : "");
   if (curTab === "formulae") buildFormulaePane(art, w);
   if (curTab === "quizzes") buildQuizzesPane(art, w);
   if (curTab === "overview") buildOverviewPane(art, w);
