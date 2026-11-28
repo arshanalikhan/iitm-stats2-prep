@@ -36,6 +36,8 @@ th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:
 .wsteps li::before{content:counter(ws);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:.72rem;font-weight:600;display:grid;place-items:center}
 .wsteps li > div{min-width:0}
 .calc{display:block;margin-top:5px;font-family:var(--mono);font-size:.84rem;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;overflow-x:auto;white-space:pre}
+/* phones: let long working lines wrap instead of scrolling sideways inside a narrow box */
+@media (max-width:640px){ .calc{white-space:pre-wrap;overflow-wrap:break-word} }
 .wans{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:600;font-size:.95rem}
 .wtrap{margin:8px 0 0;font-size:.9rem;color:var(--bad)}
 
