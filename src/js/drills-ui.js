@@ -1,6 +1,6 @@
 /* ---------- Drills ---------- */
 const DRILL_KEY = KEY + "-drills";
-let dstate = loadJSON(DRILL_KEY, { cur: "jointcond", seeds: {}, stats: {}, val: {} });
+let dstate = loadJSON(DRILL_KEY, { cur: "samplemean", seeds: {}, stats: {}, val: {} });
 function saveDrills() { saveJSON(DRILL_KEY, dstate); }
 function drillStats(id) { return dstate.stats[id] || { tries: 0, right: 0, streak: 0, best: 0 }; }
 function drillById(id) { return DRILLS.find(d => d.id === id) || DRILLS[0]; }
@@ -8,13 +8,14 @@ function drillGen(d) { if (!dstate.seeds[d.id]) { dstate.seeds[d.id] = newSeed()
 function renderDrillGrid() {
   const g = document.getElementById("drillgrid"); if (!g) return;
   g.innerHTML = "";
-  DRILLS.forEach(d => {
+  const groups = [["Quiz 2 focus · Weeks 5–8", DRILLS.filter(d => d.w >= 5)], ["Weeks 1–4 · Quiz 1 topics, also in Quiz 2", DRILLS.filter(d => d.w <= 4)]];
+  groups.forEach(([title, list]) => { g.appendChild(el("p", "drillgroup", title)); list.forEach(d => {
     const s = drillStats(d.id);
     const b = el("button", "drillpick"); b.type = "button"; b.setAttribute("aria-pressed", String(d.id === dstate.cur));
     b.append(el("span", "dw", "Week " + d.w + (s.best >= 3 ? " · ✓ 3 in a row" : s.tries ? " · " + s.right + "/" + s.tries + " right" : "")), el("b", null, d.name), el("small", null, d.desc));
     b.addEventListener("click", () => { dstate.cur = d.id; saveDrills(); renderDrillGrid(); renderDrill(true); });
     g.appendChild(b);
-  });
+  }); });
 }
 function renderDrill(scroll) {
   const box = document.getElementById("drillbox"); if (!box) return;

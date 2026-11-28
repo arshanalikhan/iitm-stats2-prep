@@ -2,7 +2,7 @@
 /* ---------- Shared helpers ---------- */
 const KEY = "s2prep-v1";
 const LET = "ABCDEFGH";
-const QUIZ_DATE = Date.UTC(2026, 10, 15); // Sun 15 Nov 2026
+const QUIZ_DATE = Date.UTC(2026, 11, 5); // Quiz 2: Sat 5 Dec 2026 (Quiz 1 was Sun 15 Nov)
 const REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 function loadJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function saveJSON(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }

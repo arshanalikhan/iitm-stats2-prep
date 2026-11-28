@@ -1,12 +1,12 @@
 // Validates the practice bank, the mock papers, the pattern statistics and the graded-assignment notes.
 // Run: node tests/check_data.js
 const load = require("./load");
-const { QS, MOCKS, PAT, GA } = load();
+const { QS, MOCKS, PAT, PAT2, GA } = load();
 const errors = [];
 const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 
 function checkQuestion(q, where) {
-  if (![0, 1, 2, 3, 4].includes(q.w)) fail(where, `bad week ${q.w}`);
+  if (![0, 1, 2, 3, 4, 5, 6, 7, 8].includes(q.w)) fail(where, `bad week ${q.w}`);
   if (!q.q || typeof q.q !== "string") fail(where, "missing question text");
   if (!q.e) fail(where, "missing explanation");
   if (/undefined|NaN/.test(q.q + (q.c || "") + q.e)) fail(where, "text contains undefined/NaN");
@@ -29,10 +29,12 @@ MOCKS.forEach(m => {
   if (total !== 40) fail(`Mock ${m.id}`, `totals ${total} marks, expected 40`);
 });
 
-if (!PAT || !Array.isArray(PAT.sittings) || !PAT.patterns.length) fail("PAT", "pattern data missing");
-else PAT.patterns.forEach(p => {
-  Object.keys(p.m).forEach(d => { if (!PAT.sittings.includes(d)) fail(`PAT ${p.c}`, `unknown sitting ${d}`); });
-  if (p.n !== Object.keys(p.m).length) fail(`PAT ${p.c}`, "count does not match sittings");
+[["PAT", PAT], ["PAT2", PAT2]].forEach(([name, P]) => {
+  if (!P || !Array.isArray(P.sittings) || !P.patterns.length) { fail(name, "pattern data missing"); return; }
+  P.patterns.forEach(p => {
+    Object.keys(p.m).forEach(d => { if (!P.sittings.includes(d)) fail(`${name} ${p.c}`, `unknown sitting ${d}`); });
+    if (p.n !== Object.keys(p.m).length) fail(`${name} ${p.c}`, "count does not match sittings");
+  });
 });
 
 // Graded assignments: answers may only exist once the deadline has passed (the repo is public).
@@ -47,7 +49,7 @@ GA.forEach(w => {
     const at = `${where} item ${i + 1} (Q${it.q})`;
     ["q", "topic", "idea", "work", "ans"].forEach(k => { if (!it[k]) fail(at, `missing ${k}`); });
     if (!(it.mk >= 0)) fail(at, "missing marks");
-    if (it.p && !PAT.patterns.some(p => p.c === it.p)) fail(at, `unknown pattern ${it.p}`);
+    if (it.p && !PAT.patterns.concat(PAT2.patterns).some(p => p.c === it.p)) fail(at, `unknown pattern ${it.p}`);
     if (/undefined|NaN/.test(it.idea + it.work + it.ans)) fail(at, "text contains undefined/NaN");
     if (it.twin) { checkQuestion(it.twin, `${at} twin`); if (it.twin.w !== w.w) fail(at, "twin week does not match"); }
   });
@@ -55,4 +57,4 @@ GA.forEach(w => {
 
 const byWeek = QS.reduce((a, q) => (a[q.w] = (a[q.w] || 0) + 1, a), {});
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`OK: ${QS.length} practice questions ${JSON.stringify(byWeek)}, ${MOCKS.length} mocks of 40 marks, ${PAT.patterns.length} patterns over ${PAT.sittings.length} sittings, GA notes for weeks [${GA.filter(w => w.items.length).map(w => w.w)}] with ${GA.reduce((a, w) => a + w.items.filter(i => i.twin).length, 0)} twins`);
+console.log(`OK: ${QS.length} practice questions ${JSON.stringify(byWeek)}, ${MOCKS.length} mocks of 40 marks, ${PAT.patterns.length} + ${PAT2.patterns.length} patterns over ${PAT.sittings.length} + ${PAT2.sittings.length} sittings (Quiz 1 + Quiz 2), GA notes for weeks [${GA.filter(w => w.items.length).map(w => w.w)}] with ${GA.reduce((a, w) => a + w.items.filter(i => i.twin).length, 0)} twins`);

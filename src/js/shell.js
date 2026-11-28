@@ -40,7 +40,7 @@ function renderPager(page) {
   if (i < PAGE_ORDER.length - 1) { const n = el("a", "pg next"); n.href = "#" + PAGE_ORDER[i + 1]; n.append(el("span", "l", "Next"), el("span", "n", PAGE_NAMES[PAGE_ORDER[i + 1]] + " →")); nav.appendChild(n); }
 }
 function hashNow() { try { return decodeURIComponent((location.hash || "").slice(1)); } catch (e) { return ""; } }
-function isRoute(h) { return PAGE_ORDER.includes(h) || !!ALIAS[h] || /^w[0-4]$/.test(h) || /^d-[a-z]+$/.test(h) || /^ga[1-4]$/.test(h); }
+function isRoute(h) { return PAGE_ORDER.includes(h) || !!ALIAS[h] || /^w[0-8]$/.test(h) || /^d-[a-z]+$/.test(h) || /^ga[1-8]$/.test(h); }
 function go(h) {
   const fromSheet = sheetEntry; sheetEntry = false;   // a page opened from the More sheet takes over the sheet's history entry
   route(h);
@@ -101,9 +101,9 @@ function route(hIn) {
   const h = hIn == null ? hashNow() : hIn;
   routedHash = h;
   let page = h || "home", target = null, week = null, drill = null;
-  if (/^w[0-4]$/.test(h)) { page = "notes"; week = h; }
+  if (/^w[0-8]$/.test(h)) { page = "notes"; week = h; }
   else if (/^d-[a-z]+$/.test(h)) { page = "drills"; drill = h.slice(2); }
-  else if (/^ga[1-4]$/.test(h)) { page = "ga"; target = h; }
+  else if (/^ga[1-8]$/.test(h)) { page = "ga"; target = h; }
   else if (ALIAS[h]) [page, target] = ALIAS[h];
   if (!PAGE_ORDER.includes(page)) page = "home";
   const pageChanged = currentPage !== page;
@@ -127,7 +127,7 @@ function route(hIn) {
     if (page === "patterns") renderPatterns();
     if (page === "ga") renderGA();
     heroAnim(page === "home");
-    document.title = (page === "home" ? "" : PAGE_NAMES[page] + " · ") + "Stats 2 Quiz 1 Prep";
+    document.title = (page === "home" ? "" : PAGE_NAMES[page] + " · ") + "Stats 2 Quiz 2 Prep";
     const t = target ? document.getElementById(target) : null;
     // jump straight there when arriving from another page or a shared link; glide only within the same page
     if (t) t.scrollIntoView({ behavior: pageChanged ? "instant" : "smooth" }); else window.scrollTo({ top: 0, behavior: "instant" });

@@ -6,9 +6,9 @@
 .insight b{font-family:var(--display);font-size:1.05rem}
 .insight p{color:var(--muted);font-size:.93rem}
 /* week chart: categorical slots 1-4 of the reference palette */
-.weekchart{--w1:#2a78d6;--w2:#eb6834;--w3:#1baf7a;--w4:#eda100;--w0:#8a8790;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .weekchart{--w1:#3987e5;--w2:#d95926;--w3:#199e70;--w4:#c98500;--w0:#77737f}}
-:root[data-theme="dark"] .weekchart{--w1:#3987e5;--w2:#d95926;--w3:#199e70;--w4:#c98500;--w0:#77737f}
+.weekchart{--w1:#2a78d6;--w2:#eb6834;--w3:#1baf7a;--w4:#eda100;--w0:#8a8790;--w14:#6b7280;--w5:#7444c8;--w6:#0b7f91;--w7:#c2366f;--w8:#4f7a1f;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .weekchart{--w1:#3987e5;--w2:#d95926;--w3:#199e70;--w4:#c98500;--w0:#77737f;--w14:#6b7280;--w5:#7c52d6;--w6:#0e8a9c;--w7:#c43c73;--w8:#5b8a24}}
+:root[data-theme="dark"] .weekchart{--w1:#3987e5;--w2:#d95926;--w3:#199e70;--w4:#c98500;--w0:#77737f;--w14:#6b7280;--w5:#7c52d6;--w6:#0e8a9c;--w7:#c43c73;--w8:#5b8a24}
 .wlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted)}
 .wlegend span{display:inline-flex;align-items:center;gap:6px}
 .wlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
@@ -63,3 +63,5 @@ section > .wrap > *{min-width:0}
 .heatwrap,.weekchart{max-width:100%}
 table.heat td{vertical-align:middle}
 @media (max-width:640px){table.heat th.pn,table.heat td.pn{min-width:150px}}
+
+.quizswitch{margin:-4px 0 14px}

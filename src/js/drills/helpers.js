@@ -36,5 +36,15 @@ function pmfTable(vals, probs, name) {
   return h + "</tr></table></div>";
 }
 
+// Standard normal CDF at the z values the drills use (4 decimals, as an exam would print them).
+const FZ = { "0.25": 0.5987, "0.5": 0.6915, "0.75": 0.7734, "1": 0.8413, "1.25": 0.8944, "1.5": 0.9332, "1.75": 0.9599, "2": 0.9772, "2.5": 0.9938 };
+function fzGiven(z) { return "Use $F_Z(" + z + ")=" + FZ[String(z)] + "$, where $F_Z$ is the standard normal CDF."; }
+// two different elements of arr, in random order
+function pick2(r, arr) { const i = Math.floor(r() * arr.length); let j = Math.floor(r() * (arr.length - 1)); if (j >= i) j++; return [arr[i], arr[j]]; }
+// "+ 3", "- 3" or "" for a constant term
+function plus(b) { return b > 0 ? "+" + b : b < 0 ? "-" + (-b) : ""; }
+// coefficient in front of a symbol: 1 -> "", -1 -> "-", 3 -> "3"
+function cf(a) { return a === 1 ? "" : a === -1 ? "-" : String(a); }
+
 // Every week file appends its generators here, in display order.
 const DRILLS = [];

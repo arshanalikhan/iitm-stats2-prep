@@ -1,12 +1,12 @@
 <section id="notes" class="page" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Weeks 1–4 · one at a time</p>
+      <p class="eyebrow">Weeks 1–8 · one at a time</p>
       <h2>Week notes</h2>
       <p>Written from the lecture slides and transcripts. Notation follows the course: \(f_{XY}(t_1,t_2)\) for a joint PMF, \(T_X\) for the range of \(X\), Geometric(p) starts at 1, Exp(λ) uses the rate λ, and Normal(μ, σ²) uses the variance. Mark a week as reviewed when you are done.</p>
     </div>
     <nav class="weeknav" aria-label="Weeks">
-      <a href="#w0">W0 recap</a><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#w3">Week 3</a><a href="#w4">Week 4</a>
+      <a href="#w0">W0 recap</a><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#w3">Week 3</a><a href="#w4">Week 4</a><a href="#w5">Week 5</a><a href="#w6">Week 6</a><a href="#w7">Week 7</a><a href="#w8">Week 8</a>
     </nav>
 
 <!-- ===================== WEEK 0 ===================== -->
@@ -290,7 +290,222 @@
       <p>\(X\sim\) Normal(20, 9). Find \(P(14\lt X\lt 23)\) using \(F_Z\).</p>
       <details><summary>Show working</summary><p>σ = 3, so \(P=F_Z(\frac{23-20}3)-F_Z(\frac{14-20}3)=F_Z(1)-F_Z(-2)\approx0.8413-0.0228=0.8186\).</p></details>
     </div>
-    <div class="warn"><b>Ignore for Quiz 1</b><p>The exam's formula sheet also prints Gamma and Beta distributions. They belong to later weeks.</p></div>
+    <div class="warn"><b>Gamma and Beta</b><p>The exam's formula sheet also prints Gamma and Beta distributions. They are covered in Week 8.</p></div>
+  </div>
+</article>
+<!-- ===================== WEEK 5 ===================== -->
+<article class="week" id="w5">
+  <div class="rail"><span class="num">05</span><span class="lecs">L5.1–L5.4<br>g(X), expectations, mixed pairs</span></div>
+  <div class="body">
+    <h3>1. Functions of a continuous random variable</h3>
+    <div class="defn"><b>The CDF method (always works)</b><p>For \(Y=g(X)\): find the range of \(Y\), then write \(F_Y(y)=P(g(X)\le y)\) as an event about \(X\), use \(F_X\), and differentiate to get \(f_Y(y)=F_Y'(y)\).</p></div>
+    <div class="defn"><b>Monotonic \(g\) (shortcut)</b><p>If \(g\) is strictly increasing or decreasing on the range of \(X\), with inverse \(x=g^{-1}(y)\): \(\displaystyle f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\frac{d}{dy}g^{-1}(y)\right|\).</p></div>
+    <ul class="notes">
+      <li><b>Linear:</b> \(Y=aX+b\) gives \(f_Y(y)=\frac1{|a|}f_X\!\big(\frac{y-b}{a}\big)\). A normal stays normal: \(aX+b\sim\text{Normal}(a\mu+b,\ a^2\sigma^2)\). An exponential stays exponential under scaling: \(cX\sim\text{Exp}(\lambda/c)\) for \(c\gt0\).</li>
+      <li><b>Decreasing \(g\)</b> flips the inequality: for \(Y=1-X\) or \(Y=-\ln X\), \(P(Y\le y)=P(X\ge g^{-1}(y))\).</li>
+      <li><b>Two classics:</b> \(X\sim\) Uniform(0, 1) ⇒ \(-\ln X\sim\text{Exp}(1)\); and for any continuous \(X\), \(F_X(X)\sim\) Uniform(0, 1). So with \(f_X=3x^2\) on [0, 1], \(Y=X^3\) is uniform.</li>
+      <li><b>Not one-to-one</b> (like \(Y=X^2\) on an interval containing 0, or \((X-2)^2\)): use the CDF method. \(P\big((X-m)^2\le t\big)=P(m-\sqrt t\le X\le m+\sqrt t)\), cut to the range of \(X\).</li>
+      <li><b>Capped variables:</b> \(Y=\min(X,c)\) has \(P(Y=c)=P(X\ge c)\gt0\), a jump in its CDF. It is neither discrete nor continuous (the course's "mixed" type).</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>\(X\sim\) Uniform[0, 6] and \(Y=(X-2)^2\). The range of \(Y\) is [0, 16]. For \(0\le y\le4\): \(F_Y(y)=\frac{2\sqrt y}{6}\) (both sides of 2 fit). For \(4\lt y\le16\): the left side is cut at 0, so \(F_Y(y)=\frac{2+\sqrt y}{6}\).</p></div>
+
+    <h3>2. Expectation of a continuous random variable</h3>
+    <div class="defn"><b>Definitions</b><p>\(E[X]=\int x\,f_X(x)\,dx\), \(E[g(X)]=\int g(x)\,f_X(x)\,dx\), \(\mathrm{Var}(X)=E[X^2]-(E[X])^2\). Linearity and the rules for \(\mathrm{Var}(aX+b)\), Markov and Chebyshev all carry over from Week 3.</p></div>
+    <div class="tbl"><table class="dist">
+      <thead><tr><th>Distribution</th><th>PDF</th><th>\(E[X]\)</th><th>\(\mathrm{Var}(X)\)</th></tr></thead>
+      <tbody>
+        <tr><td>Uniform[a, b]</td><td>\(\frac1{b-a}\) on [a, b]</td><td>\(\frac{a+b}2\)</td><td>\(\frac{(b-a)^2}{12}\)</td></tr>
+        <tr><td>Exp(λ)</td><td>\(\lambda e^{-\lambda x}\), \(x\gt0\)</td><td>\(\frac1\lambda\)</td><td>\(\frac1{\lambda^2}\)</td></tr>
+        <tr><td>Normal(μ, σ²)</td><td>\(\frac1{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes">
+      <li>\(E[g(X)]\ne g(E[X])\) in general: for Uniform[2, 6], \(E[X^3]=80\) but \((E[X])^3=64\).</li>
+      <li>Polynomial PDFs: integrate term by term, \(\int_0^b x^n dx=\frac{b^{n+1}}{n+1}\). Find the constant \(k\) first (Week 4), then the moments.</li>
+      <li>A valid PDF can have an infinite mean or variance (e.g. \(f=2/x^3\) on \(x\ge1\): mean 2, variance infinite).</li>
+      <li>For a capped or mixed variable, add the point mass separately: \(E[\min(X,8)]=\int_0^8 x f_X(x)dx+8\,P(X\gt8)\).</li>
+    </ul>
+
+    <h3>3. Joint distributions: one discrete, one continuous</h3>
+    <div class="defn"><b>Set-up</b><p>\(X\) is discrete with PMF \(p_X\), and given \(X=x\), \(Y\) is continuous with density \(f_{Y\mid X=x}(y)\). Then
+      \(\displaystyle f_Y(y)=\sum_x p_X(x)\,f_{Y\mid X=x}(y)\) (a mixture), and Bayes with densities gives
+      \(\displaystyle P(X=x\mid Y=y)=\frac{p_X(x)\,f_{Y\mid X=x}(y)}{f_Y(y)}\).</p></div>
+    <ul class="notes">
+      <li>Typical stories: two groups with normal scores ("a student scored 60, what is the chance they are from group A?"), a component of type A or B with exponential lifetimes, a signal \(X=W+N\) with \(W\in\{-1,1\}\) and normal noise \(N\).</li>
+      <li>With normal groups the \(\frac1{\sqrt{2\pi}}\) cancels, but <b>different σ's do not</b>: keep the \(\frac1\sigma\) factor of each group.</li>
+      <li>Mixture densities must still integrate to 1: \(\tfrac12e^{-y}+\tfrac32e^{-3y}\) (from Uniform{1, 3} with Exp(1) and Exp(3)) is right, and \(\tfrac12(e^{-y}+e^{-3y})\) is the classic wrong option: the rate multiplies each exponential.</li>
+      <li>If \(Y\mid X=x\) is Uniform[0, x], an observed \(y\) rules out every \(x\lt y\).</li>
+    </ul>
+    <div class="ex"><b>Example</b>
+      <p>70% of bulbs are type A (life Exp with mean 2 years), 30% type B (mean 4 years). A bulb failed at 2 years. \(P(A\mid2)\)?</p>
+      <details><summary>Show working</summary><p>\(f_A(2)=\frac12e^{-1}=0.1839\), \(f_B(2)=\frac14e^{-0.5}=0.1516\). \(P(A\mid2)=\frac{0.7(0.1839)}{0.7(0.1839)+0.3(0.1516)}=\frac{0.1287}{0.1742}=0.739\).</p></details>
+    </div>
+  </div>
+</article>
+
+<!-- ===================== WEEK 6 ===================== -->
+<article class="week" id="w6">
+  <div class="rail"><span class="num">06</span><span class="lecs">L6.1–L6.6<br>Jointly continuous variables</span></div>
+  <div class="body">
+    <h3>1. Joint density</h3>
+    <div class="defn"><b>Definition</b><p>\((X,Y)\) are jointly continuous with joint density \(f_{XY}(x,y)\ge0\) if \(\iint f_{XY}\,dx\,dy=1\) and \(P\big((X,Y)\in A\big)=\iint_A f_{XY}(x,y)\,dx\,dy\) for regions \(A\).</p></div>
+    <ul class="notes">
+      <li><b>Always draw the region</b> where \(f\gt0\) and the event you want, then set limits. On the triangle \(0\le y\le x\le1\): \(\int_0^1\!\int_0^{x}\cdots\,dy\,dx\).</li>
+      <li><b>Find \(c\) first.</b> For \(cxy\) on \([0,a]\times[0,b]\): \(c=\frac4{a^2b^2}\). For \(c(x+y)\) on the unit square: \(c=1\). For \(c\,e^{-(\alpha x+\beta y)}\) on \(x,y\gt0\): \(c=\alpha\beta\).</li>
+      <li>A density can be bigger than 1, and \(P(X=Y)=0\) for jointly continuous variables (a line has no area).</li>
+      <li>\(P(X\lt Y)\) for independent Exp(α) and Exp(β): \(\frac{\alpha}{\alpha+\beta}\).</li>
+    </ul>
+
+    <h3>2. Uniform on a region</h3>
+    <div class="defn"><b>Definition</b><p>\((X,Y)\sim\) Uniform(D) has density \(\frac1{\text{area}(D)}\) on D, so \(P\big((X,Y)\in A\big)=\frac{\text{area}(A\cap D)}{\text{area}(D)}\): probabilities become areas.</p></div>
+    <ul class="notes">
+      <li>Areas to know: triangle \(\frac12bh\), quarter disc \(\frac{\pi r^2}4\), corner triangles of a square (for \(X+Y\lt c\), \(X-Y\lt c\), \(|X-Y|\lt c\)).</li>
+      <li>On the square \([0,L]^2\): \(P(|X-Y|\lt c)=1-\frac{(L-c)^2}{L^2}\) and \(P(X+Y\lt c)=\frac{c^2}{2L^2}\) for \(c\le L\).</li>
+      <li>Staircase or L-shaped regions: add the rectangles' areas; the density is 1 over the total.</li>
+    </ul>
+
+    <h3>3. Marginal densities</h3>
+    <div class="defn"><b>Definition</b><p>\(f_X(x)=\int f_{XY}(x,y)\,dy\) and \(f_Y(y)=\int f_{XY}(x,y)\,dx\), integrating only over the values where \(f_{XY}\gt0\) for that fixed \(x\) (or \(y\)).</p></div>
+    <ul class="notes">
+      <li>Uniform on the triangle \(x,y\gt0,\ x+y\lt c\): \(f_X(x)=\frac{2(c-x)}{c^2}\), a falling line, not uniform.</li>
+      <li>Uniform on the quarter disc of radius \(r\): \(f_X(x)=\frac{4\sqrt{r^2-x^2}}{\pi r^2}\) on \(0\lt x\lt r\).</li>
+      <li>On a staircase region, the marginal of \(Y\) is (width of the region at height \(y\)) ÷ area: piecewise constant.</li>
+    </ul>
+
+    <h3>4. Independence</h3>
+    <div class="defn"><b>Definition</b><p>\(X\) and \(Y\) are independent if \(f_{XY}(x,y)=f_X(x)f_Y(y)\) for all \(x,y\).</p></div>
+    <ul class="notes">
+      <li><b>Quick test:</b> independent exactly when the region is a product set (a rectangle, or a union of rectangles that is itself \(A\times B\)) <i>and</i> the formula splits as \(g(x)h(y)\) on it.</li>
+      <li>\(cxy\) on a square: independent. \(c(x+y)\) anywhere: dependent (a sum never splits). \(cxy\) on a triangle: dependent, because the ranges are tied together.</li>
+      <li>Uniform on a disc, triangle or L shape: dependent. Uniform on a rectangle: independent uniforms.</li>
+    </ul>
+
+    <h3>5. Conditional density</h3>
+    <div class="defn"><b>Definition</b><p>For \(f_Y(y)\gt0\): \(f_{X\mid Y=y}(x)=\dfrac{f_{XY}(x,y)}{f_Y(y)}\), a density in \(x\). Then \(P(X\in A\mid Y=y)=\int_A f_{X\mid Y=y}(x)\,dx\).</p></div>
+    <ul class="notes">
+      <li>Take the slice of the joint density at height \(y\), and rescale it to area 1. Its range can depend on \(y\) (for \(8xy\) on \(0\le y\le x\le1\), \(f_{Y\mid X=x}(y)=\frac{2y}{x^2}\) on \(0\le y\le x\)).</li>
+      <li>Uniform on a region: given \(Y=y\), \(X\) is <b>uniform on the slice</b> at height \(y\).</li>
+      <li>If \(X\) and \(Y\) are independent, the conditional equals the marginal.</li>
+    </ul>
+    <div class="ex"><b>Example</b>
+      <p>\(f_{XY}=x+y\) on the unit square. Find \(P(X\lt\frac12\mid Y=\frac12)\).</p>
+      <details><summary>Show working</summary><p>\(f_Y(y)=\frac12+y=1\) at \(y=\frac12\). \(P=\int_0^{1/2}(x+\tfrac12)\,dx=\frac18+\frac14=\frac38\).</p></details>
+    </div>
+
+    <h3>6. From data to distribution</h3>
+    <ul class="notes">
+      <li>A histogram with bin width \(h\) estimates a density: bar height ≈ (fraction of data in the bin) ÷ \(h\). A 2D histogram does the same for a joint density with area \(h_xh_y\).</li>
+      <li>This part (L6.5–L6.6) is shown in Colab and has not been asked in past quizzes.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===================== WEEK 7 ===================== -->
+<article class="week" id="w7">
+  <div class="rail"><span class="num">07</span><span class="lecs">L7.1–L7.4<br>i.i.d. samples, sums</span></div>
+  <div class="body">
+    <h3>1. Statistics from i.i.d. samples</h3>
+    <div class="defn"><b>Definitions</b><p>\(X_1,\dots,X_n\) i.i.d. with mean \(\mu\) and variance \(\sigma^2\). Sample mean \(\overline X=\frac1n\sum X_i\); sum \(S=\sum X_i\).
+      \(E[\overline X]=\mu\), \(\mathrm{Var}(\overline X)=\dfrac{\sigma^2}{n}\); \(E[S]=n\mu\), \(\mathrm{Var}(S)=n\sigma^2\).</p></div>
+    <ul class="notes">
+      <li><b>Linear combinations</b> of independent variables: \(E\big[\sum a_iX_i+b\big]=\mu\sum a_i+b\) and \(\mathrm{Var}\big(\sum a_iX_i+b\big)=\sigma^2\sum a_i^2\). Minus signs never reduce a variance: \(\mathrm{Var}(X_1-X_2)=2\sigma^2\).</li>
+      <li>Two independent samples: \(\mathrm{Var}(\overline X_1-\overline X_2)=\frac{\sigma^2}{n_1}+\frac{\sigma^2}{n_2}\). Given this value, solve for \(\sigma\).</li>
+      <li>Going from \(n\) to \(4n\) halves the SD of \(\overline X\); \(E[\overline X]\) does not change with \(n\).</li>
+      <li>\(E\big[\frac1n\sum X_i^2\big]=\sigma^2+\mu^2\).</li>
+      <li>\(\overline X\) is a random variable (it changes from sample to sample); \(\mu\) is a fixed number.</li>
+    </ul>
+
+    <h3>2. The weak law of large numbers (Chebyshev on \(\overline X\))</h3>
+    <div class="defn"><b>Result</b><p>\(\displaystyle P\big(|\overline X-\mu|\ge c\big)\le\frac{\sigma^2}{nc^2}\), which goes to 0 as \(n\to\infty\). Equivalently \(P\big(|\overline X-\mu|\lt c\big)\ge1-\frac{\sigma^2}{nc^2}\).</p></div>
+    <ul class="notes">
+      <li><b>Smallest \(n\)</b> for \(P(|\overline X-\mu|\lt c)\ge1-\delta\): \(n\ge\frac{\sigma^2}{\delta c^2}\), rounded <b>up</b>.</li>
+      <li>"Lies in [4.5, 5.5]" around mean 5 means \(c=0.5\). Get \(\sigma^2\) from the distribution: Poisson(λ) has \(\lambda\), Exp(λ) has \(1/\lambda^2\), Uniform[a, b] has \((b-a)^2/12\), Bernoulli(p) has \(p(1-p)\).</li>
+      <li>Use \(\sigma^2/n\), not \(\sigma^2\): the most common slip in this pattern.</li>
+    </ul>
+    <div class="ex"><b>Example</b>
+      <p>i.i.d. Poisson(6). Smallest \(n\) with \(P(5.6\lt\overline X\lt6.4)\ge0.9\)?</p>
+      <details><summary>Show working</summary><p>\(c=0.4\), \(\sigma^2=6\), \(\delta=0.1\): \(n\ge\frac{6}{0.1\times0.16}=375\).</p></details>
+    </div>
+
+    <h3>3. Empirical distribution and descriptive statistics</h3>
+    <ul class="notes">
+      <li>The empirical PMF of a sample gives each observed value its relative frequency; its mean is the sample mean.</li>
+      <li>Sample variance \(S^2=\frac1{n-1}\sum(X_i-\overline X)^2\) (the course divides by \(n-1\), which makes \(E[S^2]=\sigma^2\)). Shortcut: \(\sum(x_i-\overline x)^2=\sum x_i^2-n\overline x^2\).</li>
+      <li>A sample proportion is the sample mean of Bernoulli variables: \(E[\hat p]=p\), \(\mathrm{Var}(\hat p)=\frac{p(1-p)}n\).</li>
+      <li>"Distribution mean" (from the model) is not the "sample mean" (from the data).</li>
+    </ul>
+
+    <h3>4. Sums of independent random variables</h3>
+    <div class="defn"><b>Convolution</b><p>Discrete: \(P(X+Y=z)=\sum_x f_X(x)f_Y(z-x)\). Continuous: \(f_{X+Y}(z)=\int f_X(x)f_Y(z-x)\,dx\).</p></div>
+    <div class="tbl"><table class="dist">
+      <thead><tr><th>Independent</th><th>Sum</th></tr></thead>
+      <tbody>
+        <tr><td>Binomial(n, p) + Binomial(m, p)</td><td>Binomial(n + m, p)</td></tr>
+        <tr><td>Poisson(λ₁) + Poisson(λ₂)</td><td>Poisson(λ₁ + λ₂)</td></tr>
+        <tr><td>Normal(μ₁, σ₁²) + Normal(μ₂, σ₂²)</td><td>Normal(μ₁ + μ₂, σ₁² + σ₂²); any \(aX+bY\) is normal too</td></tr>
+        <tr><td>n i.i.d. Exp(λ)</td><td>Gamma(n, λ) (Week 8)</td></tr>
+        <tr><td>Uniform[0, 1] + Uniform[0, 1]</td><td>Triangular on [0, 2]</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes">
+      <li>Counting successes in \(n\) independent trials is Binomial: read carefully whether the question counts errors or non-errors (\(p=0.1\) or \(0.9\)).</li>
+      <li>\(P(X\gt Y)\) for independent normals: \(X-Y\sim\) Normal(μ₁ − μ₂, σ₁² + σ₂²); standardise and use \(F_Z\).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===================== WEEK 8 ===================== -->
+<article class="week" id="w8">
+  <div class="rail"><span class="num">08</span><span class="lecs">L8.1–L8.4<br>MGFs, CLT, normal samples</span></div>
+  <div class="body">
+    <h3>1. Moment generating functions</h3>
+    <div class="defn"><b>Definition</b><p>\(M_X(\lambda)=E\big[e^{\lambda X}\big]\): \(\sum_x e^{\lambda x}P(X=x)\) or \(\int e^{\lambda x}f_X(x)\,dx\). It determines the distribution, and \(M_X^{(k)}(0)=E[X^k]\).</p></div>
+    <div class="tbl"><table class="dist">
+      <thead><tr><th>Distribution</th><th>\(M_X(\lambda)\)</th></tr></thead>
+      <tbody>
+        <tr><td>Bernoulli(p)</td><td>\(1-p+pe^{\lambda}\)</td></tr>
+        <tr><td>Binomial(n, p)</td><td>\((1-p+pe^{\lambda})^n\)</td></tr>
+        <tr><td>Poisson(θ)</td><td>\(e^{\theta(e^{\lambda}-1)}\)</td></tr>
+        <tr><td>Exp(θ)</td><td>\(\frac{\theta}{\theta-\lambda}\), \(\lambda\lt\theta\)</td></tr>
+        <tr><td>Uniform[a, b]</td><td>\(\frac{e^{\lambda b}-e^{\lambda a}}{\lambda(b-a)}\)</td></tr>
+        <tr><td>Normal(μ, σ²)</td><td>\(e^{\mu\lambda+\sigma^2\lambda^2/2}\)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes">
+      <li><b>Sums:</b> for independent \(X,Y\), \(M_{X+Y}=M_XM_Y\). For \(n\) i.i.d. copies, \(M_S=(M_X)^n\), and for the mean \(M_{\overline X}(\lambda)=\big(M_X(\lambda/n)\big)^n\).</li>
+      <li><b>Linear change:</b> \(M_{aX+b}(\lambda)=e^{b\lambda}M_X(a\lambda)\). So \(M_{2X}\ne2M_X\).</li>
+      <li><b>Read a PMF off an MGF:</b> \(0.5+0.3e^{\lambda}+0.2e^{-2\lambda}\) means \(P(0)=0.5,\ P(1)=0.3,\ P(-2)=0.2\).</li>
+      <li>\(M_X(0)=1\) always. A centred variable \(X-E[X]\) has \(M(\lambda)=e^{-\mu\lambda}M_X(\lambda)\).</li>
+    </ul>
+
+    <h3>2. The central limit theorem</h3>
+    <div class="defn"><b>Result</b><p>For i.i.d. \(X_i\) with mean \(\mu\) and variance \(\sigma^2\), for large \(n\):
+      \(S=\sum X_i\approx\text{Normal}(n\mu,\ n\sigma^2)\) and \(\overline X\approx\text{Normal}\big(\mu,\ \sigma^2/n\big)\), whatever the distribution of \(X_i\).</p></div>
+    <ul class="notes">
+      <li><b>Recipe:</b> mean and SD of the sum or mean → standardise \(z=\frac{x-\text{mean}}{\text{SD}}\) → \(F_Z\) from the values the paper gives. Use the symmetry \(F_Z(-z)=1-F_Z(z)\).</li>
+      <li><b>Counts:</b> Binomial(n, p) ≈ Normal(np, np(1 − p)); a sample proportion ≈ Normal(p, p(1 − p)/n). The papers do not use a continuity correction.</li>
+      <li><b>Backwards:</b> "\(P(Y\gt a)\approx0.023\)" gives \(z=2\), so \(a=\text{mean}+2\,\text{SD}\). "Find \(n\)": solve \(\frac{c\sqrt n}{\sigma}=z\) for \(\sqrt n\), then square.</li>
+      <li>Typical "pick the model" option: the total of 49 exponential times with mean 6 is ≈ Normal(294, 42²) (variance 49 × 36). Not exponential, and not Normal(6, 36).</li>
+    </ul>
+    <div class="ex"><b>Example</b>
+      <p>64 customers, service times exponential with mean 5 minutes. \(P(\text{total}\gt380)\)? Use \(F_Z(1.5)=0.9332\).</p>
+      <details><summary>Show working</summary><p>Exponential with mean 5 has SD 5, so the total ≈ Normal(320, 64 × 25), SD 40. \(z=\frac{380-320}{40}=1.5\): \(P\approx1-0.9332=0.067\).</p></details>
+    </div>
+
+    <h3>3. Gamma, beta and chi-square</h3>
+    <ul class="notes">
+      <li><b>Gamma(α, β):</b> PDF \(\propto x^{\alpha-1}e^{-\beta x}\) for \(x\gt0\); mean \(\frac\alpha\beta\), variance \(\frac{\alpha}{\beta^2}\). Gamma(1, β) is Exp(β); a sum of \(n\) i.i.d. Exp(β) is Gamma(n, β); a sum of independent Gamma(\(\alpha_i\), β) is Gamma(\(\sum\alpha_i\), β).</li>
+      <li><b>Beta(α, β):</b> PDF \(\propto x^{\alpha-1}(1-x)^{\beta-1}\) on [0, 1]; mean \(\frac{\alpha}{\alpha+\beta}\).</li>
+      <li><b>Chi-square with \(n\) degrees of freedom:</b> \(Z_1^2+\cdots+Z_n^2\) for i.i.d. standard normals; it is Gamma(\(\frac n2,\frac12\)), mean \(n\), variance \(2n\).</li>
+      <li>The quiz paper's formula file prints the gamma and beta PDFs. Past Quiz 2 papers have never asked these, so learn the facts but spend your time on MGFs and the CLT.</li>
+    </ul>
+
+    <h3>4. Samples from a normal distribution</h3>
+    <ul class="notes">
+      <li>\(\overline X\sim\text{Normal}(\mu,\sigma^2/n)\) <b>exactly</b> (no CLT needed when the data are normal).</li>
+      <li>\(\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}\), and \(\overline X\) and \(S^2\) are independent.</li>
+    </ul>
+    <div class="warn"><b>Week 9 onwards</b><p>Estimation (method of moments, maximum likelihood) starts in Week 9 and is not in the Quiz 2 syllabus.</p></div>
   </div>
 </article>
   </div>

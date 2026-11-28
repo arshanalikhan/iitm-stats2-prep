@@ -16,7 +16,9 @@ function gaMetaText(w) {
   return w.items.reduce((a, it) => a + it.mk, 0) + " marks · " + w.items.length + " notes · twins solved " + ok + "/" + twins.length + (done > ok ? " (" + (done - ok) + " missed)" : "");
 }
 function gaMetaUpdate(w) { const m = document.getElementById("gameta" + w.w); if (m) m.textContent = gaMetaText(w); }
-function gaPat(code) { return code && typeof PAT !== "undefined" ? PAT.patterns.find(p => p.c === code) : null; }
+// Week 5 onwards links to the Quiz 2 analysis, earlier weeks to Quiz 1.
+function gaPatSet(w) { return w >= 5 ? { P: PAT2, name: "Quiz 2" } : { P: PAT, name: "Quiz 1" }; }
+function gaPat(code, w) { return code ? gaPatSet(w).P.patterns.find(p => p.c === code) : null; }
 
 function renderGAStrip() {
   const box = document.getElementById("gaStrip"); if (!box) return;
@@ -58,8 +60,8 @@ function gaItem(w, it) {
   sum.appendChild(el("span", "qn", "Q" + it.q));
   sum.appendChild(html("span", "tp", it.topic));
   sum.appendChild(el("span", "mk", it.mk === 1 ? "1 mark" : it.mk + " marks"));
-  const p = gaPat(it.p);
-  if (p) { const c = el("span", "pat", it.p + " · " + p.n + "/13 quizzes"); c.title = p.name + ": came in " + p.n + " of the 13 past Quiz 1 papers"; sum.appendChild(c); }
+  const p = gaPat(it.p, w.w), ps = gaPatSet(w.w);
+  if (p) { const c = el("span", "pat", it.p + " · " + p.n + "/" + ps.P.sittings.length + " quizzes"); c.title = p.name + ": came in " + p.n + " of the " + ps.P.sittings.length + " past " + ps.name + " papers"; sum.appendChild(c); }
   d.appendChild(sum);
   const body = el("div", "ga-body");
   body.appendChild(html("p", null, "<b>Idea.</b> " + it.idea));

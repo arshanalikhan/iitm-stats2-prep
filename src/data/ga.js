@@ -267,8 +267,28 @@ const GA = [
     items: []
   },
   {
-    w: 4, title: "Graded Assignment 4", due: "2026-11-01T23:59:00+05:30", tentative: true,
+    w: 4, title: "Graded Assignment 4", due: "2026-11-01T23:59:00+05:30",
     topics: "Continuous random variables: CDF, PDF, uniform, exponential and normal",
+    items: []
+  },
+  {
+    w: 5, title: "Graded Assignment 5", due: "2026-11-11T23:59:00+05:30",
+    topics: "Functions of a continuous random variable, expectations, a discrete and a continuous variable together",
+    items: []
+  },
+  {
+    w: 6, title: "Graded Assignment 6", due: "2026-11-18T23:59:00+05:30",
+    topics: "Jointly continuous random variables: joint, marginal and conditional densities, independence",
+    items: []
+  },
+  {
+    w: 7, title: "Graded Assignment 7", due: "2026-11-25T23:59:00+05:30",
+    topics: "Statistics from i.i.d. samples, descriptive statistics, sums of independent random variables",
+    items: []
+  },
+  {
+    w: 8, title: "Graded Assignment 8", due: "2026-11-29T23:59:00+05:30",
+    topics: "Moment generating functions, the central limit theorem, gamma and chi-square, normal samples",
     items: []
   }
 ];

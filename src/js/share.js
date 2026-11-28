@@ -1,7 +1,7 @@
 /* ---------- Share and star: WhatsApp / copy / native share buttons, live GitHub star count ---------- */
 const SITE_URL = "https://arshanalikhan.github.io/iitm-stats2-prep/";
 const REPO_API = "https://api.github.com/repos/arshanalikhan/iitm-stats2-prep";
-const SHARE_TEXT = "Stats 2 Quiz 1 (15 Nov) prep site, a Saranda House initiative: week notes, every past Quiz 1 since 2022 analysed by pattern, 117 practice questions, number drills, timed mocks, and graded-assignment answers after each deadline. Free:";
+const SHARE_TEXT = "Stats 2 Quiz 2 (Sat 5 Dec) prep site, a Saranda House initiative: notes for Weeks 1–8, every past Quiz 2 since 2022 analysed by pattern, 178 practice questions, number drills, timed mocks, and graded-assignment answers after each deadline.";
 
 (function shareButtons() {
   const wa = document.getElementById("shareWa");
@@ -16,7 +16,7 @@ const SHARE_TEXT = "Stats 2 Quiz 1 (15 Nov) prep site, a Saranda House initiativ
   const native = document.getElementById("shareNative");
   if (native && navigator.share) {
     native.hidden = false;
-    native.addEventListener("click", () => { navigator.share({ title: "Stats 2 Quiz 1 Prep", text: SHARE_TEXT, url: SITE_URL }).catch(() => {}); });
+    native.addEventListener("click", () => { navigator.share({ title: "Stats 2 Quiz 2 Prep", text: SHARE_TEXT, url: SITE_URL }).catch(() => {}); });
   }
 })();
 

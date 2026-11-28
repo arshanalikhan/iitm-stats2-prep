@@ -1,18 +1,89 @@
 <section id="formulas" class="page" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Weeks 1–4 on one page</p>
+      <p class="eyebrow">Weeks 1–8 on one page · Quiz 2 first</p>
       <h2>Formula sheet</h2>
-      <p>Everything you need for Quiz 1. The dashed box is what the quiz paper prints for you as its "Formula file"; everything else you must remember.</p>
+      <p>Everything you need for Quiz 2 (Weeks 1–8), with the Weeks 5–8 cards first because they carry most of the marks. The dashed box is what the quiz paper prints for you; everything else you must remember.</p>
     </div>
 
     <div class="given">
       <b>Printed in the quiz paper</b>
-      <p>Both recent Quiz 1 papers opened with a formula file containing: a <b>discrete</b> table (Uniform, Bernoulli, Binomial, Geometric, Poisson: PMF, CDF, mean, variance), a <b>continuous</b> table (Uniform, Exponential, Normal, Gamma, Beta: PDF, CDF, mean, variance), and the statements of <b>Markov's</b> and <b>Chebyshev's</b> inequalities.</p>
-      <p><b>Not printed:</b> hypergeometric, anything about joint/marginal/conditional PMFs, independence, sums, max/min, covariance, correlation, variance rules, and standard normal values (the paper gives the values it needs inside the question).</p>
+      <p><b>Quiz 2</b> papers open with a "Useful data" block holding the values their questions need. The August 2025 paper gave a few \(F_Z\) values, \(\int x^n\,dx=\frac{x^{n+1}}{n+1}\), \(e^{-0.5},e^{-1},e^{-1.5},e^{-2}\), and the equation and area of a circle. Quiz 1 papers also printed a formula file: discrete and continuous distribution tables (including Gamma and Beta) and Markov's and Chebyshev's inequalities.</p>
+      <p><b>Not printed:</b> MGF rules, the CLT recipe, \(\mathrm{Var}(\overline X)=\sigma^2/n\), transformation rules, joint and conditional density formulas, and anything about sums of named variables.</p>
     </div>
 
     <div class="fgrid">
+      <div class="fcard">
+        <h3>Functions of a continuous variable<small>Week 5</small></h3>
+        <ul class="fl">
+          <li><span>CDF method (always works)</span>\[F_Y(y)=P(g(X)\le y),\quad f_Y=F_Y'\]</li>
+          <li><span>Monotonic g</span>\[f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\tfrac{d}{dy}g^{-1}(y)\right|\]</li>
+          <li><span>Linear</span>\[f_{aX+b}(y)=\tfrac1{|a|}f_X\!\left(\tfrac{y-b}{a}\right),\ \ aX+b\sim N(a\mu+b,a^2\sigma^2)\]</li>
+          <li><span>Classics</span>\[U\sim\text{Unif}(0,1)\Rightarrow-\ln U\sim\text{Exp}(1),\ \ F_X(X)\sim\text{Unif}(0,1)\]</li>
+          <li><span>Square (X ≥ 0 or symmetric range)</span>\[P(X^2\le t)=P(-\sqrt t\le X\le\sqrt t)\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Continuous expectations · mixed pairs<small>Week 5</small></h3>
+        <ul class="fl">
+          <li><span>Mean of a function</span>\[E[g(X)]=\int g(x)f_X(x)\,dx\]</li>
+          <li><span>Uniform[a, b] · Exp(λ)</span>\[\tfrac{a+b}2,\tfrac{(b-a)^2}{12}\ \ \cdot\ \ \tfrac1\lambda,\tfrac1{\lambda^2}\]</li>
+          <li><span>Mixture (X discrete, Y | X continuous)</span>\[f_Y(y)=\sum_x p_X(x)\,f_{Y\mid X=x}(y)\]</li>
+          <li><span>Bayes with densities</span>\[P(X=x\mid Y=y)=\frac{p_X(x)f_{Y\mid X=x}(y)}{f_Y(y)}\]</li>
+          <li><span>Two normal groups: keep the 1/σ</span>\[\frac{p_1\sigma_1^{-1}e^{-(y-\mu_1)^2/2\sigma_1^2}}{\sum_i p_i\sigma_i^{-1}e^{-(y-\mu_i)^2/2\sigma_i^2}}\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Joint densities<small>Week 6</small></h3>
+        <ul class="fl">
+          <li><span>Probability of a region</span>\[P((X,Y)\in A)=\iint_A f_{XY}\,dx\,dy\]</li>
+          <li><span>Marginal (integrate the other out)</span>\[f_X(x)=\int f_{XY}(x,y)\,dy\]</li>
+          <li><span>Conditional (slice ÷ its area)</span>\[f_{X\mid Y=y}(x)=\frac{f_{XY}(x,y)}{f_Y(y)}\]</li>
+          <li><span>Independent: product on a product region</span>\[f_{XY}=f_X f_Y\]</li>
+          <li><span>Uniform on D</span>\[f=\tfrac1{\text{area}(D)},\ \ P(A)=\tfrac{\text{area}(A\cap D)}{\text{area}(D)}\]</li>
+          <li><span>Independent Exp(α), Exp(β)</span>\[P(X\lt Y)=\tfrac{\alpha}{\alpha+\beta}\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Samples, sums, weak law<small>Week 7</small></h3>
+        <ul class="fl">
+          <li><span>Sample mean</span>\[E[\overline X]=\mu,\ \ \mathrm{Var}(\overline X)=\tfrac{\sigma^2}{n}\]</li>
+          <li><span>Linear combination (independent)</span>\[\mathrm{Var}\big(\textstyle\sum a_iX_i\big)=\sigma^2\sum a_i^2\]</li>
+          <li><span>Two samples</span>\[\mathrm{Var}(\overline X_1-\overline X_2)=\tfrac{\sigma^2}{n_1}+\tfrac{\sigma^2}{n_2}\]</li>
+          <li><span>Weak law via Chebyshev</span>\[P(|\overline X-\mu|\ge c)\le\frac{\sigma^2}{nc^2},\ \ n\ge\frac{\sigma^2}{\delta c^2}\]</li>
+          <li><span>Sample variance</span>\[S^2=\tfrac1{n-1}\textstyle\sum(X_i-\overline X)^2,\ \ E[S^2]=\sigma^2\]</li>
+          <li><span>Named sums (independent)</span>\[\text{Poi}+\text{Poi},\ \text{Bin}(\cdot,p)+\text{Bin}(\cdot,p),\ N+N\ \text{stay in family}\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Moment generating functions<small>Week 8</small></h3>
+        <ul class="fl">
+          <li><span>Definition · moments</span>\[M_X(\lambda)=E[e^{\lambda X}],\ \ M_X^{(k)}(0)=E[X^k],\ \ M_X(0)=1\]</li>
+          <li><span>Sum of independent · mean of n i.i.d.</span>\[M_{X+Y}=M_XM_Y,\ \ M_{\overline X}(\lambda)=M_X(\lambda/n)^n\]</li>
+          <li><span>Linear change</span>\[M_{aX+b}(\lambda)=e^{b\lambda}M_X(a\lambda)\]</li>
+          <li><span>Bernoulli · Binomial · Poisson</span>\[1-p+pe^{\lambda},\ \ (1-p+pe^{\lambda})^n,\ \ e^{\theta(e^{\lambda}-1)}\]</li>
+          <li><span>Exp(θ) · Normal(μ, σ²) · Uniform[a, b]</span>\[\tfrac{\theta}{\theta-\lambda},\ \ e^{\mu\lambda+\sigma^2\lambda^2/2},\ \ \tfrac{e^{\lambda b}-e^{\lambda a}}{\lambda(b-a)}\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Central limit theorem<small>Week 8</small></h3>
+        <ul class="fl">
+          <li><span>Sum of n i.i.d.</span>\[S\approx N(n\mu,\ n\sigma^2),\ \ z=\frac{s-n\mu}{\sigma\sqrt n}\]</li>
+          <li><span>Mean</span>\[\overline X\approx N\!\left(\mu,\tfrac{\sigma^2}{n}\right),\ \ z=\frac{\bar x-\mu}{\sigma/\sqrt n}\]</li>
+          <li><span>Counts and proportions</span>\[\text{Bin}(n,p)\approx N(np,np(1-p)),\ \ \hat p\approx N\!\left(p,\tfrac{p(1-p)}n\right)\]</li>
+          <li><span>Solve for n</span>\[\sqrt n=\frac{z\,\sigma}{c}\]</li>
+          <li><span>Tails</span>\[1-F_Z(1)\approx0.159,\ \ 1-F_Z(1.5)\approx0.067,\ \ 1-F_Z(2)\approx0.023\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Gamma, chi-square, normal samples<small>Week 8</small></h3>
+        <ul class="fl">
+          <li><span>Gamma(α, β), β a rate</span>\[f\propto x^{\alpha-1}e^{-\beta x},\ \ E=\tfrac\alpha\beta,\ \ \mathrm{Var}=\tfrac{\alpha}{\beta^2}\]</li>
+          <li><span>Sums</span>\[\textstyle\sum_{i=1}^n\text{Exp}(\beta)=\text{Gamma}(n,\beta),\ \ \text{Gamma}(\alpha_1,\beta)+\text{Gamma}(\alpha_2,\beta)=\text{Gamma}(\alpha_1{+}\alpha_2,\beta)\]</li>
+          <li><span>Chi-square, n degrees of freedom</span>\[Z_1^2+\dots+Z_n^2\sim\chi^2_n=\text{Gamma}\big(\tfrac n2,\tfrac12\big),\ \ E=n,\ \mathrm{Var}=2n\]</li>
+          <li><span>Normal samples</span>\[\overline X\sim N\!\left(\mu,\tfrac{\sigma^2}n\right),\ \ \tfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\ \ \overline X\perp S^2\]</li>
+        </ul>
+      </div>
       <div class="fcard">
         <h3>Joint, marginal, conditional<small>Week 1</small></h3>
         <ul class="fl">
