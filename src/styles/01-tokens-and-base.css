@@ -1,44 +1,58 @@
 /* Tokens (light and dark), base typography */
-/* Saranda House palette: forest-tinted neutrals, house green accent, logo gold highlight.
-   "Correct" is teal so it never reads as the green accent (a selected option vs the right one). */
+/* Layout and type follow the user's GATE CSE site: near-neutral surfaces, quiet borders, a reading font the
+   reader can switch (Aa). Colour is kept for meaning: Saranda House green for interactive things and the
+   current place, logo gold for highlights, teal for correct (so a right answer never looks like a selected
+   option), red for wrong. All text pairs pass WCAG AA in both themes. */
 :root{
-  --bg:#f1f4ef; --surface:#ffffff; --ink:#14201a; --muted:#4f6157; --line:#d3ded5;
-  --accent:#2a6440; --accent-soft:#e1eee3; --on-accent:#ffffff;
+  --bg:#f6f6f2; --surface:#ffffff; --surface-2:#eef0ea; --ink:#1b201c; --muted:#555e57; --line:#dfe2da; --line-strong:#c6cbc2;
+  --accent:#2a6440; --accent-soft:#e3eee5; --on-accent:#ffffff;
   --hi:#87620a; --hi-soft:#f7eed2;
   --ok:#0b7266; --ok-soft:#dbf0ec; --bad:#b3261e; --bad-soft:#fbe6e4;
+  --shadow:0 1px 2px rgba(20,30,20,.05),0 6px 20px rgba(20,30,20,.06);
   /* Atkinson Hyperlegible Next keeps 1 l I, 0 O and rn m apart, which matters for numbers and symbols;
-     JetBrains Mono for figures and labels. --reading-scale is set by the Aa button (S/M/L/XL). */
+     JetBrains Mono for figures and labels. */
   --display:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  /* reading settings (Aa panel, shell.js): font, size, spacing; the head script sets them before first paint */
+  --font-reading:var(--body);
   --reading-scale:1;
+  --navh:58px; --sidew:272px; --tocw:232px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0b140f; --surface:#121e17; --ink:#e3ede5; --muted:#9bb1a2; --line:#233a2c;
-    --accent:#8fd3a1; --accent-soft:#1a3424; --on-accent:#0a1a0f;
+    --bg:#121413; --surface:#191c1a; --surface-2:#212522; --ink:#e5e8e5; --muted:#a2aba4; --line:#2b302d; --line-strong:#3e453f;
+    --accent:#8fd3a1; --accent-soft:#1a2d20; --on-accent:#0a1a0f;
     --hi:#e2b93b; --hi-soft:#2d2610;
     --ok:#4fd0b8; --ok-soft:#0d2c27; --bad:#f27a6f; --bad-soft:#371917;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.25);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b140f; --surface:#121e17; --ink:#e3ede5; --muted:#9bb1a2; --line:#233a2c;
-  --accent:#8fd3a1; --accent-soft:#1a3424; --on-accent:#0a1a0f;
+  --bg:#121413; --surface:#191c1a; --surface-2:#212522; --ink:#e5e8e5; --muted:#a2aba4; --line:#2b302d; --line-strong:#3e453f;
+  --accent:#8fd3a1; --accent-soft:#1a2d20; --on-accent:#0a1a0f;
   --hi:#e2b93b; --hi-soft:#2d2610;
   --ok:#4fd0b8; --ok-soft:#0d2c27; --bad:#f27a6f; --bad-soft:#371917;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.25);
   color-scheme:dark;
 }
+:root[data-font="serif"]{--font-reading:"Literata",Georgia,"Times New Roman",serif}
+:root[data-font="system"]{--font-reading:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root[data-size="xs"]{--reading-scale:.8}
+:root[data-size="s"]{--reading-scale:.9}
+:root[data-size="l"]{--reading-scale:1.12}
+:root[data-size="xl"]{--reading-scale:1.25}
 *{box-sizing:border-box}
-html{font-size:calc(100% * var(--reading-scale))}
+html{font-size:calc(100% * var(--reading-scale));-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(1rem,.97rem + .15vw,1.0625rem);line-height:1.6;margin:0;font-variant-numeric:lining-nums}
-a{color:var(--accent);text-underline-offset:2px}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:72rem;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-h1{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:700;line-height:1.02;letter-spacing:-.01em}
-h2{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:700;line-height:1.1}
-h3{font-size:1.3rem;font-weight:600;line-height:1.2}
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.3rem);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);font-weight:700;line-height:1.18;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:650;line-height:1.3}
+.eyebrow{font-family:var(--body);font-size:.75rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0}
 code,.mono{font-family:var(--mono);font-size:.9em}
 p{margin:0}

@@ -6,7 +6,7 @@
 .brand .brand-bg{fill:var(--accent)}
 .brand .brand-fg{fill:var(--on-accent)}
 .tablist a.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-main > section.page{min-height:calc(100vh - var(--navh,54px) - 190px)}
+main > section.page{min-height:calc(100vh - var(--navh,58px) - 190px)}
 main > section.page > .wrap{padding-block:34px 26px}
 .page.enter,.week.enter{animation:pageIn .32s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -36,42 +36,31 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .kitcard p{color:var(--muted);font-size:.92rem}
 .kitcard .go{font-family:var(--mono);font-size:.8rem;color:var(--accent);padding-top:4px}
 
-/* app layout: sidebar on desktop, top bar + bottom tabs on phones */
-.sidebar{position:fixed;top:0;bottom:0;left:0;width:248px;z-index:25;display:flex;flex-direction:column;gap:20px;padding:22px 14px calc(16px + env(safe-area-inset-bottom,0px));border-right:1px solid var(--line);background:var(--surface);overflow-y:auto}
-.sidebar .brand{padding:0 8px}
-.brand span small{display:block;font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-.side-nav{display:grid;gap:2px}
-.side-nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;transition:background .15s,color .15s}
-.side-nav a svg{width:18px;height:18px;flex:none}
-.side-nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.side-foot{margin-top:auto;display:grid;gap:10px}
-.side-count{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-.side-count b{font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
-.side-count span{font-size:.8rem;color:var(--muted)}
-.sidebar .themebtn{justify-content:center;width:100%;padding:8px 12px}
-main,footer{margin-left:248px}
-.topbar,.bottombar{display:none}
-.exambar{top:calc(env(safe-area-inset-top,0px) + var(--navh,0px) + 12px)}
-@media (hover:hover){ .side-nav a:not(.on):hover{background:var(--bg);color:var(--ink)} }
+/* app layout (after the user's GATE site): a sticky top bar on every size; on wide screens a grouped sidebar
+   on the left and an "On this page" column on the right; on phones the bottom tabs and the More sheet */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--bg)}
+.sidebar{position:fixed;top:var(--navh);bottom:0;left:0;width:var(--sidew);z-index:20;display:flex;flex-direction:column;gap:18px;padding:18px 12px calc(16px + env(safe-area-inset-bottom,0px)) 16px;border-right:1px solid var(--line);background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.toc{position:fixed;top:var(--navh);bottom:0;right:0;width:var(--tocw);z-index:10;padding:30px 18px 40px 8px;overflow-y:auto;font-size:13px}
+main,footer{margin-left:var(--sidew)}
+@media (min-width:1180px){ main,footer{margin-right:var(--tocw)} }
+@media (max-width:1179px){ .toc{display:none} }
+.bottombar{display:none}
+.exambar{top:calc(var(--navh) + 12px)}
 @media (max-width:1023px){
   .sidebar{display:none}
   main,footer{margin-left:0}
-  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}
-  .topbar-title{flex:1;margin:0;font-family:var(--display);font-weight:700;font-size:1.15rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bottombar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+  .bottombar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
   .bottombar a,.bottombar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;border:0;border-radius:12px;background:none;font:inherit;font-size:.7rem;font-weight:600;color:var(--muted);text-decoration:none;cursor:pointer}
   .bottombar svg{width:22px;height:22px}
   .bottombar .on{color:var(--accent);background:var(--accent-soft)}
+  .bottombar button[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .totop{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
-  /* the More sheet opens above the tab bar, which stays tappable (More toggles it) */
-  .bottombar{z-index:45}
-  .bottombar button[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
-  .exambar{top:calc(env(safe-area-inset-top,0px) + var(--navh,54px))}
 }
 /* frosted glass where supported */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb, red 50%, transparent)){
-  .topbar,.bottombar{background:color-mix(in srgb, var(--surface) 80%, transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
+  .topbar{background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+  .bottombar{background:color-mix(in srgb, var(--surface) 82%, transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
 }
 .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;background:rgba(4,10,14,.45);cursor:pointer;touch-action:none;overscroll-behavior:contain}
 .sheet[hidden]{display:none}
