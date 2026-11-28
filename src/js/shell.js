@@ -18,6 +18,24 @@ const MORE_PAGES = ["ga", "formulas", "worked", "patterns", "traps", "resources"
   paint();
 })();
 
+/* ---------- Text size (Aa): S / M / L / XL, saved in this browser; the head script applies it before first paint ---------- */
+(function sizeToggle() {
+  const SIZES = [["s", 0.9, "Small"], ["m", 1, "Medium"], ["l", 1.12, "Large"], ["xl", 1.25, "Extra large"]];
+  const btns = [...document.querySelectorAll(".sizebtn")], root = document.documentElement;
+  let cur = "m"; try { const v = localStorage.getItem("s2prep-size"); if (SIZES.some(s => s[0] === v)) cur = v; } catch (e) {}
+  function apply() {
+    const s = SIZES.find(x => x[0] === cur);
+    root.style.setProperty("--reading-scale", s[1]);
+    btns.forEach(b => { b.innerHTML = '<span class="aa" aria-hidden="true">Aa</span><span class="sz">' + s[0].toUpperCase() + "</span>"; b.setAttribute("aria-label", "Text size: " + s[2] + ". Change text size"); b.title = "Text size: " + s[2]; });
+  }
+  btns.forEach(b => b.addEventListener("click", () => {
+    cur = SIZES[(SIZES.findIndex(x => x[0] === cur) + 1) % SIZES.length][0];
+    try { localStorage.setItem("s2prep-size", cur); } catch (e) {}
+    apply(); document.dispatchEvent(new Event("resize"));
+  }));
+  apply();
+})();
+
 /* ---------- Phone helpers ---------- */
 (function phoneHelpers() {
   const nav = document.querySelector(".topbar");

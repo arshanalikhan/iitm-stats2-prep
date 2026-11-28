@@ -6,9 +6,12 @@
   --accent:#2a6440; --accent-soft:#e1eee3; --on-accent:#ffffff;
   --hi:#87620a; --hi-soft:#f7eed2;
   --ok:#0b7266; --ok-soft:#dbf0ec; --bad:#b3261e; --bad-soft:#fbe6e4;
-  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  /* Atkinson Hyperlegible Next keeps 1 l I, 0 O and rn m apart, which matters for numbers and symbols;
+     JetBrains Mono for figures and labels. --reading-scale is set by the Aa button (S/M/L/XL). */
+  --display:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --reading-scale:1;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -27,7 +30,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+html{font-size:calc(100% * var(--reading-scale))}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(1rem,.97rem + .15vw,1.0625rem);line-height:1.6;margin:0;font-variant-numeric:lining-nums}
 a{color:var(--accent);text-underline-offset:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:72rem;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
