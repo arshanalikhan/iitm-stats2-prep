@@ -58,3 +58,13 @@ section,.week{scroll-margin-top:calc(var(--navh,54px) + 10px)}
   .papers .startrow .btn{flex:1 1 auto}
   .rep-item,.repgroup h3{padding-top:12px}
 }
+
+/* Text size button (next to the theme button) */
+.sizebtn{flex:none;display:inline-flex;align-items:baseline;gap:5px;font:inherit;font-family:var(--mono);font-size:.82rem;line-height:1.6;cursor:pointer;padding:6px 12px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent)}
+.sizebtn .aa{font-family:var(--body);font-weight:700;font-size:1.05em}
+.sizebtn .sz{font-size:.85em;opacity:.85}
+@media (hover:hover){.sizebtn:hover{background:var(--accent);color:var(--on-accent)}}
+.sizebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side-tools{display:flex;gap:8px;width:100%}
+.side-tools .themebtn{flex:1}
+@media (max-width:640px){.topbar .sizebtn{height:42px;min-width:42px;padding:0 10px;justify-content:center;align-items:center}}
