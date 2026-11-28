@@ -95,3 +95,10 @@
   .recall{padding:12px 12px 14px}
   .mark-studied,.btn.rate,.st-toggle,.self-test .st-reveal{min-height:40px}
 }
+
+/* GATE layout: no number column, text fills the content column */
+#notes .week{grid-template-columns:minmax(0,1fr)}
+#notes .week .rail{display:none}
+#notes .body p,#notes .callout,#notes .wk-lead,#notes .q-text,.sec-head p{max-width:none}
+.plan-tbl td.prio-A,.plan-tbl td.prio-B{font-weight:700}
+.plan-tbl td:first-child{text-align:center}
