@@ -1,0 +1,158 @@
+/* ---------- Week pages: past-paper patterns per notes section, and recall cards ---------- */
+// SEC_PAT: for each notes section ("w5-2" is the second heading of Week 5's notes), the Quiz 2 (q2) and Quiz 1 (q1)
+// pattern codes it covers (codes from patterns2-data.js and patterns-data.js). It feeds the priority line under
+// each heading: A = asked in at least 6 of the 12 past Quiz 2 papers, B = 2 to 5, C = at most 1.
+const SEC_PAT = {
+  "w0-1": { q2: ["W0"], q1: ["W0"] },
+  "w1-1": { q2: [], q1: ["J2", "J3"] },
+  "w1-2": { q2: ["J1"], q1: ["J1"] },
+  "w1-3": { q2: ["J4"], q1: ["J4"] },
+  "w1-4": { q2: [], q1: ["J6"] },
+  "w1-5": { q2: [], q1: ["J5"] },
+  "w2-1": { q2: ["I1"], q1: ["I1"] },
+  "w2-2": { q2: [], q1: [] },
+  "w2-3": { q2: ["F2"], q1: ["F1", "F2"] },
+  "w2-4": { q2: [], q1: ["F3", "F4"] },
+  "w2-5": { q2: ["M1"], q1: ["M1"] },
+  "w3-1": { q2: ["E1"], q1: ["E1", "E2"] },
+  "w3-2": { q2: [], q1: ["V1"] },
+  "w3-3": { q2: ["C2"], q1: ["C2"] },
+  "w3-4": { q2: ["C1"], q1: ["C1"] },
+  "w3-5": { q2: [], q1: ["B1", "B2"] },
+  "w4-1": { q2: [], q1: ["D1"] },
+  "w4-2": { q2: [], q1: [] },
+  "w4-3": { q2: ["P1", "P2"], q1: ["P1", "P2", "P5"] },
+  "w4-4": { q2: ["P3"], q1: ["P3"] },
+  "w5-1": { q2: ["T1"] }, "w5-2": { q2: ["X1"] }, "w5-3": { q2: ["H1"] },
+  "w6-1": { q2: ["K1"] }, "w6-2": { q2: ["U1"] }, "w6-3": { q2: ["K2"] }, "w6-4": { q2: ["K3"] }, "w6-5": { q2: ["K4"] }, "w6-6": { q2: [] },
+  "w7-1": { q2: ["S1"] }, "w7-2": { q2: ["S4"] }, "w7-3": { q2: ["S2"] }, "w7-4": { q2: ["S3"] },
+  "w8-1": { q2: ["G1"] }, "w8-2": { q2: ["L1"] }, "w8-3": { q2: [] }, "w8-4": { q2: [] }
+};
+
+// RECALL: quick checks shown at the end of a notes section (s), in the style of the GATE site's recall cards.
+// One right option (a, 0-based); e is the reason shown after answering. Original settings, every answer checked in Python.
+const RECALL = [
+  // Week 0
+  { id: "w0-geo-tail", s: "w0-1", q: R`\(X\sim\) Geometric(0.25) counts the trials up to and including the first success. What is \(P(X\gt3)\)?`,
+    o: ["0.3164", "0.4219", "0.1055", "0.5781"], a: 1, e: R`\(X\gt3\) means the first three trials all fail: \((1-0.25)^3=0.4219\). 0.1055 is \(P(X=4)\), and 0.3164 is \(P(X\gt4)\).` },
+  { id: "w0-mean-var", s: "w0-1", q: "For every value of its parameter, which distribution has its mean equal to its variance?",
+    o: ["Binomial(n, p)", "Geometric(p)", "Poisson(λ)", "Bernoulli(p)"], a: 2, e: "Poisson(λ) has mean λ and variance λ. A binomial's variance np(1 − p) is smaller than its mean np." },
+
+  // Week 1
+  { id: "w1-formula-c", s: "w1-1", q: R`\(f_{XY}(x,y)=c\,(x+y)\) for \(x,y\in\{1,2\}\). What is \(c\)?`,
+    o: [R`\(\frac1{12}\)`, R`\(\frac1{10}\)`, R`\(\frac16\)`, R`\(\frac14\)`], a: 0, e: R`The four cells are \(2c,3c,3c,4c\), and they must add to 1: \(12c=1\).` },
+  { id: "w1-marginal", s: "w1-2", q: R`\(f_{XY}(x,y)=\frac{x+y}{12}\) for \(x,y\in\{1,2\}\). What is \(f_X(1)\)?`,
+    o: [R`\(\frac7{12}\)`, R`\(\frac5{12}\)`, R`\(\frac12\)`, R`\(\frac2{12}\)`], a: 1, e: R`Add the row \(x=1\): \(\frac{1+1}{12}+\frac{1+2}{12}=\frac5{12}\).` },
+  { id: "w1-chain", s: "w1-3", q: R`\(f_X(1)=0.6\) and \(f_{Y\mid X=1}(2)=0.25\). What is \(f_{XY}(1,2)\)?`,
+    o: ["0.85", "0.4167", "0.25", "0.15"], a: 3, e: R`\(f_{XY}(1,2)=f_X(1)\,f_{Y\mid X=1}(2)=0.6\times0.25=0.15\). Dividing (0.4167) is the step in the other direction.` },
+  { id: "w1-split", s: "w1-4", q: R`Calls in an hour: \(N\sim\) Poisson(10). Each call is a sale with probability 0.3, independently. The number of sales is`,
+    o: ["Binomial(10, 0.3)", "Poisson(3)", "Poisson(10)", "Poisson(7)"], a: 1, e: "Splitting a Poisson count keeps it Poisson, with rate λp = 3; the other calls are Poisson(7), independent of the sales. Binomial(10, 0.3) would need exactly 10 calls." },
+  { id: "w1-three", s: "w1-5", q: R`For any three discrete random variables, \(P(X=1,Y=0,Z=1)\) equals`,
+    o: [R`\(P(X=1)\,P(Y=0)\,P(Z=1)\)`, R`\(P(X=1)\,P(Y=0\mid X=1)\,P(Z=1\mid X=1,Y=0)\)`, R`\(P(Z=1\mid X=1,Y=0)\,/\,P(X=1,Y=0)\)`, R`\(P(X=1,Y=0)+P(Z=1)\)`], a: 1,
+    e: "The chain rule needs no independence. The plain product of the three marginals is right only for independent variables." },
+
+  // Week 2
+  { id: "w2-zero-cell", s: "w2-1", q: "In a joint PMF table one cell is 0, while its row total and its column total are both positive. Then X and Y are",
+    o: ["independent", "dependent", "independent only if the table is square", "impossible to judge without the other cells"], a: 1,
+    e: R`Independence needs \(f_{XY}(x,y)=f_X(x)f_Y(y)\) in every cell. Here the cell is 0 but the product is positive, so that one cell proves dependence.` },
+  { id: "w2-exactly-one", s: "w2-2", q: R`\(X_1,X_2,X_3\) are i.i.d. Bernoulli(0.2). What is the probability that exactly one of them is 1?`,
+    o: ["0.128", "0.488", "0.384", "0.2"], a: 2, e: R`Pick which one: \(3\times0.2\times0.8^2=0.384\). 0.128 forgets the factor 3, and 0.488 is "at least one", \(1-0.8^3\).` },
+  { id: "w2-sum-uniform", s: "w2-3", q: R`\(X,Y\) are i.i.d. Uniform\(\{1,2,3\}\). What is \(P(X+Y=4)\)?`,
+    o: [R`\(\frac19\)`, R`\(\frac29\)`, R`\(\frac13\)`, R`\(\frac49\)`], a: 2, e: "Three of the nine equally likely pairs give 4: (1, 3), (2, 2) and (3, 1)." },
+  { id: "w2-cond-sum", s: "w2-4", q: R`\(X\sim\) Poisson(2) and \(Y\sim\) Poisson(3) are independent. Given \(X+Y=5\), \(X\) is`,
+    o: ["Poisson(2)", "Binomial(5, 0.6)", "Uniform{0, 1, …, 5}", "Binomial(5, 0.4)"], a: 3,
+    e: R`Given the total, each of the 5 events comes from \(X\) with probability \(\frac2{2+3}=0.4\). Binomial(5, 0.6) is the conditional distribution of \(Y\).` },
+  { id: "w2-max", s: "w2-5", q: R`\(X,Y\) are i.i.d. with \(P(X\le3)=0.6\). What is \(P(\max(X,Y)\le3)\)?`,
+    o: ["0.36", "0.6", "0.84", "0.16"], a: 0, e: R`The maximum is at most 3 only if both are: \(0.6^2=0.36\). 0.84 is \(P(\min(X,Y)\le3)=1-0.4^2\).` },
+
+  // Week 3
+  { id: "w3-ex2", s: "w3-1", q: R`\(X\) takes the values 0, 1, 2 with probabilities 0.5, 0.3, 0.2. What is \(E[X^2]\)?`,
+    o: ["0.49", "0.7", "1.1", "1.4"], a: 2, e: R`\(E[X^2]=0(0.5)+1(0.3)+4(0.2)=1.1\). 0.49 is \((E[X])^2\): the mean of the square is not the square of the mean.` },
+  { id: "w3-var-lin", s: "w3-2", q: R`\(\mathrm{Var}(X)=4\). What is \(\mathrm{Var}(3-2X)\)?`,
+    o: ["−8", "8", "11", "16"], a: 3, e: R`\(\mathrm{Var}(a+bX)=b^2\,\mathrm{Var}(X)=4\times4=16\). The shift adds nothing, and a variance is never negative.` },
+  { id: "w3-cov", s: "w3-3", q: R`\(\mathrm{Cov}(X,Y)=2\) and \(\mathrm{Var}(Y)=3\). What is \(\mathrm{Cov}(X+Y,\,Y)\)?`,
+    o: ["2", "5", "6", "3"], a: 1, e: R`Covariance splits over sums: \(\mathrm{Cov}(X,Y)+\mathrm{Cov}(Y,Y)=2+3=5\).` },
+  { id: "w3-rho", s: "w3-4", q: R`\(\mathrm{Cov}(X,Y)=-3\), \(\mathrm{Var}(X)=4\) and \(\mathrm{Var}(Y)=9\). What is \(\rho(X,Y)\)?`,
+    o: ["−0.5", "−0.083", "−0.25", "0.5"], a: 0, e: R`\(\rho=\frac{-3}{\sqrt4\,\sqrt9}=\frac{-3}{6}=-0.5\). Divide by the SDs, not the variances (that gives −3/36 = −0.083).` },
+  { id: "w3-markov", s: "w3-5", q: R`\(X\ge0\) has mean 5. What does Markov's inequality say about \(P(X\ge20)\)?`,
+    o: ["it is at most 0.25", "it is at least 0.75", "it is at most 0.0625", "it is exactly 0.25"], a: 0,
+    e: R`\(P(X\ge a)\le\frac{E[X]}{a}=\frac5{20}=0.25\). Markov only gives an upper bound, never an exact value.` },
+
+  // Week 4
+  { id: "w4-jump", s: "w4-1", q: R`A CDF is flat on both sides of \(x=2\) and jumps there from 0.3 to 0.7. What is \(P(X=2)\)?`,
+    o: ["0.7", "0.4", "0.3", "0"], a: 1, e: R`A point probability is the size of the jump, \(0.7-0.3\). \(F(2)=0.7\) is \(P(X\le2)\).` },
+  { id: "w4-point", s: "w4-2", q: R`\(X\) is continuous with PDF \(f\) and CDF \(F\). What is \(P(X=3)\)?`,
+    o: [R`\(f(3)\)`, R`\(F(3)\)`, "0", R`\(1-F(3)\)`], a: 2, e: R`A continuous CDF has no jumps, so every single point has probability 0. \(f(3)\) is a density, not a probability.` },
+  { id: "w4-k", s: "w4-3", q: R`\(f(x)=kx\) on \([0,3]\) and 0 elsewhere. What is \(k\)?`,
+    o: [R`\(\frac13\)`, R`\(\frac29\)`, R`\(\frac19\)`, R`\(\frac23\)`], a: 1, e: R`The area must be 1: \(\int_0^3kx\,dx=\frac92k=1\). Setting the top height \(f(3)=3k\) to 1 gives the wrong \(\frac13\).` },
+  { id: "w4-memoryless", s: "w4-4", q: R`\(X\) is exponential with mean 4. What is \(P(X\gt8\mid X\gt4)\)?`,
+    o: [R`\(e^{-2}\approx0.135\)`, R`\(e^{-1}\approx0.368\)`, "0.5", R`\(e^{-4}\approx0.018\)`], a: 1,
+    e: R`Memoryless: \(P(X\gt8\mid X\gt4)=P(X\gt4)=e^{-4/4}=e^{-1}\). \(e^{-2}\) is \(P(X\gt8)\) with no condition.` },
+
+  // Week 5
+  { id: "w5-lin-normal", s: "w5-1", q: R`\(X\sim\) Normal(1, 4). What is the distribution of \(Y=2X+1\)?`,
+    o: ["Normal(3, 8)", "Normal(3, 16)", "Normal(2, 16)", "Normal(3, 9)"], a: 1,
+    e: R`\(aX+b\sim\) Normal\((a\mu+b,\ a^2\sigma^2)\) = Normal(2 + 1, 4 × 4). The variance scales by \(a^2\), not by \(a\).` },
+  { id: "w5-scale-pdf", s: "w5-1", q: R`\(X\) has PDF \(f_X\) on \((0,\infty)\). The PDF of \(Y=X/2\) is`,
+    o: [R`\(\tfrac12f_X(y/2)\)`, R`\(f_X(2y)\)`, R`\(2f_X(2y)\)`, R`\(\tfrac12f_X(2y)\)`], a: 2,
+    e: R`\(x=2y\) and \(\left|\frac{dx}{dy}\right|=2\), so \(f_Y(y)=2f_X(2y)\). Check with the CDF: \(F_Y(y)=F_X(2y)\), then differentiate.` },
+  { id: "w5-ex2-unif", s: "w5-2", q: R`\(X\sim\) Uniform[0, 2]. What is \(E[X^2]\)?`,
+    o: [R`\(1\)`, R`\(\frac43\)`, R`\(\frac13\)`, R`\(2\)`], a: 1, e: R`\(\int_0^2x^2\cdot\frac12\,dx=\frac86=\frac43\). \(\frac13\) is the variance, \(\frac43-1^2\).` },
+  { id: "w5-mean-4x3", s: "w5-2", q: R`\(X\) has PDF \(4x^3\) on \([0,1]\). What is \(E[X]\)?`,
+    o: [R`\(\frac12\)`, R`\(\frac23\)`, R`\(\frac45\)`, R`\(\frac15\)`], a: 2, e: R`\(\int_0^1x\cdot4x^3\,dx=\frac45\). \(\frac23\) is \(E[X^2]\), and \(\frac12\) is the midpoint, which ignores the shape.` },
+  { id: "w5-mixture", s: "w5-3", q: R`\(X\) is 0 or 1 with probability \(\frac12\) each. Given \(X=0\), \(Y\sim\) Exp(1); given \(X=1\), \(Y\sim\) Exp(4). For \(y\gt0\) the PDF of \(Y\) is`,
+    o: [R`\(\frac12(e^{-y}+e^{-4y})\)`, R`\(e^{-y}+4e^{-4y}\)`, R`\(\frac12e^{-y}+2e^{-4y}\)`, R`\(2e^{-5y}\)`], a: 2,
+    e: R`\(f_Y(y)=\frac12\cdot e^{-y}+\frac12\cdot4e^{-4y}\). The first option drops the rate 4 in front of \(e^{-4y}\), so it does not integrate to 1.` },
+  { id: "w5-equal-sigma", s: "w5-3", q: "Scores are Normal(50, 9) in group A and Normal(56, 9) in group B, and a student is equally likely to be in either. A student scored 53. What is P(A | 53)?",
+    o: ["0.25", "0.5", "0.75", "0.6"], a: 1, e: "53 is one SD (3) from both means and the σ's are equal, so the two densities at 53 are equal: the answer stays at the prior, 0.5." },
+
+  // Week 6
+  { id: "w6-exp-c", s: "w6-1", q: R`\(f_{XY}(x,y)=c\,e^{-(2x+5y)}\) for \(x,y\gt0\). What is \(c\)?`,
+    o: [R`\(\frac1{10}\)`, R`\(7\)`, R`\(10\)`, R`\(1\)`], a: 2, e: R`It factors into the Exp(2) and Exp(5) densities \(2e^{-2x}\cdot5e^{-5y}\), so \(c=2\times5=10\).` },
+  { id: "w6-line", s: "w6-1", q: R`\(X\) and \(Y\) are jointly continuous. What is \(P(X=Y)\)?`,
+    o: [R`\(\frac12\)`, "0", "it depends on the joint density", R`\(f_{XY}(x,x)\)`], a: 1, e: "The line y = x has no area, so it carries no probability under any joint density." },
+  { id: "w6-small-tri", s: "w6-2", q: R`\((X,Y)\) is uniform on the triangle with corners (0, 0), (2, 0) and (0, 2). What is \(P(X+Y\lt1)\)?`,
+    o: [R`\(\frac12\)`, R`\(\frac18\)`, R`\(\frac13\)`, R`\(\frac14\)`], a: 3, e: R`\(X+Y\lt1\) is a triangle half as wide and half as tall: area \(\frac12\) out of 2, so \(\frac14\).` },
+  { id: "w6-curve", s: "w6-2", q: R`\((X,Y)\) is uniform on the unit square. What is \(P(Y\lt X^2)\)?`,
+    o: [R`\(\frac12\)`, R`\(\frac13\)`, R`\(\frac23\)`, R`\(\frac14\)`], a: 1, e: R`The area under \(y=x^2\) on [0, 1] is \(\int_0^1x^2\,dx=\frac13\), and the square has area 1.` },
+  { id: "w6-tri-marginal", s: "w6-3", q: R`\((X,Y)\) is uniform on the triangle \(0\lt y\lt x\lt1\). What is \(f_X(x)\) on (0, 1)?`,
+    o: [R`\(1\)`, R`\(2(1-x)\)`, R`\(x\)`, R`\(2x\)`], a: 3, e: R`The joint density is 2 (the area is \(\frac12\)) and the slice at \(x\) has length \(x\), so \(f_X(x)=2x\): not uniform.` },
+  { id: "w6-indep", s: "w6-4", q: "For which joint density are X and Y independent?",
+    o: [R`\(x+y\) on \([0,1]^2\)`, R`\(8xy\) on \(0\lt y\lt x\lt1\)`, R`\(6xy^2\) on \([0,1]^2\)`, R`uniform on the disc \(x^2+y^2\lt1\)`], a: 2,
+    e: R`\(6xy^2=2x\cdot3y^2\) on a rectangle. A sum never factors, and a triangle or a disc ties the ranges of \(X\) and \(Y\) together.` },
+  { id: "w6-cond", s: "w6-5", q: R`\(f_{XY}(x,y)=x+y\) on the unit square. What is \(f_{X\mid Y=0}(x)\)?`,
+    o: [R`\(x\)`, R`\(2x\)`, R`\(x+\frac12\)`, R`\(1\)`], a: 1, e: R`The slice at \(y=0\) is \(x\), and its area is \(f_Y(0)=\frac12\). Rescaled to area 1: \(\frac{x}{1/2}=2x\).` },
+  { id: "w6-hist", s: "w6-6", q: "A histogram with bins of width 0.5 has 30 of 200 data values in one bin. What is its density estimate on that bin?",
+    o: ["0.15", "0.3", "0.075", "30"], a: 1, e: R`Fraction in the bin divided by the width: \(\frac{30/200}{0.5}=0.3\). 0.15 is the fraction alone.` },
+
+  // Week 7
+  { id: "w7-sd-mean", s: "w7-1", q: R`\(X_1,\dots,X_{25}\) are i.i.d. with variance 16. What is the SD of \(\overline X\)?`,
+    o: ["0.64", "0.8", "3.2", "4"], a: 1, e: R`\(\mathrm{Var}(\overline X)=\frac{16}{25}=0.64\), so the SD is 0.8. 0.64 is the variance.` },
+  { id: "w7-diff", s: "w7-1", q: R`\(X_1,X_2\) are i.i.d. with variance 3. What is \(\mathrm{Var}(X_1-X_2)\)?`,
+    o: ["0", "3", "6", "9"], a: 2, e: R`Variances add even for a difference: \(3+3=6\). It would be 0 only if \(X_1\) and \(X_2\) were the same variable.` },
+  { id: "w7-cheb", s: "w7-2", q: R`i.i.d. samples with variance 4 and \(n=100\). What bound does Chebyshev give for \(P(|\overline X-\mu|\ge0.5)\)?`,
+    o: ["16", "0.08", "0.16", "0.4"], a: 2, e: R`\(\frac{\sigma^2}{nc^2}=\frac{4}{100\times0.25}=0.16\). Leaving out \(n\) gives 16, which says nothing.` },
+  { id: "w7-svar", s: "w7-3", q: R`A sample is 2, 4, 4, 6. What is the sample variance \(S^2\)?`,
+    o: [R`\(2\)`, R`\(\frac83\)`, R`\(8\)`, R`\(4\)`], a: 1, e: R`\(\overline x=4\) and \(\sum(x_i-\overline x)^2=4+0+0+4=8\). The course divides by \(n-1=3\); dividing by 4 gives 2.` },
+  { id: "w7-normal-diff", s: "w7-4", q: R`\(X\sim\) Normal(3, 4) and \(Y\sim\) Normal(1, 5) are independent. Then \(X-Y\) is`,
+    o: ["Normal(2, −1)", "Normal(2, 9)", "Normal(4, 9)", "Normal(2, 1)"], a: 1, e: "The means subtract (3 − 1) but the variances add (4 + 5)." },
+  { id: "w7-binom-sum", s: "w7-4", q: R`\(X\sim\) Binomial(6, 0.3) and \(Y\sim\) Binomial(4, 0.3) are independent. Then \(X+Y\) is`,
+    o: ["Binomial(10, 0.6)", "Binomial(24, 0.3)", "Binomial(10, 0.3)", "Poisson(3)"], a: 2, e: "With the same p the trials simply add up: 6 + 4 trials, each a success with probability 0.3." },
+
+  // Week 8
+  { id: "w8-read-pmf", s: "w8-1", q: R`\(M_X(\lambda)=0.2+0.5e^{\lambda}+0.3e^{3\lambda}\). What is \(P(X=3)\)?`,
+    o: ["0.5", "0.2", "0.3", "0"], a: 2, e: R`Each term \(p\,e^{k\lambda}\) is the value \(k\) with probability \(p\): \(P(X=3)=0.3\), \(P(X=1)=0.5\), \(P(X=0)=0.2\).` },
+  { id: "w8-mean-mgf", s: "w8-1", q: R`\(X_1,\dots,X_n\) are i.i.d. with MGF \(M(\lambda)\). The MGF of \(\overline X\) is`,
+    o: [R`\(M(\lambda)^n\)`, R`\(M(\lambda/n)\)`, R`\(\big(M(\lambda/n)\big)^n\)`, R`\(n\,M(\lambda/n)\)`], a: 2,
+    e: R`Each term is scaled by \(\frac1n\) (argument \(\lambda/n\)), then the \(n\) independent MGFs multiply. \(M(\lambda)^n\) is the MGF of the sum.` },
+  { id: "w8-clt-mean", s: "w8-2", q: R`i.i.d. values with mean 10 and SD 2, and \(n=100\). By the CLT, \(\overline X\) is approximately`,
+    o: ["Normal(10, 4)", "Normal(10, 0.04)", "Normal(1000, 400)", "Normal(10, 0.2)"], a: 1,
+    e: R`\(\overline X\approx\) Normal\((\mu,\ \sigma^2/n)\) = Normal(10, 4/100). Normal(1000, 400) is the sum, and 0.2 is the SD of the mean, not its variance.` },
+  { id: "w8-clt-sum-sd", s: "w8-2", q: "100 i.i.d. values each have mean 10 and SD 2. What is the SD of their sum?",
+    o: ["200", "20", "0.2", "400"], a: 1, e: R`\(\mathrm{Var}=100\times4=400\), so the SD is \(\sqrt{400}=20=\sigma\sqrt n\). 200 multiplies the SD by \(n\).` },
+  { id: "w8-gamma", s: "w8-3", q: "The sum of 4 i.i.d. Exp(2) variables is",
+    o: ["Exp(8)", "Gamma(2, 4)", "Gamma(4, 2)", "Exp(2)"], a: 2, e: "n i.i.d. Exp(λ) add up to Gamma(n, λ). Check the mean: 4/2 = 2, which is 4 × 1/2." },
+  { id: "w8-normal-mean", s: "w8-4", q: R`\(X_1,\dots,X_9\) are i.i.d. Normal(5, 36). The distribution of \(\overline X\) is`,
+    o: ["exactly Normal(5, 36)", "exactly Normal(5, 4)", "only approximately Normal(5, 4), by the CLT", "exactly Normal(45, 324)"], a: 1,
+    e: R`For normal data the sample mean is exactly normal, with variance \(\frac{36}9=4\); no CLT is needed. Normal(45, 324) is the sum.` }
+];
