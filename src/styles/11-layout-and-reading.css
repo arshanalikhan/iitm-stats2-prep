@@ -102,8 +102,7 @@ main :is(h1,h2,h3,h4,li,.fcard,.wx,[id]){scroll-margin-top:calc(var(--navh) + 18
 :root[data-spacing="wide"] main :is(.katex,pre,code,kbd,.pt,table){letter-spacing:normal;word-spacing:normal}
 .sec-head p{font-size:1.04em;color:var(--muted)}
 /* section headings inside a page or a week: a rule above, like the GATE site's h2 */
-main > section.page > .wrap > h3,#notes .week .body > h3{font-size:1.3rem;line-height:1.28;padding-top:.8em;border-top:1px solid var(--line)}
-#notes .week .body > h3:first-child{border-top:0;padding-top:0}
+main > section.page > .wrap > h3{font-size:1.3rem;line-height:1.28;padding-top:.8em;border-top:1px solid var(--line)}
 
 /* ---------- quieter cards ---------- */
 :is(.kitcard,.stat,.paper,.insight,.fcard,.day,.tile,.aboutcard,.pg,.weekchart,.countdown-card){border-radius:10px}

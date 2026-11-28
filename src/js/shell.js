@@ -107,7 +107,7 @@ function slugify(s) { return s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9
 function tocCandidates(page) {
   const sec = document.getElementById(page); if (!sec) return [];
   let list;
-  if (page === "notes") list = [...sec.querySelectorAll(".week:not([hidden]) .body > h3")];
+  if (page === "notes") { const pane = sec.querySelector(".week:not([hidden]) .wk-pane:not([hidden])"); list = pane ? [...pane.querySelectorAll("h3")].filter(h => !h.closest(".q, .recall")) : []; }
   else if (page === "home") list = [...sec.querySelectorAll(".sec-head h2")];
   else list = [...sec.querySelectorAll(".sec-head h2, .wrap > h3, .wgroup > h3, .fcard > h3, .ga-head > h3")].filter((h, i, all) => !(h.matches(".sec-head h2") && h === all[0]));
   return list.filter(h => h.getClientRects().length);
@@ -115,19 +115,23 @@ function tocCandidates(page) {
 function buildToc(page) {
   if (!tocEl) return;
   tocHeads = tocCandidates(page); tocLinks = []; tocEl.innerHTML = "";
-  if (tocHeads.length < 2) { tocEl.classList.add("empty"); return; }
+  const weekPage = page === "notes";   // week pages also carry the progress card (study.js)
+  if (tocHeads.length < 2 && !weekPage) { tocEl.classList.add("empty"); return; }
   tocEl.classList.remove("empty");
-  tocEl.appendChild(el("p", "toc-title", "On this page"));
-  const ul = el("ul"), sub = ".fcard > h3, .wgroup > h3, .ga-head > h3", mixed = tocHeads.some(h => !h.matches(sub));   // indent only under a parent entry
-  tocHeads.forEach(h => {
-    const label = headText(h);
-    if (!h.id) { const base = page + "-" + slugify(label); let id = base, n = 2; while (document.getElementById(id)) id = base + "-" + n++; h.id = id; }
-    const li = el("li", mixed && h.matches(sub) ? "l3" : null), a = el("a", null, label);
-    a.href = "#" + h.id;
-    a.addEventListener("click", e => { e.preventDefault(); h.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); });
-    li.appendChild(a); ul.appendChild(li); tocLinks.push(a);
-  });
-  tocEl.appendChild(ul); tocSpy();
+  if (tocHeads.length >= 2) {
+    tocEl.appendChild(el("p", "toc-title", "On this page"));
+    const ul = el("ul"), sub = ".fcard > h3, .wgroup > h3, .ga-head > h3", mixed = tocHeads.some(h => !h.matches(sub));   // indent only under a parent entry
+    tocHeads.forEach(h => {
+      const label = headText(h);
+      if (!h.id) { const base = page + "-" + slugify(label); let id = base, n = 2; while (document.getElementById(id)) id = base + "-" + n++; h.id = id; }
+      const li = el("li", mixed && h.matches(sub) ? "l3" : null), a = el("a", null, label);
+      a.href = "#" + h.id;
+      a.addEventListener("click", e => { e.preventDefault(); h.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); });
+      li.appendChild(a); ul.appendChild(li); tocLinks.push(a);
+    });
+    tocEl.appendChild(ul); tocSpy();
+  }
+  if (weekPage) tocEl.appendChild(progressCard(curWeek));
 }
 function tocSpy() {
   if (!tocLinks.length) return;
@@ -150,7 +154,7 @@ window.addEventListener("scroll", () => { if (tocRaf) return; tocRaf = requestAn
     PAGE_ORDER.forEach(p => add(PAGE_NAMES[p], "Page", p));
     document.querySelectorAll("#notes .week").forEach(a => {
       const wl = weekLabel(a.id);
-      a.querySelectorAll(".body > h3").forEach(h => add(textOf(h), wl + " notes", a.id, h, textOf(h.nextElementSibling).slice(0, 240)));
+      a.querySelectorAll(".nsec").forEach(sc => { const h = sc.querySelector(".nsec-head > h3"); if (h) add(textOf(h), wl + " notes", a.id, h, textOf(sc.querySelector(".nsec-body")).slice(0, 240)); });
       a.querySelectorAll(".notes > li").forEach(li => { const b = li.querySelector("b"); if (b) add(textOf(b).replace(/[:.]$/, ""), wl + " notes", a.id, li, textOf(li)); });
     });
     ["home", "ga", "formulas", "worked", "patterns", "practice", "drills", "mock", "traps", "resources"].forEach(p => {
@@ -254,7 +258,7 @@ function renderPager(page) {
   if (i < PAGE_ORDER.length - 1) { const n = el("a", "pg next"); n.href = "#" + PAGE_ORDER[i + 1]; n.append(el("span", "l", "Next"), el("span", "n", PAGE_NAMES[PAGE_ORDER[i + 1]] + " →")); nav.appendChild(n); }
 }
 function hashNow() { try { return decodeURIComponent((location.hash || "").slice(1)); } catch (e) { return ""; } }
-function isRoute(h) { return PAGE_ORDER.includes(h) || !!ALIAS[h] || /^w[0-8]$/.test(h) || /^d-[a-z]+$/.test(h) || /^ga[1-8]$/.test(h); }
+function isRoute(h) { return PAGE_ORDER.includes(h) || !!ALIAS[h] || WEEK_ROUTE.test(h) || /^d-[a-z]+$/.test(h) || /^ga[1-8]$/.test(h); }
 function go(h) {
   const fromSheet = sheetEntry; sheetEntry = false;   // a page opened from the More sheet takes over the sheet's history entry
   route(h);
@@ -314,8 +318,9 @@ let routedHash = null;   // the hash last routed, so Back (popstate, then hashch
 function route(hIn) {
   const h = hIn == null ? hashNow() : hIn;
   routedHash = h;
-  let page = h || "home", target = null, week = null, drill = null;
-  if (/^w[0-8]$/.test(h)) { page = "notes"; week = h; }
+  let page = h || "home", target = null, week = null, tab = null, drill = null;
+  const wm = WEEK_ROUTE.exec(h);
+  if (wm) { page = "notes"; week = wm[1]; tab = wm[2] || "notes"; }
   else if (/^d-[a-z]+$/.test(h)) { page = "drills"; drill = h.slice(2); }
   else if (/^ga[1-8]$/.test(h)) { page = "ga"; target = h; }
   else if (ALIAS[h]) [page, target] = ALIAS[h];
@@ -325,7 +330,7 @@ function route(hIn) {
   let applied = false;
   const apply = () => {
     if (applied) return; applied = true;
-    if (page === "notes") showWeek(week || curWeek);
+    if (page === "notes") showWeek(week || curWeek, tab);
     if (drill && DRILLS.some(d => d.id === drill)) { dstate.cur = drill; saveDrills(); }
     document.querySelectorAll("main > section.page").forEach(s => { const on = s.id === page; s.hidden = !on; if (on && pageChanged && !useVT) { s.classList.remove("enter"); void s.offsetWidth; s.classList.add("enter"); } });
     document.querySelectorAll("[data-page]").forEach(a => { const on = a.dataset.page === page; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -354,6 +359,7 @@ function route(hIn) {
 
 
 /* ---------- Boot ---------- */
+initWeekPages();   // study.js: sections, recall cards, tabs (before the footers are added)
 buildWeekFooters();
 buildChips();
 updateCountdowns();

@@ -11,11 +11,12 @@ function paintWeekNav() {
     if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   });
 }
-function showWeek(id) {
+function showWeek(id, tab) {
   const changed = id !== curWeek;
   curWeek = id; saveJSON(CURWEEK_KEY, id);
   document.querySelectorAll("#notes .week").forEach(a => { const on = a.id === id; a.hidden = !on; if (on && changed) { a.classList.remove("enter"); void a.offsetWidth; a.classList.add("enter"); } });
   paintWeekNav();
+  setWeekTab(id, tab || "notes");   // study.js: Notes · Formulae · Past quizzes
 }
 function weekLabel(id) { return id === "w0" ? "W0 recap" : "Week " + id.slice(1); }
 function buildWeekFooters() {
@@ -26,7 +27,7 @@ function buildWeekFooters() {
     const rv = el("button", "btn reviewbtn"); rv.type = "button";
     const paint = () => { const on = !!reviewed[id]; rv.textContent = on ? "✓ Week reviewed" : "Mark week as reviewed"; rv.setAttribute("aria-pressed", String(on)); };
     rv.addEventListener("click", () => { reviewed[id] = !reviewed[id]; saveJSON(WEEKS_KEY, reviewed); paint(); paintWeekNav(); });
-    paint();
+    paint(); weekFootPaint[id] = paint;
     const nav = el("div", "wkpager");
     if (i > 0) { const p = el("a", "btn", "← " + weekLabel(WEEK_IDS[i - 1])); p.href = "#" + WEEK_IDS[i - 1]; nav.appendChild(p); }
     const pr = el("a", "btn", "Practise " + weekLabel(id)); pr.href = "#practice"; pr.addEventListener("click", () => { filter = id.slice(1); qpage = 0; savePractice(); buildChips(); renderPractice(); });

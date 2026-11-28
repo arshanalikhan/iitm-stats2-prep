@@ -24,12 +24,12 @@ SCRIPTS = [
     # data
     "data/questions/helpers.js", "data/questions/week0.js", "data/questions/week1.js", "data/questions/week2.js",
     "data/questions/week3.js", "data/questions/week4.js",
-    "data/questions/week5.js", "data/questions/week6.js", "data/questions/week7.js", "data/questions/week8.js", "data/mocks.js", "data/patterns-data.js", "data/patterns2-data.js", "data/ga.js",
+    "data/questions/week5.js", "data/questions/week6.js", "data/questions/week7.js", "data/questions/week8.js", "data/mocks.js", "data/patterns-data.js", "data/patterns2-data.js", "data/ga.js", "data/recall.js",
     # app
     "js/core.js",
     "js/drills/helpers.js", "js/drills/week1.js", "js/drills/week2.js", "js/drills/week3.js", "js/drills/week4.js",
     "js/drills/week5.js", "js/drills/week6.js", "js/drills/week7.js", "js/drills/week8.js",
-    "js/practice.js", "js/drills-ui.js", "js/mock.js", "js/patterns.js", "js/ga.js", "js/notes.js", "js/home.js", "js/share.js",
+    "js/practice.js", "js/drills-ui.js", "js/mock.js", "js/patterns.js", "js/ga.js", "js/notes.js", "js/study.js", "js/home.js", "js/share.js",
     "js/shell.js",
 ]
 SITE_URL = "https://arshanalikhan.github.io/iitm-stats2-prep/"

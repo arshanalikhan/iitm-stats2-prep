@@ -1,0 +1,97 @@
+/* Week pages, after the GATE site's subject pages (study.js): Notes · Formulae · Past quizzes tabs, notes sections
+   with a priority line and "Mark studied", recall cards, self-test, pattern cards and the progress card. */
+
+/* ---------- tabs ---------- */
+.wk-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-bottom:4px}
+.wk-tabs::-webkit-scrollbar{display:none}
+.wk-tab{flex:none;padding:9px 14px 10px;font-family:var(--body);font-size:.95rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.wk-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+@media (hover:hover){ .wk-tab:not(.on):hover{color:var(--ink)} }
+.wk-pane{display:grid;gap:18px;min-width:0}
+.wk-pane > *,.nsec > *,.nsec-body > *{min-width:0}
+
+/* ---------- notes sections ---------- */
+.nsec{display:grid;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.wk-notes > .nsec:first-of-type{border-top:0;padding-top:4px}
+.nsec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+#notes .nsec-head h3{font-size:1.3rem;line-height:1.28;padding:0;margin:0;flex:1 1 280px}
+.nsec-body{display:grid;gap:14px}
+.mark-studied{flex:none;font:inherit;font-family:var(--body);font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;background:var(--surface);color:var(--muted)}
+.mark-studied[aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+@media (hover:hover){ .mark-studied:hover{border-color:var(--accent);color:var(--accent)} }
+.prio{margin:0;font-size:.92rem;line-height:1.55;color:var(--muted);max-width:none}
+.prio-badge{font-weight:700;color:var(--ink);cursor:help}
+.prio-A{color:var(--accent)}
+.prio-B{color:var(--hi)}
+
+/* ---------- self-test ---------- */
+.st-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border:1px dashed var(--line-strong);border-radius:10px;padding:10px 12px}
+.st-toggle{display:inline-flex;align-items:center;gap:8px;font:inherit;font-family:var(--body);font-weight:600;font-size:.92rem;cursor:pointer;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:7px 15px}
+.st-toggle[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.st-hint{flex:1 1 220px;font-size:.9rem;color:var(--muted)}
+.st-reveal{display:none}
+.self-test .st-reveal{display:inline-flex;justify-self:start;font:inherit;font-family:var(--body);font-size:.88rem;font-weight:600;cursor:pointer;border:1px dashed var(--line-strong);border-radius:8px;padding:7px 14px;background:var(--surface-2);color:var(--ink)}
+.self-test .st-reveal[aria-expanded="true"]{border-style:solid}
+.self-test .nsec:not(.st-open) > .nsec-body{display:none}
+.self-test .fl > li:not(.st-open) > .f-math{display:none}
+.self-test .fl > li > .st-reveal{margin-top:4px;font-size:.82rem;padding:5px 12px}
+
+/* ---------- recall cards ---------- */
+.recall{display:grid;gap:8px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px 14px;background:var(--surface)}
+.recall-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.recall-kicker{display:inline-flex;align-items:center;gap:7px}
+.recall-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.recall-status{font-size:1.1em;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--muted)}
+.recall-status.due{color:var(--hi)}
+.recall .q{border:0;background:none;padding:0;gap:10px}
+.recall .q-meta{display:none}
+@media (min-width:700px){ .recall .opts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.recall-hint,.recall-ask{font-family:var(--body);font-size:.86rem;color:var(--muted)}
+.recall-rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn.rate{font-family:var(--body);font-weight:600}
+.btn.rate-0{border-color:var(--bad);color:var(--bad)}
+.btn.rate-1{border-color:var(--hi);color:var(--hi)}
+.btn.rate-2{border-color:var(--ok);color:var(--ok)}
+.linkbtn{font:inherit;font-family:var(--body);font-size:.86rem;background:none;border:0;padding:4px 2px;color:var(--accent);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+
+/* ---------- Formulae and Past quizzes views ---------- */
+.wk-formulae .fgrid{margin:0}
+.f-math{min-width:0}
+.wk-more,.wk-note{margin:0;color:var(--muted)}
+.wk-lead{margin:0;color:var(--muted);max-width:80ch}
+.wk-quizzes > h3{font-size:1.3rem;line-height:1.28;margin:0;padding-top:.8em;border-top:1px solid var(--line)}
+.wk-quizzes > h3:first-child{border-top:0;padding-top:0}
+.pat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.pat-card{display:grid;gap:6px;align-content:start;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface)}
+.pat-top{display:flex;align-items:baseline;gap:10px}
+.pat-top h4{margin:0;font-size:1.02rem;line-height:1.3}
+.pat-code{flex:none;font-family:var(--mono);font-size:.74rem;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.pat-meta{margin:0;font-size:.85rem;color:var(--muted)}
+.pat-desc,.pat-trap{margin:0;font-size:.94rem}
+.pat-trap b{color:var(--bad)}
+.pat-act{margin-top:4px}
+.wk-score{margin:0;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.wk-links{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- progress card ---------- */
+.wk-progress{display:grid;gap:12px;margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.wk-progress .toc-title{margin:0}
+.wp-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.wp-l{color:var(--ink);font-weight:600}
+.wp-v{font-family:var(--mono);font-size:12px}
+.wp-bar{height:4px;margin-top:5px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+.wp-bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.wp-note{margin:5px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.wp-foot{margin:0;font-size:11.5px;color:var(--muted)}
+.wk-progress-inline .wk-progress{margin-top:6px;font-size:14px}
+.wk-progress-inline .wp-top,.wk-progress-inline .wp-v{font-size:13.5px}
+.wk-progress-inline .wp-note{font-size:13px}
+@media (min-width:1180px){ .wk-progress-inline{display:none} }
+.focus-mode .wk-progress-inline{display:block}
+
+/* ---------- phones ---------- */
+@media (max-width:640px){
+  #notes .nsec-head h3{font-size:1.18rem;flex-basis:100%}
+  .recall{padding:12px 12px 14px}
+  .mark-studied,.btn.rate,.st-toggle,.self-test .st-reveal{min-height:40px}
+}

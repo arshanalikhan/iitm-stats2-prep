@@ -1,7 +1,8 @@
 // Validates the practice bank, the mock papers, the pattern statistics and the graded-assignment notes.
 // Run: node tests/check_data.js
 const load = require("./load");
-const { QS, MOCKS, PAT, PAT2, GA } = load();
+const { QS, MOCKS, PAT, PAT2, GA, RECALL, SEC_PAT } = load();
+const fs = require("fs"), path = require("path");
 const errors = [];
 const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 
@@ -55,6 +56,36 @@ GA.forEach(w => {
   });
 });
 
+// Week pages: every notes section has a SEC_PAT entry with real codes of its own week, and every recall card points
+// at a section that exists (sections are counted from the <h3> headings of each week in 02-notes.html).
+const notesHtml = fs.readFileSync(path.join(__dirname, "..", "src", "pages", "02-notes.html"), "utf8");
+const secCount = {};
+notesHtml.split('<article class="week" id="').slice(1).forEach(part => { const id = part.slice(0, part.indexOf('"')); secCount[id] = (part.split("</article>")[0].match(/<h3>/g) || []).length; });
+Object.entries(secCount).forEach(([w, n]) => { for (let i = 1; i <= n; i++) if (!SEC_PAT[w + "-" + i]) fail("SEC_PAT", `no entry for section ${w}-${i}`); });
+Object.entries(SEC_PAT).forEach(([key, sp]) => {
+  const m = /^w([0-8])-(\d+)$/.exec(key);
+  if (!m || !secCount["w" + m[1]] || +m[2] > secCount["w" + m[1]]) { fail("SEC_PAT", `${key} is not a notes section`); return; }
+  [["q2", PAT2], ["q1", PAT]].forEach(([k, P]) => (sp[k] || []).forEach(c => {
+    const p = P.patterns.find(x => x.c === c);
+    if (!p) fail(`SEC_PAT ${key}`, `unknown ${k} code ${c}`); else if (p.w !== +m[1]) fail(`SEC_PAT ${key}`, `${c} is a Week ${p.w} pattern`);
+  }));
+});
+const rcIds = new Set();
+const balanced = t => (t.match(/\\\(/g) || []).length === (t.match(/\\\)/g) || []).length;
+RECALL.forEach((c, i) => {
+  const where = `RECALL[${i}] ${c.id}`;
+  if (!c.id || rcIds.has(c.id)) fail(where, "missing or duplicate id");
+  rcIds.add(c.id);
+  if (!SEC_PAT[c.s]) fail(where, `unknown section ${c.s}`);
+  if (!c.q || !c.e) fail(where, "needs a question and an explanation");
+  if (!Array.isArray(c.o) || c.o.length !== 4 || new Set(c.o).size !== 4) fail(where, "needs four different options");
+  if (!(Number.isInteger(c.a) && c.a >= 0 && c.a < 4)) fail(where, "answer index must be 0 to 3");
+  [c.q, c.e].concat(c.o || []).forEach(t => {
+    if (!balanced(t)) fail(where, "unbalanced \\( \\) in: " + t.slice(0, 50));
+    if (/undefined|NaN|</.test(t)) fail(where, "text contains undefined, NaN or a raw < (use \\lt)");
+  });
+});
+
 const byWeek = QS.reduce((a, q) => (a[q.w] = (a[q.w] || 0) + 1, a), {});
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`OK: ${QS.length} practice questions ${JSON.stringify(byWeek)}, ${MOCKS.length} mocks of 40 marks, ${PAT.patterns.length} + ${PAT2.patterns.length} patterns over ${PAT.sittings.length} + ${PAT2.sittings.length} sittings (Quiz 1 + Quiz 2), GA notes for weeks [${GA.filter(w => w.items.length).map(w => w.w)}] with ${GA.reduce((a, w) => a + w.items.filter(i => i.twin).length, 0)} twins`);
+console.log(`OK: ${QS.length} practice questions ${JSON.stringify(byWeek)}, ${MOCKS.length} mocks of 40 marks, ${PAT.patterns.length} + ${PAT2.patterns.length} patterns over ${PAT.sittings.length} + ${PAT2.sittings.length} sittings (Quiz 1 + Quiz 2), GA notes for weeks [${GA.filter(w => w.items.length).map(w => w.w)}] with ${GA.reduce((a, w) => a + w.items.filter(i => i.twin).length, 0)} twins, ${RECALL.length} recall cards over ${Object.keys(SEC_PAT).length} notes sections`);
