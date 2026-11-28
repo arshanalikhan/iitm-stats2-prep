@@ -6,8 +6,8 @@
    later than the day before the quiz. Everything is saved in this browser only. */
 const STUDIED_KEY = KEY + "-studied", RECALL_KEY = KEY + "-recall";
 let studied = loadJSON(STUDIED_KEY, {}), recallSt = loadJSON(RECALL_KEY, {});
-const WEEK_TABS = [["notes", "Notes"], ["formulae", "Formulae"], ["quizzes", "Past quizzes"]];
-const WEEK_ROUTE = /^(w[0-8])(?:\/(notes|formulae|quizzes))?$/;
+const WEEK_TABS = [["overview", "Overview"], ["notes", "Notes"], ["formulae", "Formulae"], ["quizzes", "Past quizzes"]];
+const WEEK_ROUTE = /^(w[0-8])(?:\/(overview|notes|formulae|quizzes))?$/;
 const PAT_BY = { 2: new Map(PAT2.patterns.map(p => [p.c, p])), 1: new Map(PAT.patterns.map(p => [p.c, p])) };
 const RC_STEPS = [1, 3, 7, 14, 30], RC_RATINGS = [[0, "Forgot"], [1, "Hard"], [2, "Knew it"]];
 const QUIZ_ISO = new Date(QUIZ_DATE).toISOString().slice(0, 10);
@@ -156,11 +156,11 @@ function initWeekPages() {
       RECALL.filter(c => c.s === key).forEach(c => sec.appendChild(recallCard(c)));
     });
     notes.prepend(selfTestBar(notes, "notes"));
-    const f = el("div", "wk-pane wk-formulae"), q = el("div", "wk-pane wk-quizzes");
-    f.dataset.tab = "formulae"; q.dataset.tab = "quizzes"; f.hidden = q.hidden = true;
+    const f = el("div", "wk-pane wk-formulae"), q = el("div", "wk-pane wk-quizzes"), o = el("div", "wk-pane wk-overview");
+    f.dataset.tab = "formulae"; q.dataset.tab = "quizzes"; o.dataset.tab = "overview"; f.hidden = q.hidden = o.hidden = true;
     const tabs = el("nav", "wk-tabs"); tabs.setAttribute("aria-label", weekLabel(w) + " views");
     WEEK_TABS.forEach(([t, label]) => { const a = el("a", "wk-tab", label); a.href = "#" + w + (t === "notes" ? "" : "/" + t); a.dataset.tab = t; tabs.appendChild(a); });
-    body.append(tabs, notes, f, q, el("div", "wk-progress-inline"));
+    body.append(tabs, o, notes, f, q, el("div", "wk-progress-inline"));
   });
 }
 
@@ -170,6 +170,7 @@ function setWeekTab(w, tab) {
   const art = document.getElementById(w); if (!art) return;
   if (curTab === "formulae") buildFormulaePane(art, w);
   if (curTab === "quizzes") buildQuizzesPane(art, w);
+  if (curTab === "overview") buildOverviewPane(art, w);
   art.querySelectorAll(".wk-pane").forEach(p => { p.hidden = p.dataset.tab !== curTab; });
   art.querySelectorAll(".wk-tab").forEach(a => { const on = a.dataset.tab === curTab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const host = art.querySelector(".wk-progress-inline"); if (host) { host.innerHTML = ""; host.appendChild(progressCard(w)); }
@@ -316,4 +317,37 @@ function sectionTitle(key) { const s = sectionEl(key), h = s && s.querySelector(
 function refreshWeekProgress() {
   const t = document.querySelector("#toc .wk-progress"); if (t) t.replaceWith(progressCard(curWeek));
   const host = document.querySelector("#" + curWeek + " .wk-progress-inline"); if (host) { host.innerHTML = ""; host.appendChild(progressCard(curWeek)); }
+}
+
+/* Overview view, like a GATE subject's overview: what the week covers, its weight in past Quiz 2 papers,
+   a plan table (priority, section, how often asked, study then practise) and the week's lectures */
+function buildOverviewPane(art, w) {
+  const pane = art.querySelector(".wk-overview"); if (!pane || pane.dataset.built) return;
+  pane.dataset.built = "1";
+  const n = +w.slice(1), s2 = weekShare(PAT2, n), wl = weekLabel(w), lecs = art.querySelector(".rail .lecs");
+  const vals = PAT2.sittings.map(d => (PAT2.weeks[d][n] || 0) * 40 / PAT2.tot[d]);
+  pane.appendChild(el("h3", null, wl + (lecs ? ": " + lecs.lastChild.textContent.trim() : "")));
+  pane.appendChild(el("p", "wk-lead", "Expected about " + half(s2.avg) + " of 40 marks in Quiz 2 (" + half(Math.min(...vals)) + " to " + half(Math.max(...vals)) + " across the " + s2.of + " past papers; asked in " + s2.cnt + " of them)."));
+  pane.appendChild(el("h3", null, "Plan"));
+  const tw = el("div", "tbl"), t = el("table", "plan-tbl");
+  t.innerHTML = "<thead><tr><th>Priority</th><th>Topic</th><th>Past Quiz 2 papers</th><th>Study, then practise</th></tr></thead>";
+  const tb = el("tbody");
+  weekSections(w).forEach(key => {
+    const sp = SEC_PAT[key] || {}, q2 = patSpan(2, sp.q2), lv = q2.n >= 6 ? "A" : q2.n >= 2 ? "B" : "C", tr = el("tr");
+    tr.appendChild(el("td", "prio-" + lv, lv));
+    const td = el("td"), a = el("a", null, sectionTitle(key)); a.href = "#" + w;
+    a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); go(w); setTimeout(() => { const x = sectionEl(key); if (x) x.scrollIntoView({ block: "start", behavior: "instant" }); }, 80); });
+    td.appendChild(a); tr.appendChild(td);
+    tr.appendChild(el("td", null, q2.n ? q2.marks + " marks · " + q2.n + " papers" : "not asked"));
+    const pr = el("td"), lead = q2.ps[0] || patSpan(1, sp.q1).ps[0], d = lead && DRILLS.find(x => x.id === lead.drill);
+    if (d) { const b = el("a", null, d.name + " drill →"); b.href = "#d-" + d.id; pr.appendChild(b); } else pr.textContent = "recall cards";
+    tr.appendChild(pr); tb.appendChild(tr);
+  });
+  t.appendChild(tb); tw.appendChild(t); pane.appendChild(tw);
+  pane.appendChild(html("p", "wk-note", "<b>A</b>: master it and do every drill and practice question. <b>B</b>: learn the method, then practise. <b>C</b>: read once and keep its recall cards."));
+  const lec = document.getElementById("lec-" + w);
+  if (lec && lec.nextElementSibling) { pane.appendChild(el("h3", null, "Lectures")); const ul = lec.nextElementSibling.cloneNode(true); ul.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); pane.appendChild(ul); }
+  const go2 = el("div", "wk-links");
+  [["#" + w, "Read the notes →"], ["#" + w + "/formulae", "Formulae"], ["#" + w + "/quizzes", "Past quizzes"]].forEach(([h, l], i) => { const a = el("a", i ? "btn" : "btn primary", l); a.href = h; go2.appendChild(a); });
+  pane.appendChild(go2);
 }
