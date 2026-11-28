@@ -102,3 +102,9 @@
 #notes .body p,#notes .callout,#notes .wk-lead,#notes .q-text,.sec-head p{max-width:none}
 .plan-tbl td.prio-A,.plan-tbl td.prio-B{font-weight:700}
 .plan-tbl td:first-child{text-align:center}
+
+/* GATE layout everywhere (user, 28 Nov): the content column starts after the sidebar with 40px padding and
+   every block fills it; no ch caps on text, boxes, lists or answers. Focus mode keeps its own centred width. */
+main .wrap{max-width:none;margin-inline:0;padding-inline:40px}
+@media (max-width:1023px){ main .wrap{padding-inline:clamp(16px,4vw,32px)} }
+main :is(.lede,.sec-head p,.callout,.notes,figure.diag figcaption,.q-text,.why,.rb,.src,.defn,.ex,.warn,.body p,.patrow p,.steps,.muted-p,.patlist .pbody,.lead,.wk-lead,.common,.given){max-width:none}
