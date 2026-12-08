@@ -102,7 +102,7 @@ function gaWeek(w) {
     const p = el("div", "ga-wait");
     p.appendChild(el("p", null, msg));
     const links = el("div", "ga-links");
-    [["#w" + w.w, "Week " + w.w + " notes"], ["#drills", "Number drills"], ["#practice", "Practice questions"], ["#worked", "Worked examples"]].forEach(([h, t]) => { const a = el("a", "btn", t); a.href = h; links.appendChild(a); });
+    [["#w" + w.w + "/notes", "Week " + w.w + " notes"], ["#drills", "Number drills"], ["#practice", "Practice questions"], ["#worked", "Worked examples"]].forEach(([h, t]) => { const a = el("a", "btn", t); a.href = h; links.appendChild(a); });
     p.appendChild(links);
     sec.appendChild(p);
   }

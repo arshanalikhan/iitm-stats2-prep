@@ -186,6 +186,8 @@ window.addEventListener("scroll", () => { if (tocRaf) return; tocRaf = requestAn
   // A page change runs inside a view transition, so the target may still be hidden for a frame or two: wait for it,
   // open a closed <details> around it, then jump (instant: a smooth scroll can stall in a background tab)
   function reveal(n, tries) {
+    const pane = n.closest(".wk-pane"), art = n.closest(".week");   // a week opens on Overview: switch to the tab that holds the hit
+    if (pane && pane.hidden && art) { history.replaceState(null, "", "#" + art.id + "/" + pane.dataset.tab); setWeekTab(art.id, pane.dataset.tab); }
     if (!n.getClientRects().length) {
       const d = n.closest("details"); if (d && !d.open && n.closest("section.page:not([hidden])")) d.open = true;
       if (!n.getClientRects().length) { if (tries > 0) setTimeout(() => reveal(n, tries - 1), 50); return; }
@@ -259,7 +261,7 @@ function renderPager(page) {
   if (i < PAGE_ORDER.length - 1) { const n = el("a", "pg next"); n.href = "#" + PAGE_ORDER[i + 1]; n.append(el("span", "l", "Next"), el("span", "n", PAGE_NAMES[PAGE_ORDER[i + 1]] + " →")); nav.appendChild(n); }
 }
 function hashNow() { try { return decodeURIComponent((location.hash || "").slice(1)); } catch (e) { return ""; } }
-function isRoute(h) { return PAGE_ORDER.includes(h) || !!ALIAS[h] || WEEK_ROUTE.test(h) || /^d-[a-z]+$/.test(h) || /^ga[1-8]$/.test(h); }
+function isRoute(h) { return PAGE_ORDER.includes(h) || !!ALIAS[h] || WEEK_ROUTE.test(h) || /^d-[a-z]+$/.test(h) || /^ga([1-9]|1[0-2])$/.test(h); }
 function go(h) {
   const fromSheet = sheetEntry; sheetEntry = false;   // a page opened from the More sheet takes over the sheet's history entry
   route(h);
@@ -321,9 +323,9 @@ function route(hIn) {
   routedHash = h;
   let page = h || "home", target = null, week = null, tab = null, drill = null;
   const wm = WEEK_ROUTE.exec(h);
-  if (wm) { page = "notes"; week = wm[1]; tab = wm[2] || "notes"; }
+  if (wm) { page = "notes"; week = wm[1]; tab = wm[2] || "overview"; }
   else if (/^d-[a-z]+$/.test(h)) { page = "drills"; drill = h.slice(2); }
-  else if (/^ga[1-8]$/.test(h)) { page = "ga"; target = h; }
+  else if (/^ga([1-9]|1[0-2])$/.test(h)) { page = "ga"; target = h; }
   else if (ALIAS[h]) [page, target] = ALIAS[h];
   if (!PAGE_ORDER.includes(page)) page = "home";
   const pageChanged = currentPage !== page;

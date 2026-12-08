@@ -15,7 +15,7 @@ const RC_STEPS = [1, 3, 7, 14, 30], RC_RATINGS = [[0, "Forgot"], [1, "Hard"], [2
 const QUIZ_ISO = new Date(QUIZ_DATE).toISOString().slice(0, 10);
 const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const EYE_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6 0 9.5 7 9.5 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C4 8.4 2.5 12 2.5 12s3.5 7 9.5 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-let curTab = "notes";
+let curTab = "overview";
 const weekFootPaint = {};   // repaint functions of the "Mark week as reviewed" buttons (notes.js)
 
 /* dates (IST days as YYYY-MM-DD) and the review schedule */
@@ -139,7 +139,17 @@ function recallCard(c) {
 }
 
 /* boot: split each week's notes into sections, add the tabs and the empty Formulae / Past quizzes views */
+// Sidebar: shade each week's number by its average share of past end-term marks (PAT3), darkest = most.
+function shadeNavWeeks() {
+  const ds = Object.keys(PAT3.weeks), share = {};
+  ds.forEach(d => { const tot = Object.values(PAT3.weeks[d]).reduce((a, b) => a + b, 0) || 1; for (const w in PAT3.weeks[d]) share[w] = (share[w] || 0) + PAT3.weeks[d][w] / tot / ds.length * 100; });
+  document.querySelectorAll(".nav-week[data-week]").forEach(a => {
+    const v = share[a.dataset.week.slice(1)] || 0, t = v >= 20 ? 1 : v >= 10 ? 2 : v >= 5 ? 3 : v >= 3 ? 4 : 5;
+    a.classList.add("wt" + t); a.title = "About " + Math.round(v) + "% of past end-term marks";
+  });
+}
 function initWeekPages() {
+  shadeNavWeeks();
   document.querySelectorAll("#notes .week").forEach(art => {
     const w = art.id, body = art.querySelector(".body");
     if (!body || body.querySelector(".wk-pane")) return;
@@ -161,14 +171,14 @@ function initWeekPages() {
     const f = el("div", "wk-pane wk-formulae"), q = el("div", "wk-pane wk-quizzes"), o = el("div", "wk-pane wk-overview");
     f.dataset.tab = "formulae"; q.dataset.tab = "quizzes"; o.dataset.tab = "overview"; f.hidden = q.hidden = o.hidden = true;
     const tabs = el("nav", "wk-tabs"); tabs.setAttribute("aria-label", weekLabel(w) + " views");
-    WEEK_TABS.forEach(([t, label]) => { const a = el("a", "wk-tab", label); a.href = "#" + w + (t === "notes" ? "" : "/" + t); a.dataset.tab = t; tabs.appendChild(a); });
+    WEEK_TABS.forEach(([t, label]) => { const a = el("a", "wk-tab", label); a.href = "#" + w + (t === "overview" ? "" : "/" + t); a.dataset.tab = t; tabs.appendChild(a); });
     body.append(tabs, o, notes, f, q, el("div", "wk-progress-inline"));
   });
 }
 
 /* called by showWeek (notes.js) on every route to a week */
 function setWeekTab(w, tab) {
-  curTab = WEEK_TABS.some(([t]) => t === tab) ? tab : "notes";
+  curTab = WEEK_TABS.some(([t]) => t === tab) ? tab : "overview";
   const art = document.getElementById(w); if (!art) return;
   const h2 = document.querySelector("#notes .sec-head h2"), lecs = art.querySelector(".rail .lecs");
   if (h2) h2.textContent = weekLabel(w) + (lecs ? ": " + lecs.lastChild.textContent.trim() : "");
@@ -300,8 +310,8 @@ function progressCard(w) {
     return r;
   };
   const jump = (text, w2, tab, target) => {
-    const a = el("a", null, text); a.href = "#" + w2 + (tab && tab !== "notes" ? "/" + tab : "");
-    a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); go(w2 + (tab && tab !== "notes" ? "/" + tab : "")); if (target) setTimeout(() => { const t = target(); if (t) t.scrollIntoView({ block: "start", behavior: "instant" }); }, 80); });
+    const a = el("a", null, text); a.href = "#" + w2 + (tab && tab !== "overview" ? "/" + tab : "");
+    a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); go(w2 + (tab && tab !== "overview" ? "/" + tab : "")); if (target) setTimeout(() => { const t = target(); if (t) t.scrollIntoView({ block: "start", behavior: "instant" }); }, 80); });
     return a;
   };
   const next = secs.find(k => !studied[k]);
@@ -336,8 +346,8 @@ function buildOverviewPane(art, w) {
   weekSections(w).forEach(key => {
     const sp = SEC_PAT[key] || {}, q2 = patSpan(3, secCodes(sp)), lv = q2.n >= 6 ? "A" : q2.n >= 2 ? "B" : "C", tr = el("tr");
     tr.appendChild(el("td", "prio-" + lv, lv));
-    const td = el("td"), a = el("a", null, sectionTitle(key)); a.href = "#" + w;
-    a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); go(w); setTimeout(() => { const x = sectionEl(key); if (x) x.scrollIntoView({ block: "start", behavior: "instant" }); }, 80); });
+    const td = el("td"), a = el("a", null, sectionTitle(key)); a.href = "#" + w + "/notes";
+    a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); go(w + "/notes"); setTimeout(() => { const x = sectionEl(key); if (x) x.scrollIntoView({ block: "start", behavior: "instant" }); }, 80); });
     td.appendChild(a); tr.appendChild(td);
     tr.appendChild(el("td", null, q2.n ? q2.marks + " marks · " + q2.n + " papers" : "not asked"));
     const pr = el("td"), lead = q2.ps[0] || patSpan(1, sp.q1).ps[0], d = lead && DRILLS.find(x => x.id === lead.drill);
@@ -349,6 +359,6 @@ function buildOverviewPane(art, w) {
   const lec = document.getElementById("lec-" + w);
   if (lec && lec.nextElementSibling) { pane.appendChild(el("h3", null, "Lectures")); const ul = lec.nextElementSibling.cloneNode(true); ul.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); pane.appendChild(ul); }
   const go2 = el("div", "wk-links");
-  [["#" + w, "Read the notes →"], ["#" + w + "/formulae", "Formulae"], ["#" + w + "/quizzes", "Past papers"]].forEach(([h, l], i) => { const a = el("a", i ? "btn" : "btn primary", l); a.href = h; go2.appendChild(a); });
+  [["#" + w + "/notes", "Read the notes →"], ["#" + w + "/formulae", "Formulae"], ["#" + w + "/quizzes", "Past papers"]].forEach(([h, l], i) => { const a = el("a", i ? "btn" : "btn primary", l); a.href = h; go2.appendChild(a); });
   pane.appendChild(go2);
 }

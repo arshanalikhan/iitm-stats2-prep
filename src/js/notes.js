@@ -16,7 +16,7 @@ function showWeek(id, tab) {
   curWeek = id; saveJSON(CURWEEK_KEY, id);
   document.querySelectorAll("#notes .week").forEach(a => { const on = a.id === id; a.hidden = !on; if (on && changed) { a.classList.remove("enter"); void a.offsetWidth; a.classList.add("enter"); } });
   paintWeekNav();
-  setWeekTab(id, tab || "notes");   // study.js: Notes · Formulae · Past quizzes
+  setWeekTab(id, tab || "overview");   // study.js: Notes · Formulae · Past quizzes
 }
 function weekLabel(id) { return id === "w0" ? "W0 recap" : "Week " + id.slice(1); }
 function buildWeekFooters() {

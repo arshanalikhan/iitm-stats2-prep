@@ -76,7 +76,14 @@ html.focus-mode .topbar .brand{width:auto}
 .nav-link.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
 @media (hover:hover){ .nav-link:not(.on):hover{background:var(--surface-2)} }
 .nav-rank{flex:none;min-width:24px;height:20px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.nav-week.q2 .nav-rank{border-color:var(--accent);color:var(--accent)}
+.nav-week.wt1 .nav-rank,.nav-legend .wt1{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.nav-week.wt2 .nav-rank,.nav-legend .wt2{background:color-mix(in srgb,var(--accent) 78%,var(--surface));border-color:transparent;color:var(--on-accent);font-weight:700}
+.nav-week.wt3 .nav-rank,.nav-legend .wt3{background:color-mix(in srgb,var(--accent) 30%,var(--surface));border-color:color-mix(in srgb,var(--accent) 45%,var(--surface));color:var(--ink)}
+.nav-week.wt4 .nav-rank,.nav-legend .wt4{background:color-mix(in srgb,var(--accent) 13%,var(--surface));border-color:color-mix(in srgb,var(--accent) 28%,var(--surface));color:var(--ink)}
+.nav-legend{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:8px 10px 0;font-size:11.5px;line-height:1.3;color:var(--muted)}
+.nav-legend .nav-rank{min-width:14px;height:12px;border-radius:3px}
+.nav-legend .nav-rank:last-of-type{margin-right:6px}
+.nav-link.on .nav-rank{outline:2px solid var(--accent);outline-offset:1px}
 .nav-link.on .nav-rank{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .nav-badge{margin-left:auto;padding:1px 7px;border-radius:99px;background:var(--hi-soft);color:var(--hi);font-size:10.5px;font-weight:600;letter-spacing:.04em}
 .side-foot{margin-top:auto;display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
