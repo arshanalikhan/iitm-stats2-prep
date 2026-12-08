@@ -1,15 +1,16 @@
 /* ---------- Mock quizzes ---------- */
 // Quiz 2 papers first (predicted, fixed, random), then the Quiz 1 papers for revision. Mocks without a quiz field are Quiz 1.
 const mockQuiz = m => m.quiz || 1;
+const fixedPapers = qn => MOCKS.filter(m => mockQuiz(m) === qn).sort((a, b) => (b.id[0] === "P") - (a.id[0] === "P")).map(m => ({ id: m.id, quiz: qn, name: m.name, note: m.note, marks: m.total }));
 const PAPERS = [
   { id: "P3", quiz: 3, name: "Predicted End Term", note: "Built from the end-term pattern analysis: the likeliest patterns, weighted like past end-term papers (Weeks 9–12 about 70%), with fresh numbers", marks: 100 }
-].concat(MOCKS.filter(m => mockQuiz(m) === 3).map(m => ({ id: m.id, quiz: 3, name: m.name, note: m.note })), [
+].concat(fixedPapers(3), [
   { id: "R3", quiz: 3, name: "Random End Term paper", note: "20 fresh drill questions: 14 from Weeks 9–12 and 6 from Weeks 1–8, new numbers every time", marks: 100 },
   { id: "P2", quiz: 2, name: "Predicted Quiz 2", note: "Built from the Quiz 2 pattern analysis: the most likely patterns, weighted to the usual week split, with fresh numbers" }
-], MOCKS.filter(m => mockQuiz(m) === 2).map(m => ({ id: m.id, quiz: 2, name: m.name, note: m.note })), [
+], fixedPapers(2), [
   { id: "R2", quiz: 2, name: "Random Quiz 2 paper", note: "12 fresh drill questions from Weeks 5–8 and 2 from Weeks 1–4, new numbers every time" },
   { id: "P", quiz: 1, name: "Predicted Quiz 1", note: "Built from the Quiz 1 pattern analysis (Weeks 1–4)" }
-], MOCKS.filter(m => mockQuiz(m) === 1).map(m => ({ id: m.id, quiz: 1, name: m.name, note: m.note })), [
+], fixedPapers(1), [
   { id: "R", quiz: 1, name: "Random Quiz 1 paper", note: "14 fresh drill questions from Weeks 1–4" }
 ]);
 const MODES = { learn: "Practice mode", exam: "Exam mode" };

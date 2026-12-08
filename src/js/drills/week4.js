@@ -10,7 +10,7 @@ DRILLS.push(
       if (type === 1) { const b = ri(r, 2, 12), k = 2 / (b * b);
         return { w: 4, q: "A waiting time $X$ (minutes) has PDF $f_X(x)=k(" + b + "-x)$ for $0\\lt x\\lt" + b + "$, 0 otherwise. Find $k$. " + dpText(4), v: k, dp: 4, steps: ["The graph is a triangle with base $" + b + "$ and height $" + b + "k$.", "Area $=\\tfrac12\\cdot" + b + "\\cdot" + b + "k=1\\Rightarrow k=\\dfrac{2}{" + b * b + "}=" + nf(k, 5) + "$."] }; }
       if (type === 2) { const a = ri(r, 1, 3), b = a + ri(r, 1, 3), k = 1 / (a * a / 2 + a * (b - a));
-        return { w: 4, q: "$f_X(x)=kx$ for $0\\le x\\lt" + a + "$, $f_X(x)=" + a + "k$ for $" + a + "\\le x\\lt" + b + "$, and 0 otherwise. Find $k$. " + dpText(4), v: k, dp: 4, steps: ["Triangle: $\\int_0^{" + a + "}kx\\,dx=" + nf(a * a / 2, 2) + "k$.", "Rectangle: $" + a + "k\\times" + (b - a) + "=" + a * (b - a) + "k$.", "$" + nf(a * a / 2 + a * (b - a), 2) + "k=1\\Rightarrow k=" + nf(k, 5) + "$."] }; }
+        return { w: 4, q: "$f_X(x)=kx$ for $0\\le x\\lt" + a + "$, $f_X(x)=" + (a === 1 ? "" : a) + "k$ for $" + a + "\\le x\\lt" + b + "$, and 0 otherwise. Find $k$. " + dpText(4), v: k, dp: 4, steps: ["Triangle: $\\int_0^{" + a + "}kx\\,dx=" + nf(a * a / 2, 2) + "k$.", "Rectangle: $" + a + "k\\times" + (b - a) + "=" + a * (b - a) + "k$.", "$" + nf(a * a / 2 + a * (b - a), 2) + "k=1\\Rightarrow k=" + nf(k, 5) + "$."] }; }
       const c = pk(r, [2, 8, 18, 32, 50]), a = Math.sqrt(2 * c);
       return { w: 4, q: "$f_X(x)=\\dfrac{x}{" + c + "}$ for $0\\lt x\\lt a$ and 0 otherwise is a valid PDF. Find $a$.", v: a, dp: 0, steps: ["$\\int_0^a \\frac{x}{" + c + "}dx=\\dfrac{a^2}{" + 2 * c + "}=1$.", "$a=\\sqrt{" + 2 * c + "}=" + a + "$."] };
     } },

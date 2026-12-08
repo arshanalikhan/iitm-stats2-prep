@@ -27,7 +27,7 @@ QS.forEach((q, i) => { const key = q.w + "|" + (q.c || "") + "|" + q.q; if (seen
 MOCKS.forEach(m => {
   m.items.forEach((q, i) => { checkQuestion(q, `Mock ${m.id} item ${i + 1}`); if (!(q.m > 0)) fail(`Mock ${m.id} item ${i + 1}`, "missing marks"); });
   const total = m.items.reduce((a, q) => a + q.m, 0);
-  if (total !== 40) fail(`Mock ${m.id}`, `totals ${total} marks, expected 40`);
+  if (total !== (m.total || 40)) fail(`Mock ${m.id}`, `totals ${total} marks, expected ${m.total || 40}`);
 });
 
 [["PAT", PAT], ["PAT2", PAT2], ["PAT3", PAT3]].forEach(([name, P]) => {
@@ -88,4 +88,4 @@ RECALL.forEach((c, i) => {
 
 const byWeek = QS.reduce((a, q) => (a[q.w] = (a[q.w] || 0) + 1, a), {});
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`OK: ${QS.length} practice questions ${JSON.stringify(byWeek)}, ${MOCKS.length} mocks of 40 marks, ${PAT.patterns.length} + ${PAT2.patterns.length} patterns over ${PAT.sittings.length} + ${PAT2.sittings.length} sittings (Quiz 1 + Quiz 2), GA notes for weeks [${GA.filter(w => w.items.length).map(w => w.w)}] with ${GA.reduce((a, w) => a + w.items.filter(i => i.twin).length, 0)} twins, ${RECALL.length} recall cards over ${Object.keys(SEC_PAT).length} notes sections`);
+console.log(`OK: ${QS.length} practice questions ${JSON.stringify(byWeek)}, ${MOCKS.length} mocks, ${PAT.patterns.length} + ${PAT2.patterns.length} patterns over ${PAT.sittings.length} + ${PAT2.sittings.length} sittings (Quiz 1 + Quiz 2), GA notes for weeks [${GA.filter(w => w.items.length).map(w => w.w)}] with ${GA.reduce((a, w) => a + w.items.filter(i => i.twin).length, 0)} twins, ${RECALL.length} recall cards over ${Object.keys(SEC_PAT).length} notes sections`);
