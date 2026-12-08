@@ -1,10 +1,12 @@
 <section id="patterns" class="page" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow" data-quiz="2">Every Stats 2 Quiz 2 since July 2022</p>
+      <p class="eyebrow" data-quiz="3">Every Stats 2 end term since August 2022</p>
+      <p class="eyebrow" data-quiz="2" hidden>Every Stats 2 Quiz 2 since July 2022</p>
       <p class="eyebrow" data-quiz="1" hidden>Every Stats 2 Quiz 1 since June 2022</p>
       <h2>Past quiz patterns</h2>
-      <p data-quiz="2">I read and tagged every question from 12 Quiz 2 sittings (July 2022 to August 2026): 68 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a>, cross-checked against the answer-keyed Apr and Aug 2026 papers on Seek. Duplicate sets were merged, leaving the distinct questions below, each tagged with the pattern it tests. The December 2025 paper is not on quizpractice and is not counted yet. Nothing here copies a question; it counts them.</p>
+      <p data-quiz="3">I read and tagged every question from 12 end-term sittings (August 2022 to September 2026): 56 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a>, 291 distinct questions after merging duplicate sets, each tagged with the pattern it tests. The Stats 2 part of each paper held 37 to 80 marks on quizpractice, so marks are shown as a share of the paper. Nothing here copies a question; it counts them.</p>
+      <p data-quiz="2" hidden>I read and tagged every question from 12 Quiz 2 sittings (July 2022 to August 2026): 68 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a>, cross-checked against the answer-keyed Apr and Aug 2026 papers on Seek. Duplicate sets were merged, leaving the distinct questions below, each tagged with the pattern it tests. The December 2025 paper is not on quizpractice and is not counted yet. Nothing here copies a question; it counts them.</p>
       <p data-quiz="1" hidden>I read and tagged every question from 13 Quiz 1 sittings (June 2022 to July 2026): 82 paper sets from <a href="https://quizpractice.space/" target="_blank" rel="noopener">quizpractice.space</a> plus the answer-keyed Feb and Jun 2026 papers on Seek. Duplicate sets were merged, leaving the distinct questions below. Each one was tagged with the pattern it tests. Nothing here copies a question; it counts them.</p>
     </div>
     <div class="chips quizswitch" id="patQuiz" role="group" aria-label="Which quiz"></div>
@@ -12,7 +14,13 @@
     <div class="tiles" id="patTiles"></div>
 
     <h3>What the data says</h3>
-    <div class="insights" data-quiz="2">
+    <div class="insights" data-quiz="3">
+      <div class="insight"><b>Weeks 9–12 carry the paper</b><p>On average 71% of the end-term marks come from Weeks 9–12: Week 9 (estimators, method of moments, maximum likelihood) about 25%, Week 11 (hypothesis tests) 24%, Week 10 (Bayesian estimation) 16% and Week 12 (t, χ² and two-sample tests) 6%. Weeks 1–8 share the other 29%, led by joint densities (Week 6).</p></div>
+      <div class="insight"><b>Six patterns in almost every paper</b><p>Hypotheses, size and power (12 of 12 sittings), Bayesian posteriors with beta or gamma priors (12), bias, variance and risk of an estimator (12), method of moments (11), maximum likelihood (11) and the z-test p-value or critical value (10).</p></div>
+      <div class="insight"><b>Setups repeat with new numbers</b><p>A claim with a cutoff ("reject if more than 7 of 250 are defective"), a Poisson rate with a gamma prior, a PMF table with θ estimated twice (moments, then likelihood), the same data fed to a Bayesian question. Practise the setup and the numbers follow.</p></div>
+      <div class="insight"><b>Read the direction of the test</b><p>Many marks hinge on H<sub>A</sub>: "the claim is too high" means μ below the claim. The size, power and p-value all follow from that tail.</p></div>
+    </div>
+    <div class="insights" data-quiz="2" hidden>
       <div class="insight"><b>Five patterns are in almost every paper</b><p>Sums and sample means of i.i.d. samples (12 of 12 sittings), the central limit theorem (11), Chebyshev for the sample mean (11), a uniform distribution on a region (10) and moment generating functions (10). Next come joint densities (9) and Bayes with a mixed discrete and continuous pair (8).</p></div>
       <div class="insight"><b>Weeks 5–8 carry the paper</b><p>The syllabus is Weeks 1–8, but about 33 of the 40 marks come from Weeks 5–8. Weeks 1–4 add about 7, usually a function of two dice (Week 2) or a probability from a PDF (Week 4). Week 8 has only ever asked MGFs and the CLT: gamma, beta and chi-square have not appeared.</p></div>
       <div class="insight"><b>Seek's own mock is a real past paper</b><p>"Mock For Quiz 2" on the May 2026 term's Seek page is the August 2025 Quiz 2, question for question. Do it, but don't treat a good score there as a prediction.</p></div>
@@ -38,7 +46,8 @@
     <div class="chips" id="patFilter"></div>
     <div class="heatwrap"><table class="heat" id="heat"></table></div>
 
-    <h3 data-quiz="2">The likely Quiz 2 on 5 Dec 2026</h3>
+    <h3 data-quiz="3">The likely end term on 10 Jan 2027</h3>
+    <h3 data-quiz="2" hidden>The likely Quiz 2 on 5 Dec 2026</h3>
     <h3 data-quiz="1" hidden>The likely Quiz 1 (15 Nov 2026)</h3>
     <p class="muted-p">A blueprint built from the chances above, with each week's marks matching the usual split. Take it as a timed paper from Mock quizzes ("Predicted paper"): every question is a fresh drill of that pattern.</p>
     <div class="blueprint" id="blueprint"></div>

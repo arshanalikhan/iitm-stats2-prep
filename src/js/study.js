@@ -1,14 +1,16 @@
 /* ---------- Week pages, after the GATE site's subject pages ----------
-   Each week has three views: Notes (#w5), Formulae (#w5/formulae) and Past quizzes (#w5/quizzes).
+   Each week has four views: Overview (#w5/overview), Notes (#w5), Formulae (#w5/formulae) and Past papers (#w5/quizzes).
    In the notes every heading gets a priority line from the past papers (SEC_PAT), a "Mark studied" button and,
    at the end of its section, recall cards (RECALL). Self-test hides each section (or formula) until revealed.
    Recall ratings follow the GATE site: Forgot / Hard / Knew it set the next review after 1, 3, 7… days, never
    later than the day before the quiz. Everything is saved in this browser only. */
 const STUDIED_KEY = KEY + "-studied", RECALL_KEY = KEY + "-recall";
 let studied = loadJSON(STUDIED_KEY, {}), recallSt = loadJSON(RECALL_KEY, {});
-const WEEK_TABS = [["overview", "Overview"], ["notes", "Notes"], ["formulae", "Formulae"], ["quizzes", "Past quizzes"]];
-const WEEK_ROUTE = /^(w[0-8])(?:\/(overview|notes|formulae|quizzes))?$/;
-const PAT_BY = { 2: new Map(PAT2.patterns.map(p => [p.c, p])), 1: new Map(PAT.patterns.map(p => [p.c, p])) };
+const WEEK_TABS = [["overview", "Overview"], ["notes", "Notes"], ["formulae", "Formulae"], ["quizzes", "Past papers"]];
+const WEEK_ROUTE = /^(w(?:[0-9]|1[0-2]))(?:\/(overview|notes|formulae|quizzes))?$/;
+const PAT_BY = { 3: new Map(PAT3.patterns.map(p => [p.c, p])), 2: new Map(PAT2.patterns.map(p => [p.c, p])), 1: new Map(PAT.patterns.map(p => [p.c, p])) };
+const QZ_NAME = { 1: "Quiz 1", 2: "Quiz 2", 3: "end-term" };
+const secCodes = sp => [...new Set([...(sp.q1 || []), ...(sp.q2 || []), ...(sp.q3 || [])])];   // every code a section covers
 const RC_STEPS = [1, 3, 7, 14, 30], RC_RATINGS = [[0, "Forgot"], [1, "Hard"], [2, "Knew it"]];
 const QUIZ_ISO = new Date(QUIZ_DATE).toISOString().slice(0, 10);
 const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -36,7 +38,7 @@ function rcStatus(st) {
 
 /* priority line under a heading: how often past papers asked what the section covers */
 function patSpan(qn, codes) {
-  const P = qn === 2 ? PAT2 : PAT, dates = new Set(), ps = [];
+  const P = qn === 3 ? PAT3 : qn === 2 ? PAT2 : PAT, dates = new Set(), ps = [];
   let marks = 0;
   (codes || []).forEach(c => { const p = PAT_BY[qn].get(c); if (!p) return; ps.push(p); Object.entries(p.m).forEach(([d, m]) => { dates.add(d); marks += m; }); });
   return { ps, n: dates.size, of: P.sittings.length, marks: Math.round(marks * 10) / 10 };
@@ -44,15 +46,15 @@ function patSpan(qn, codes) {
 function prioLine(key) {
   const sp = SEC_PAT[key]; if (!sp) return null;
   const wn = +key.slice(1, key.indexOf("-"));
-  const q2 = patSpan(2, sp.q2), q1 = wn >= 1 && wn <= 4 ? patSpan(1, sp.q1) : null;
-  const lv = q2.n >= 6 ? "A" : q2.n >= 2 ? "B" : "C";
+  const et = patSpan(3, secCodes(sp)), q2 = wn >= 1 && wn <= 8 ? patSpan(2, sp.q2) : null;
+  const lv = et.n >= 6 ? "A" : et.n >= 2 ? "B" : "C";
   const p = el("p", "prio"), badge = el("span", "prio-badge prio-" + lv, "Priority " + lv);
-  badge.title = "A: asked in at least half of the " + q2.of + " past Quiz 2 papers. B: in 2 to 5 of them. C: in at most one.";
+  badge.title = "A: asked in at least half of the " + et.of + " past end-term papers. B: in 2 to 5 of them. C: in at most one.";
   p.appendChild(badge);
-  const bits = [q2.n ? "Quiz 2 papers: asked in " + q2.n + " of " + q2.of + ", " + q2.marks + (q2.marks === 1 ? " mark" : " marks") + " in all" : "not asked in past Quiz 2 papers"];
-  if (q1) bits.push(q1.n ? "Quiz 1: asked in " + q1.n + " of " + q1.of : "Quiz 1: not asked");
+  const bits = [et.n ? "end-term papers: asked in " + et.n + " of " + et.of + ", " + et.marks + (et.marks === 1 ? " mark" : " marks") + " in all" : "not asked in past end-term papers"];
+  if (q2 && q2.n) bits.push("Quiz 2: " + q2.n + " of " + q2.of);
   p.appendChild(document.createTextNode(" · " + bits.join(" · ")));
-  const lead = q2.ps[0] || (q1 && q1.ps[0]), d = lead && DRILLS.find(x => x.id === lead.drill);
+  const lead = et.ps[0] || (q2 && q2.ps[0]), d = lead && DRILLS.find(x => x.id === lead.drill);
   if (d) { p.appendChild(document.createTextNode(" · practise: ")); const a = el("a", null, d.name + " drill →"); a.href = "#d-" + d.id; p.appendChild(a); }
   return p;
 }
@@ -204,17 +206,17 @@ function buildFormulaePane(art, w) {
 /* Past quizzes view: the week's patterns from the past papers, then the week's practice questions */
 function weekShare(P, n) {
   let sum = 0, cnt = 0;
-  P.sittings.forEach(d => { const v = P.weeks[d][n] || 0; sum += v * 40 / P.tot[d]; if (v) cnt++; });
+  P.sittings.forEach(d => { const v = P.weeks[d][n] || 0; sum += v * P.total / P.tot[d]; if (v) cnt++; });
   return { avg: sum / P.sittings.length, cnt, of: P.sittings.length };
 }
 const half = x => Math.round(x * 2) / 2;
 function patCard(p, P, qn) {
   const dates = Object.keys(p.m).sort(), last = dates[dates.length - 1], c = el("div", "pat-card");
   const top = el("div", "pat-top"); top.append(el("span", "pat-code", p.c), el("h4", null, p.name)); c.appendChild(top);
-  const bits = ["asked in " + dates.length + " of " + P.sittings.length + " " + (qn === 2 ? "Quiz 2" : "Quiz 1") + " papers"];
+  const bits = ["asked in " + dates.length + " of " + P.sittings.length + " " + QZ_NAME[qn] + " papers"];
   if (last) bits.push("last " + MON3[+last.slice(5, 7) - 1] + " " + last.slice(0, 4));
-  if (p.avg) bits.push("about " + half(p.avg) + " marks when asked");
-  if (qn === 2) bits.push("chance on " + QUIZZES[2].when.replace(/ \d{4}$/, "") + " ≈ " + Math.round(p.ch * 100) + "%");
+  if (p.avg) bits.push("about " + half(p.avg) + (P.total === 100 ? "% of the marks when asked" : " marks when asked"));
+  if (qn === 3) bits.push("chance on " + QUIZZES[3].when.replace(/ \d{4}$/, "") + " ≈ " + Math.round(p.ch * 100) + "%");
   c.appendChild(el("p", "pat-meta", bits.join(" · ")));
   if (p.desc) c.appendChild(el("p", "pat-desc", p.desc));
   if (p.trap) { const t = el("p", "pat-trap"); t.append(el("b", null, "Trap: "), document.createTextNode(p.trap)); c.appendChild(t); }
@@ -250,23 +252,20 @@ function redrawWeekQ(i) {
 function buildQuizzesPane(art, w) {
   const pane = art.querySelector(".wk-quizzes"); if (!pane || pane.dataset.built) return;
   pane.dataset.built = "1";
-  const n = +w.slice(1), s2 = weekShare(PAT2, n), early = n >= 1 && n <= 4, wl = weekLabel(w);
-  pane.appendChild(el("h3", null, "What past quizzes asked from " + wl));
+  const n = +w.slice(1), s3 = weekShare(PAT3, n), wl = weekLabel(w);
+  pane.appendChild(el("h3", null, "What past end-term papers asked from " + wl));
   const lead = el("p", "wk-lead");
-  lead.textContent = "In the " + s2.of + " past Quiz 2 papers (July 2022 to August 2026), " + wl + " came up in " + (s2.cnt === s2.of ? "all " + s2.of : s2.cnt + " of them") + " and carried about " + half(s2.avg) + " of the 40 marks on average." +
-    (early ? " Quiz 1 papers tested it much more; their patterns follow the Quiz 2 ones." : "") + " Each pattern is described in our own words, with no question copied. The papers themselves are on ";
+  lead.textContent = "In the " + s3.of + " past end-term papers (August 2022 to September 2026), " + wl + " came up in " + (s3.cnt === s3.of ? "all " + s3.of : s3.cnt + " of them") + " and carried about " + Math.round(s3.avg) + "% of the marks on average. Each pattern is described in our own words, with no question copied. The papers themselves are on ";
   const qp = el("a", null, "quizpractice.space"); qp.href = "https://quizpractice.space/"; qp.target = "_blank"; qp.rel = "noopener";
   lead.append(qp, document.createTextNode("."));
   pane.appendChild(lead);
-  const l2 = PAT2.patterns.filter(p => p.w === n).sort((a, b) => b.ch - a.ch);
-  if (l2.length) { const g = el("div", "pat-grid"); l2.forEach(p => g.appendChild(patCard(p, PAT2, 2))); pane.appendChild(g); }
-  else pane.appendChild(el("p", "wk-note", "No past Quiz 2 paper asked this week on its own."));
-  if (early) {
-    pane.appendChild(el("h3", null, "In Quiz 1 papers"));
-    const g = el("div", "pat-grid");
-    PAT.patterns.filter(p => p.w === n).sort((a, b) => Object.keys(b.m).length - Object.keys(a.m).length).forEach(p => g.appendChild(patCard(p, PAT, 1)));
-    pane.appendChild(g);
-  }
+  const grid = (list, P, qn) => { const g = el("div", "pat-grid"); list.forEach(p => g.appendChild(patCard(p, P, qn))); return g; };
+  const l3 = PAT3.patterns.filter(p => p.w === n).sort((a, b) => b.ch - a.ch);
+  pane.appendChild(l3.length ? grid(l3, PAT3, 3) : el("p", "wk-note", "No past end-term paper asked this week on its own."));
+  const l2 = n <= 8 ? PAT2.patterns.filter(p => p.w === n).sort((a, b) => b.ch - a.ch) : [];
+  if (l2.length) { pane.appendChild(el("h3", null, "In Quiz 2 papers")); pane.appendChild(grid(l2, PAT2, 2)); }
+  const l1 = n >= 1 && n <= 4 ? PAT.patterns.filter(p => p.w === n).sort((a, b) => Object.keys(b.m).length - Object.keys(a.m).length) : [];
+  if (l1.length) { pane.appendChild(el("h3", null, "In Quiz 1 papers")); pane.appendChild(grid(l1, PAT, 1)); }
   const idx = QS.map((q, i) => i).filter(i => QS[i].w === n);
   pane.appendChild(el("h3", null, "Practise " + wl + " in the quiz style"));
   pane.appendChild(el("p", "wk-lead", idx.length + " original questions in the shapes above, with full working. Answers given here and on the Practice page are the same record."));
@@ -310,7 +309,7 @@ function progressCard(w) {
     next ? jump(sectionTitle(next), w, "notes", () => sectionEl(next)) : null));
   if (cards.length) box.appendChild(row("Recall cards rated", cards.filter(c => recallSt[c.id]).length, cards.length,
     due.length ? due.length + " due for review:" : "Rate them as you read.", due.length ? jump("go to the first", w, "notes", () => document.getElementById("rc-" + due[0].id)) : null));
-  box.appendChild(row("Practice questions", tried, tot, ok + " correct.", jump("Past quizzes view →", w, "quizzes")));
+  box.appendChild(row("Practice questions", tried, tot, ok + " correct.", jump("Past papers view →", w, "quizzes")));
   if (drills.length) box.appendChild(row("Drills mastered", drills.filter(d => drillStats(d.id).best >= 3).length, drills.length, "Three right in a row masters a drill."));
   box.appendChild(el("p", "wp-foot", "Saved in this browser only."));
   return box;
@@ -326,16 +325,16 @@ function refreshWeekProgress() {
 function buildOverviewPane(art, w) {
   const pane = art.querySelector(".wk-overview"); if (!pane || pane.dataset.built) return;
   pane.dataset.built = "1";
-  const n = +w.slice(1), s2 = weekShare(PAT2, n), wl = weekLabel(w), lecs = art.querySelector(".rail .lecs");
-  const vals = PAT2.sittings.map(d => (PAT2.weeks[d][n] || 0) * 40 / PAT2.tot[d]);
+  const n = +w.slice(1), s3 = weekShare(PAT3, n), wl = weekLabel(w), lecs = art.querySelector(".rail .lecs");
+  const vals = PAT3.sittings.map(d => (PAT3.weeks[d][n] || 0) * 100 / PAT3.tot[d]);
   pane.appendChild(el("h3", null, wl + (lecs ? ": " + lecs.lastChild.textContent.trim() : "")));
-  pane.appendChild(el("p", "wk-lead", "Expected about " + half(s2.avg) + " of 40 marks in Quiz 2 (" + half(Math.min(...vals)) + " to " + half(Math.max(...vals)) + " across the " + s2.of + " past papers; asked in " + s2.cnt + " of them)."));
+  pane.appendChild(el("p", "wk-lead", "About " + Math.round(s3.avg) + "% of the end-term marks (" + Math.round(Math.min(...vals)) + "% to " + Math.round(Math.max(...vals)) + "% across the " + s3.of + " past papers; asked in " + s3.cnt + " of them)."));
   pane.appendChild(el("h3", null, "Plan"));
   const tw = el("div", "tbl"), t = el("table", "plan-tbl");
-  t.innerHTML = "<thead><tr><th>Priority</th><th>Topic</th><th>Past Quiz 2 papers</th><th>Study, then practise</th></tr></thead>";
+  t.innerHTML = "<thead><tr><th>Priority</th><th>Topic</th><th>Past end-term papers</th><th>Study, then practise</th></tr></thead>";
   const tb = el("tbody");
   weekSections(w).forEach(key => {
-    const sp = SEC_PAT[key] || {}, q2 = patSpan(2, sp.q2), lv = q2.n >= 6 ? "A" : q2.n >= 2 ? "B" : "C", tr = el("tr");
+    const sp = SEC_PAT[key] || {}, q2 = patSpan(3, secCodes(sp)), lv = q2.n >= 6 ? "A" : q2.n >= 2 ? "B" : "C", tr = el("tr");
     tr.appendChild(el("td", "prio-" + lv, lv));
     const td = el("td"), a = el("a", null, sectionTitle(key)); a.href = "#" + w;
     a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); go(w); setTimeout(() => { const x = sectionEl(key); if (x) x.scrollIntoView({ block: "start", behavior: "instant" }); }, 80); });
@@ -350,6 +349,6 @@ function buildOverviewPane(art, w) {
   const lec = document.getElementById("lec-" + w);
   if (lec && lec.nextElementSibling) { pane.appendChild(el("h3", null, "Lectures")); const ul = lec.nextElementSibling.cloneNode(true); ul.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); pane.appendChild(ul); }
   const go2 = el("div", "wk-links");
-  [["#" + w, "Read the notes →"], ["#" + w + "/formulae", "Formulae"], ["#" + w + "/quizzes", "Past quizzes"]].forEach(([h, l], i) => { const a = el("a", i ? "btn" : "btn primary", l); a.href = h; go2.appendChild(a); });
+  [["#" + w, "Read the notes →"], ["#" + w + "/formulae", "Formulae"], ["#" + w + "/quizzes", "Past papers"]].forEach(([h, l], i) => { const a = el("a", i ? "btn" : "btn primary", l); a.href = h; go2.appendChild(a); });
   pane.appendChild(go2);
 }

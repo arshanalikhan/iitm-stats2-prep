@@ -17,7 +17,7 @@ function gaMetaText(w) {
 }
 function gaMetaUpdate(w) { const m = document.getElementById("gameta" + w.w); if (m) m.textContent = gaMetaText(w); }
 // Week 5 onwards links to the Quiz 2 analysis, earlier weeks to Quiz 1.
-function gaPatSet(w) { return w >= 5 ? { P: PAT2, name: "Quiz 2" } : { P: PAT, name: "Quiz 1" }; }
+function gaPatSet(w) { return w >= 9 ? { P: PAT3, name: "end-term" } : w >= 5 ? { P: PAT2, name: "Quiz 2" } : { P: PAT, name: "Quiz 1" }; }
 function gaPat(code, w) { return code ? gaPatSet(w).P.patterns.find(p => p.c === code) : null; }
 
 function renderGAStrip() {

@@ -24,18 +24,18 @@ SCRIPTS = [
     # data
     "data/questions/helpers.js", "data/questions/week0.js", "data/questions/week1.js", "data/questions/week2.js",
     "data/questions/week3.js", "data/questions/week4.js",
-    "data/questions/week5.js", "data/questions/week6.js", "data/questions/week7.js", "data/questions/week8.js", "data/mocks.js", "data/patterns-data.js", "data/patterns2-data.js", "data/ga.js", "data/recall.js",
+    "data/questions/week5.js", "data/questions/week6.js", "data/questions/week7.js", "data/questions/week8.js", "data/mocks.js", "data/patterns-data.js", "data/patterns2-data.js", "data/patterns3-data.js", "data/ga.js", "data/recall.js",
     # app
     "js/core.js",
     "js/drills/helpers.js", "js/drills/week1.js", "js/drills/week2.js", "js/drills/week3.js", "js/drills/week4.js",
-    "js/drills/week5.js", "js/drills/week6.js", "js/drills/week7.js", "js/drills/week8.js",
+    "js/drills/week5.js", "js/drills/week6.js", "js/drills/week7.js", "js/drills/week8.js", "js/drills/week9.js", "js/drills/week10.js", "js/drills/week11.js",
     "js/practice.js", "js/drills-ui.js", "js/mock.js", "js/patterns.js", "js/ga.js", "js/notes.js", "js/study.js", "js/home.js", "js/share.js",
     "js/shell.js",
 ]
 SITE_URL = "https://arshanalikhan.github.io/iitm-stats2-prep/"
-SHARE_TITLE = "Stats 2 Quiz 2 Prep · IIT Madras BS"
-SHARE_DESC = ("Notes for Weeks 1-8, every past Quiz 2 since 2022 analysed by pattern, 178 practice questions, "
-              "32 number drills, timed mock quizzes and graded-assignment answers (after each deadline) for BSMA1004. A Saranda House initiative, built by Arshan Ali Khan, RC Lucknow Region.")
+SHARE_TITLE = "Stats 2 End Term Prep · IIT Madras BS"
+SHARE_DESC = ("Notes for Weeks 1-12, every past end term since 2022 analysed by pattern, practice questions, "
+              "38 number drills, timed mocks and graded-assignment answers (after each deadline) for BSMA1004. A Saranda House initiative, built by Arshan Ali Khan, RC Lucknow Region.")
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
 BASE_CSS = ("[hidden]{display:none!important}img{max-width:100%}"
             ":root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);"
@@ -87,19 +87,19 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stats 2 Quiz 2 Prep</title>
-<meta name="description" content="Quiz 2 prep for IIT Madras BS Statistics for Data Science II (BSMA1004): week notes, formula sheet, worked examples, past quiz pattern analysis, practice questions, number drills and timed mock quizzes for Weeks 1-8.">
+<title>Stats 2 End Term Prep</title>
+<meta name="description" content="End-term prep for IIT Madras BS Statistics for Data Science II (BSMA1004): week notes, formula sheet, worked examples, past quiz pattern analysis, practice questions, number drills and timed mock quizzes for Weeks 1-8.">
 <meta name="author" content="Arshan Ali Khan">
 <link rel="canonical" href="{SITE_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Stats 2 Quiz 2 Prep">
+<meta property="og:site_name" content="Stats 2 End Term Prep">
 <meta property="og:title" content="{SHARE_TITLE}">
 <meta property="og:description" content="{SHARE_DESC}">
 <meta property="og:url" content="{SITE_URL}">
 <meta property="og:image" content="{SITE_URL}assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stats 2 Quiz 2 Prep: notes, past-paper patterns, practice, drills and mocks">
+<meta property="og:image:alt" content="Stats 2 End Term Prep: notes, past-paper patterns, practice, drills and mocks">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{SHARE_TITLE}">
 <meta name="twitter:description" content="{SHARE_DESC}">

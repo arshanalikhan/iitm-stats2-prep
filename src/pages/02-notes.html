@@ -504,5 +504,159 @@
     <div class="warn"><b>Week 9 onwards</b><p>Estimation (method of moments, maximum likelihood) starts in Week 9 and is not in the Quiz 2 syllabus.</p></div>
   </div>
 </article>
+
+<!-- ===================== WEEK 9 ===================== -->
+<article class="week" id="w9">
+  <div class="rail"><span class="num">09</span><span class="lecs">L9.1–L9.8<br>Parameter estimation</span></div>
+  <div class="body">
+    <h3>1. Estimators: bias, variance and risk</h3>
+    <div class="defn"><b>Definitions</b><p>Data \(X_1,\dots,X_n\) are i.i.d. from a distribution with an unknown parameter \(\theta\). An estimator \(\hat\theta\) is any function of the data. \(\mathrm{Bias}(\hat\theta)=E[\hat\theta]-\theta\) (unbiased when it is 0), and the risk (mean squared error) is \(E[(\hat\theta-\theta)^2]=\mathrm{Var}(\hat\theta)+\mathrm{Bias}^2\).</p></div>
+    <ul class="notes">
+      <li><b>Sample mean:</b> \(E[\overline X]=\mu\) and \(\mathrm{Var}(\overline X)=\sigma^2/n\). For an unbiased estimator the risk is just its variance.</li>
+      <li><b>Weighted averages</b> \(\sum a_iX_i\) are unbiased for \(\mu\) exactly when \(\sum a_i=1\); their variance is \(\sigma^2\sum a_i^2\), smallest for equal weights. Using fewer samples (say \(\frac{X_1+X_4}{2}\)) is unbiased but riskier.</li>
+      <li><b>Uniform[0, θ]:</b> \(E[\overline X]=\theta/2\), so \(2\overline X\) is unbiased with risk \(\frac{\theta^2}{3n}\). For \(k\overline X\): bias \(\theta(\frac k2-1)\), variance \(\frac{k^2\theta^2}{12n}\).</li>
+      <li><b>Shift and scale:</b> \(a\overline X+b\) has bias \((a-1)\mu+b\) and variance \(a^2\sigma^2/n\). To make \(\frac{\hat\mu_1-k}{m}\) unbiased, solve \(\frac{E[\hat\mu_1]-k}{m}=\mu\).</li>
+      <li>\(S^2=\frac1{n-1}\sum(X_i-\overline X)^2\) is unbiased for \(\sigma^2\). For Exp(λ), \(\overline X\) estimates \(1/\lambda\), not \(\lambda\). An estimator is <b>consistent</b> when its risk goes to 0 as \(n\) grows.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>\(X_1,X_2,X_3\) are i.i.d. with variance 9 and \(\hat\mu=\frac{X_1+2X_2+X_3}{4}\). The weights add to 1, so it is unbiased, with risk \(9\cdot\frac{1+4+1}{16}=3.375\). The plain mean \(\overline X\) has risk \(9/3=3\): lower.</p></div>
+
+    <h3>2. Method of moments</h3>
+    <div class="defn"><b>Recipe</b><p>Write \(E[X]\) (and if needed \(E[X^2]\)) in terms of the parameter, set it equal to the sample moment \(\overline x\) (and \(\frac1n\sum x_i^2\)), and solve.</p></div>
+    <ul class="notes">
+      <li><b>Standard answers:</b> Exp(λ): \(\hat\lambda=1/\overline x\). Poisson(λ): \(\hat\lambda=\overline x\). Uniform[0, θ]: \(\hat\theta=2\overline x\). Uniform[c, θ]: \(\hat\theta=2\overline x-c\). Bernoulli(p): \(\hat p=\overline x\).</li>
+      <li><b>Two parameters</b> (Normal, Uniform[a, b]): match the mean and the second moment; \(\hat\sigma^2=\frac1n\sum x_i^2-\overline x^2\), which divides by \(n\).</li>
+      <li><b>A PMF with θ in a table:</b> write \(E[X]\) as a function of \(\theta\) and solve \(E[X]=\overline x\). The moment estimate can land below the largest data value (Uniform[0, θ]) or outside the allowed range: the method does not check.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>\(P(0)=1-\theta,\ P(1)=P(2)=\theta/2\), so \(E[X]=\tfrac32\theta\). The sample 0, 2, 1, 1, 0, 2, 0, 1 has \(\overline x=0.875\), so \(\hat\theta=0.875/1.5=0.583\).</p></div>
+
+    <h3>3. Maximum likelihood</h3>
+    <div class="defn"><b>Recipe</b><p>The likelihood is \(L(\theta)=\prod_i f(x_i;\theta)\). Take \(\log L\), differentiate in \(\theta\), set it to 0 and solve; check that it is a maximum.</p></div>
+    <ul class="notes">
+      <li><b>Standard answers:</b> Bernoulli/Binomial(m, p): \(\hat p=\frac{\sum x_i}{mn}\). Poisson: \(\hat\lambda=\overline x\). Exp: \(\hat\lambda=1/\overline x\). Geometric: \(\hat p=1/\overline x\). Normal: \(\hat\mu=\overline x\), \(\hat\sigma^2=\frac1n\sum(x_i-\overline x)^2\).</li>
+      <li><b>From counts in a PMF table:</b> \(L=\prod_x P(X=x)^{n_x}\). Constants like \(\tfrac12\) drop out; only the powers of \(\theta\) and \(1-\theta\) matter.</li>
+      <li><b>Uniform[0, θ]:</b> \(L=\theta^{-n}\) for \(\theta\ge\max x_i\), so the maximum is at \(\hat\theta=\max x_i\). The derivative never vanishes; this is the classic exception.</li>
+      <li>Method of moments and maximum likelihood often give different numbers for the same data; questions ask for both, or their difference.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>Same PMF and sample as above: counts \(n_0=3,\ n_1=3,\ n_2=2\). \(L\propto(1-\theta)^3\theta^5\), so \(\hat\theta=\frac58=0.625\), not the moment estimate 0.583. For Uniform[0, θ] with data 4, 9, 7, 2: \(\hat\theta_{ML}=9\) and \(\hat\theta_{MM}=2\times5.5=11\).</p></div>
+  </div>
+</article>
+
+<!-- ===================== WEEK 10 ===================== -->
+<article class="week" id="w10">
+  <div class="rail"><span class="num">10</span><span class="lecs">L10.1–L10.4<br>Bayesian estimation</span></div>
+  <div class="body">
+    <h3>1. Bayesian estimation</h3>
+    <div class="defn"><b>Idea</b><p>Treat the parameter as random with a <b>prior</b> \(f(\theta)\). After the data, the <b>posterior</b> is \(f(\theta\mid\text{data})\propto f(\text{data}\mid\theta)\,f(\theta)\): likelihood times prior. The course's Bayesian estimate is the <b>posterior mean</b>; some questions ask for the posterior mode instead.</p></div>
+    <ul class="notes">
+      <li><b>Discrete prior</b> (θ takes a few values): multiply each prior probability by the likelihood, then divide by the total. Constants such as \(\binom nk\) cancel.</li>
+      <li>A Uniform[0, 1] prior is Beta(1, 1). With it, the posterior is proportional to the likelihood.</li>
+      <li>More data pulls the posterior mean toward the MLE; a strong prior (large \(\alpha+\beta\)) pulls it toward the prior mean.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>\(p\) is 0.3 or 0.6 with prior \(\tfrac12\) each, and 3 of 4 trials succeed. Weights: \(0.5(0.3)^3(0.7)=0.00945\) and \(0.5(0.6)^3(0.4)=0.0432\). \(P(p=0.6\mid\text{data})=\frac{0.0432}{0.05265}=0.821\).</p></div>
+
+    <h3>2. Conjugate priors</h3>
+    <div class="tbl"><table class="dist">
+      <thead><tr><th>Data</th><th>Prior</th><th>Posterior</th><th>Posterior mean</th></tr></thead>
+      <tbody>
+        <tr><td>\(k\) successes in \(n\) Bernoulli/binomial trials</td><td>Beta(α, β)</td><td>Beta(α + k, β + n − k)</td><td>\(\frac{\alpha+k}{\alpha+\beta+n}\)</td></tr>
+        <tr><td>\(n\) geometric counts with sum \(S\)</td><td>Beta(α, β)</td><td>Beta(α + n, β + S − n)</td><td>\(\frac{\alpha+n}{\alpha+\beta+S}\)</td></tr>
+        <tr><td>\(n\) Poisson counts with sum \(S\)</td><td>Gamma(α, β)</td><td>Gamma(α + S, β + n)</td><td>\(\frac{\alpha+S}{\beta+n}\)</td></tr>
+        <tr><td>\(n\) exponential times with sum \(S\)</td><td>Gamma(α, β)</td><td>Gamma(α + n, β + S)</td><td>\(\frac{\alpha+n}{\beta+S}\)</td></tr>
+        <tr><td>\(n\) Normal(μ, σ²) values, σ² known</td><td>Normal(μ₀, σ₀²)</td><td>Normal</td><td>\(\frac{n\sigma_0^2\overline x+\sigma^2\mu_0}{n\sigma_0^2+\sigma^2}\)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes">
+      <li>Gamma(α, β) here uses the rate β: mean \(\alpha/\beta\), variance \(\alpha/\beta^2\). Beta(α, β) has mean \(\frac{\alpha}{\alpha+\beta}\) and mode \(\frac{\alpha-1}{\alpha+\beta-2}\).</li>
+      <li>Normal prior: posterior variance \(\frac{\sigma^2\sigma_0^2}{n\sigma_0^2+\sigma^2}\), smaller than both.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>Counts 2, 5, 3, 4 from Poisson(λ) with prior Gamma(4, 1): posterior Gamma(4 + 14, 1 + 4) = Gamma(18, 5), mean 3.6 (the MLE is 3.5). Prior Beta(2, 2) with 7 successes in 10: posterior Beta(9, 5), mean 0.643, mode 0.667.</p></div>
+
+    <h3>3. Choosing the prior</h3>
+    <ul class="notes">
+      <li><b>From a prior mean m and variance v</b> for a Gamma prior: \(\alpha/\beta=m\), \(\alpha/\beta^2=v\), so \(\beta=m/v\) and \(\alpha=m^2/v\). Mean 4 and SD 2 give Gamma(4, 1).</li>
+      <li><b>Beta from a prior mean</b> with one parameter fixed: \(\frac{\alpha}{\alpha+\beta}=m\). For example α = 2 and m = 0.25 give β = 6.</li>
+      <li><b>Normal prior from prior information:</b> use the stated mean and variance directly as μ₀ and σ₀².</li>
+      <li>Read which parameter the prior is on: a Gamma prior on a Poisson rate, a Beta prior on a probability.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>Data Normal(μ, 100), prior Normal(60, 25), and 4 values with mean 70. Posterior mean \(\frac{4\cdot25\cdot70+100\cdot60}{100+100}=65\), posterior variance \(\frac{2500}{200}=12.5\).</p></div>
+  </div>
+</article>
+
+<!-- ===================== WEEK 11 ===================== -->
+<article class="week" id="w11">
+  <div class="rail"><span class="num">11</span><span class="lecs">L11.1–L11.8<br>Hypothesis testing</span></div>
+  <div class="body">
+    <p class="callout"><b>Week 11 opens later in this term.</b> These notes follow the Jan 2026 run's Week 11 lectures and past end-term papers.</p>
+    <h3>1. Hypotheses, errors, size and power</h3>
+    <div class="defn"><b>Definitions</b><p>\(H_0\) is the claim being tested (with "="); \(H_A\) is what you suspect (\(\lt\), \(\gt\) or \(\ne\)). A test rejects \(H_0\) when a statistic falls in a rejection region. Type I error: rejecting a true \(H_0\); its probability \(\alpha\) is the <b>size</b> or significance level. Type II error: accepting a false \(H_0\), probability \(\beta\). <b>Power</b> \(=1-\beta=P(\text{reject}\mid H_A)\).</p></div>
+    <ul class="notes">
+      <li>The direction of \(H_A\) comes from the suspicion in the story ("the claimed value is too high" means \(H_A:\mu\lt\mu_0\)), never from the sample.</li>
+      <li>\(\alpha+\beta\) is not 1 in general, and "the probability of accepting \(H_0\) when it is false" is \(\beta\), not the power.</li>
+      <li>Increasing \(n\) with the same cutoff lowers the size (and raises the power).</li>
+    </ul>
+
+    <h3>2. The z-test for a mean (σ known)</h3>
+    <div class="defn"><b>Recipe</b><p>Under \(H_0:\mu=\mu_0\), \(\overline X\sim N(\mu_0,\sigma^2/n)\). Right-tailed: reject if \(\overline X\gt c\) with \(c=\mu_0+z_{1-\alpha}\frac{\sigma}{\sqrt n}\); size for a given \(c\) is \(1-F_Z\!\big(\frac{(c-\mu_0)\sqrt n}{\sigma}\big)\). Two-sided: reject if \(|\overline X-\mu_0|\gt c\) with \(c=z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\).</p></div>
+    <ul class="notes">
+      <li><b>Power at μ₁:</b> the same probability computed with \(\mu_1\) in place of \(\mu_0\): \(1-F_Z\!\big(\frac{(c-\mu_1)\sqrt n}{\sigma}\big)\) for a right-tailed test.</li>
+      <li>\(z_{0.95}=1.645\), \(z_{0.975}=1.96\), \(z_{0.99}=2.33\). Options are often written as \(F_Z^{-1}(0.95)\).</li>
+      <li>Test between two simple values (\(H_0:\mu=1\), \(H_A:\mu=-1\)): the rejection region lies on the side of \(H_A\).</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>\(\mu_0=50\), \(\sigma=6\), \(n=36\), so \(\sigma/\sqrt n=1\). At 5%, right-tailed: \(c=51.645\). Power at \(\mu=53\): \(P(Z\gt51.645-53)=F_Z(1.355)=0.912\).</p></div>
+
+    <h3>3. p-values</h3>
+    <div class="defn"><b>Definition</b><p>The p-value is the probability, under \(H_0\), of a statistic at least as extreme as the one observed, in the direction of \(H_A\). Reject \(H_0\) at level \(\alpha\) exactly when the p-value \(\le\alpha\).</p></div>
+    <ul class="notes">
+      <li>Right-tailed: \(1-F_Z(z)\). Left-tailed: \(F_Z(z)\). Two-sided: \(2(1-F_Z(|z|))\).</li>
+      <li>A p-value of 0.03 rejects at 0.05 but not at 0.01; questions ask for both decisions.</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>Same test with \(\overline x=51.5\): \(z=1.5\), p-value \(=1-0.9332=0.067\). Reject at 10%, accept at 5%.</p></div>
+
+    <h3>4. Tests on a count (binomial)</h3>
+    <ul class="notes">
+      <li>\(X\sim\) Binomial\((n,p_0)\) under \(H_0\). Size = \(P(X\) in the rejection region \(\mid p_0)\), summed exactly or by the normal approximation with mean \(np_0\) and variance \(np_0(1-p_0)\).</li>
+      <li>Read the rule carefully: "accept the claim if two or more ..." means reject when \(X\le1\).</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>Claim \(p=0.3\); 8 trials; reject the claim if there are no successes. Size \(=0.7^8=0.058\).</p></div>
+  </div>
+</article>
+
+<!-- ===================== WEEK 12 ===================== -->
+<article class="week" id="w12">
+  <div class="rail"><span class="num">12</span><span class="lecs">L12.1–L12.7<br>t, χ² and two-sample tests</span></div>
+  <div class="body">
+    <p class="callout"><b>Week 12 opens later in this term.</b> These notes follow the Jan 2026 run's Week 12 lectures and past end-term papers.</p>
+    <h3>1. The t-test (σ unknown)</h3>
+    <div class="defn"><b>Recipe</b><p>For normal data with unknown \(\sigma\), use \(T=\frac{\overline X-\mu_0}{S/\sqrt n}\sim t_{n-1}\) under \(H_0\). Critical values come from the t table with \(n-1\) degrees of freedom; tails as for the z-test.</p></div>
+    <div class="ex"><b>Example</b><p>\(n=16\), \(\overline x=52.4\), \(s=4\), \(H_0:\mu=50\) vs \(H_A:\mu\gt50\): \(T=\frac{2.4}{4/4}=2.4\gt t_{15,0.95}=1.753\), so reject at 5%.</p></div>
+
+    <h3>2. The χ² test for a variance</h3>
+    <div class="defn"><b>Recipe</b><p>For normal data, \(\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\) under \(H_0:\sigma=\sigma_0\). "More variable" (\(\sigma\gt\sigma_0\)) rejects for large \(S^2\); "less variable" for small \(S^2\).</p></div>
+    <ul class="notes">
+      <li>Size for "reject if \(S^2\gt c^2\)": \(1-F_{\chi^2_{n-1}}\!\big(\frac{(n-1)c^2}{\sigma_0^2}\big)\).</li>
+    </ul>
+    <div class="ex"><b>Example</b><p>\(n=11\), \(s^2=6\), \(H_0:\sigma^2=4\) vs \(\sigma^2\gt4\): \(T=\frac{10\cdot6}{4}=15\lt\chi^2_{10,0.95}=18.31\), so accept at 5%.</p></div>
+
+    <h3>3. Two-sample z-test</h3>
+    <div class="defn"><b>Recipe</b><p>Independent samples with known variances: \(\overline X-\overline Y\sim N\!\big(\mu_1-\mu_2,\ \frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}\big)\). Under \(H_0:\mu_1=\mu_2\) the mean is 0. Reject \(|\overline X-\overline Y|\gt c\) with \(c=z_{1-\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\).</p></div>
+    <div class="ex"><b>Example</b><p>\(n_1=25,\ \sigma_1^2=16\); \(n_2=20,\ \sigma_2^2=20\); means differ by 3. SD \(=\sqrt{0.64+1}=1.281\), \(z=2.34\), two-sided p-value \(=0.019\): reject at 5%.</p></div>
+
+    <h3>4. The F-test for two variances</h3>
+    <div class="defn"><b>Recipe</b><p>\(\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,\,n_2-1)\). Under \(H_0:\sigma_1=\sigma_2\) the statistic is \(S_1^2/S_2^2\).</p></div>
+
+    <h3>5. Which test?</h3>
+    <div class="tbl"><table class="dist">
+      <thead><tr><th>Question about</th><th>Known</th><th>Statistic</th><th>Test</th></tr></thead>
+      <tbody>
+        <tr><td>one mean</td><td>σ</td><td>\(\overline X\)</td><td>z-test</td></tr>
+        <tr><td>one mean</td><td>σ unknown</td><td>\(\overline X\) with \(S\)</td><td>t-test, \(n-1\) df</td></tr>
+        <tr><td>one variance</td><td>normal data</td><td>\(S^2\)</td><td>χ² test, \(n-1\) df</td></tr>
+        <tr><td>two means</td><td>σ₁, σ₂</td><td>\(\overline X-\overline Y\)</td><td>two-sample z-test</td></tr>
+        <tr><td>two variances</td><td>normal data</td><td>\(S_1^2/S_2^2\)</td><td>F-test</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+
   </div>
 </section>

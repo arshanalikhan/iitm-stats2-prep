@@ -23,7 +23,7 @@ for p in sorted(d["papers"], key=lambda p: (p["date"], p["name"] or "")):
         if q["question_type"] == "SA":
             ans = q["value_start"] if not q["value_end"] else f'{q["value_start"]} to {q["value_end"]}'
         else:
-            ans = ",".join("ABCDEFGH"[i] for i, o in enumerate(q["options"]) if o.get("is_correct"))
+            ans = ",".join("ABCDEFGHIJKLMNOPQRST"[i] for i, o in enumerate(q["options"]) if o.get("is_correct"))
         par = byid.get(q["parent_question_id"])
         items.append({"k": len(items), "id": q["id"], "date": p["date"], "paper": p["name"], "type": q["question_type"],
                       "marks": float(q["total_mark"]), "ans": ans, "parent": q["parent_question_id"],
@@ -70,7 +70,10 @@ def load(name, maxw=W - 20):
     path = os.path.join(QP, "img", name)
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         return None
-    im = Image.open(path).convert("RGB")
+    try:
+        im = Image.open(path).convert("RGB")
+    except Exception:
+        return None   # a broken or missing download: draw the item without it
     if im.width > maxw:
         im = im.resize((maxw, int(im.height * maxw / im.width)))
     if im.height > 700:
@@ -147,11 +150,11 @@ for it in items:
             for i, o in enumerate(it["opts"]):
                 oi = load(o["img"], maxw=W - 80) if o["img"] else None
                 if oi is not None:
-                    tag = text_img("ABCDEFGH"[i] + ")", width=60, max_lines=1)
+                    tag = text_img("ABCDEFGHIJKLMNOPQRST"[i] + ")", width=60, max_lines=1)
                     row = Image.new("RGB", (W - 20, max(oi.height, tag.height)), "white")
                     row.paste(tag, (0, 0)); row.paste(oi, (64, 0)); parts.append(row)
         else:
-            parts.append(text_img("  ".join("ABCDEFGH"[i] + ") " + (o["t"] or "")[:4000] for i, o in enumerate(it["opts"]))))
+            parts.append(text_img("  ".join("ABCDEFGHIJKLMNOPQRST"[i] + ") " + (o["t"] or "")[:4000] for i, o in enumerate(it["opts"]))))
     parts = [x for x in parts if x]
     label = f'#{it["k"]}  {it["date"]}  {it["type"]} {it["marks"]:g}m  ans={it["ans"]}'
     h = 30 + sum(x.height + 4 for x in parts) + 8

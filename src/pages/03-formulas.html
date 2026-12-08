@@ -1,9 +1,9 @@
 <section id="formulas" class="page" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Weeks 1–8 on one page · Quiz 2 first</p>
+      <p class="eyebrow">Weeks 1–12 on one page · end-term weeks first</p>
       <h2>Formula sheet</h2>
-      <p>Everything you need for Quiz 2 (Weeks 1–8), with the Weeks 5–8 cards first because they carry most of the marks. The dashed box is what the quiz paper prints for you; everything else you must remember.</p>
+      <p>Everything you need for the end term (Weeks 1–12), with the Weeks 9–12 cards first because they carry about 71% of the marks, then Weeks 5–8 and 1–4. The dashed box is what the quiz paper prints for you; everything else you must remember.</p>
     </div>
 
     <div class="given">
@@ -13,6 +13,46 @@
     </div>
 
     <div class="fgrid">
+      <div class="fcard">
+        <h3>Estimators<small>Week 9</small></h3>
+        <ul class="fl">
+          <li><span>Bias and risk</span>\[\mathrm{Bias}=E[\hat\theta]-\theta,\quad \text{Risk}=E[(\hat\theta-\theta)^2]=\mathrm{Var}(\hat\theta)+\mathrm{Bias}^2\]</li>
+          <li><span>Weighted mean</span>\[\textstyle\sum a_iX_i\ \text{unbiased iff}\ \sum a_i=1,\quad \mathrm{Var}=\sigma^2\sum a_i^2\]</li>
+          <li><span>Method of moments</span>\[E[X]=\overline x\ \ (\text{and}\ E[X^2]=\tfrac1n\textstyle\sum x_i^2)\]</li>
+          <li><span>Moment answers</span>\[\text{Exp}:\tfrac1{\overline x},\ \ \text{Poisson}:\overline x,\ \ \text{Unif}[0,\theta]:2\overline x\]</li>
+          <li><span>Maximum likelihood</span>\[\tfrac{d}{d\theta}\log\textstyle\prod f(x_i;\theta)=0;\ \ \text{Unif}[0,\theta]:\ \hat\theta=\max x_i\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Bayesian estimation<small>Week 10</small></h3>
+        <ul class="fl">
+          <li><span>Posterior</span>\[f(\theta\mid x)\propto f(x\mid\theta)\,f(\theta)\]</li>
+          <li><span>Beta prior, k successes in n</span>\[\text{Beta}(\alpha+k,\ \beta+n-k),\quad \text{mean}\ \tfrac{\alpha+k}{\alpha+\beta+n}\]</li>
+          <li><span>Gamma prior, Poisson counts</span>\[\text{Gamma}(\alpha+\textstyle\sum x_i,\ \beta+n),\quad \text{mean}\ \tfrac{\alpha+\sum x_i}{\beta+n}\]</li>
+          <li><span>Gamma prior, exponential data</span>\[\text{Gamma}(\alpha+n,\ \beta+\textstyle\sum x_i)\]</li>
+          <li><span>Normal prior for a mean</span>\[\frac{n\sigma_0^2\overline x+\sigma^2\mu_0}{n\sigma_0^2+\sigma^2}\]</li>
+          <li><span>Gamma from a prior mean m, variance v</span>\[\beta=m/v,\quad \alpha=m^2/v\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>Hypothesis tests<small>Week 11</small></h3>
+        <ul class="fl">
+          <li><span>Size and power</span>\[\alpha=P(\text{reject}\mid H_0),\quad 1-\beta=P(\text{reject}\mid H_A)\]</li>
+          <li><span>z-test, right tail</span>\[c=\mu_0+z_{1-\alpha}\tfrac{\sigma}{\sqrt n},\quad \text{size}=1-F_Z\!\left(\tfrac{(c-\mu_0)\sqrt n}{\sigma}\right)\]</li>
+          <li><span>Two-sided</span>\[|\overline X-\mu_0|\gt z_{1-\alpha/2}\tfrac{\sigma}{\sqrt n}\]</li>
+          <li><span>p-value</span>\[1-F_Z(z)\ \ \text{one-sided},\quad 2\big(1-F_Z(|z|)\big)\ \ \text{two-sided}\]</li>
+          <li><span>z values</span>\[z_{0.95}=1.645,\ \ z_{0.975}=1.96,\ \ z_{0.99}=2.33\]</li>
+        </ul>
+      </div>
+      <div class="fcard">
+        <h3>t, χ² and two-sample tests<small>Week 12</small></h3>
+        <ul class="fl">
+          <li><span>t-test (σ unknown)</span>\[\frac{\overline X-\mu_0}{S/\sqrt n}\sim t_{n-1}\]</li>
+          <li><span>χ² test for a variance</span>\[\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\]</li>
+          <li><span>Two-sample z</span>\[\overline X-\overline Y\sim N\!\left(\mu_1-\mu_2,\ \tfrac{\sigma_1^2}{n_1}+\tfrac{\sigma_2^2}{n_2}\right)\]</li>
+          <li><span>F-test for two variances</span>\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,\,n_2-1)\]</li>
+        </ul>
+      </div>
       <div class="fcard">
         <h3>Functions of a continuous variable<small>Week 5</small></h3>
         <ul class="fl">

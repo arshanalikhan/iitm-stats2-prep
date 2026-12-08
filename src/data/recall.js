@@ -1,7 +1,7 @@
 /* ---------- Week pages: past-paper patterns per notes section, and recall cards ---------- */
-// SEC_PAT: for each notes section ("w5-2" is the second heading of Week 5's notes), the Quiz 2 (q2) and Quiz 1 (q1)
-// pattern codes it covers (codes from patterns2-data.js and patterns-data.js). It feeds the priority line under
-// each heading: A = asked in at least 6 of the 12 past Quiz 2 papers, B = 2 to 5, C = at most 1.
+// SEC_PAT: for each notes section ("w5-2" is the second heading of Week 5's notes), the pattern codes it covers:
+// q2 (Quiz 2), q1 (Quiz 1) and q3 (end-term-only codes). The priority line counts all of them in the past
+// end-term papers (patterns3-data.js): A = asked in at least 6 of 12, B = 2 to 5, C = at most 1.
 const SEC_PAT = {
   "w0-1": { q2: ["W0"], q1: ["W0"] },
   "w1-1": { q2: [], q1: ["J2", "J3"] },
@@ -26,7 +26,12 @@ const SEC_PAT = {
   "w5-1": { q2: ["T1"] }, "w5-2": { q2: ["X1"] }, "w5-3": { q2: ["H1"] },
   "w6-1": { q2: ["K1"] }, "w6-2": { q2: ["U1"] }, "w6-3": { q2: ["K2"] }, "w6-4": { q2: ["K3"] }, "w6-5": { q2: ["K4"] }, "w6-6": { q2: [] },
   "w7-1": { q2: ["S1"] }, "w7-2": { q2: ["S4"] }, "w7-3": { q2: ["S2"] }, "w7-4": { q2: ["S3"] },
-  "w8-1": { q2: ["G1"] }, "w8-2": { q2: ["L1"] }, "w8-3": { q2: [] }, "w8-4": { q2: [] }
+  "w8-1": { q2: ["G1"] }, "w8-2": { q2: ["L1"] }, "w8-3": { q2: [] }, "w8-4": { q2: [], q3: ["G2"] },
+  // Weeks 9-12 (end term only): q3 codes from patterns3-data.js
+  "w9-1": { q3: ["N1"] }, "w9-2": { q3: ["N2"] }, "w9-3": { q3: ["N3"] },
+  "w10-1": { q3: ["Y1"] }, "w10-2": { q3: ["Y1"] }, "w10-3": { q3: ["Y1"] },
+  "w11-1": { q3: ["Z1"] }, "w11-2": { q3: ["Z2"] }, "w11-3": { q3: ["Z2"] }, "w11-4": { q3: ["Z1"] },
+  "w12-1": { q3: ["Z3"] }, "w12-2": { q3: ["Z4"] }, "w12-3": { q3: ["Z5"] }, "w12-4": { q3: ["Z5"] }, "w12-5": { q3: ["Z3", "Z4", "Z5"] }
 };
 
 // RECALL: quick checks shown at the end of a notes section (s), in the style of the GATE site's recall cards.
@@ -154,5 +159,58 @@ const RECALL = [
     o: ["Exp(8)", "Gamma(2, 4)", "Gamma(4, 2)", "Exp(2)"], a: 2, e: "n i.i.d. Exp(λ) add up to Gamma(n, λ). Check the mean: 4/2 = 2, which is 4 × 1/2." },
   { id: "w8-normal-mean", s: "w8-4", q: R`\(X_1,\dots,X_9\) are i.i.d. Normal(5, 36). The distribution of \(\overline X\) is`,
     o: ["exactly Normal(5, 36)", "exactly Normal(5, 4)", "only approximately Normal(5, 4), by the CLT", "exactly Normal(45, 324)"], a: 1,
-    e: R`For normal data the sample mean is exactly normal, with variance \(\frac{36}9=4\); no CLT is needed. Normal(45, 324) is the sum.` }
+    e: R`For normal data the sample mean is exactly normal, with variance \(\frac{36}9=4\); no CLT is needed. Normal(45, 324) is the sum.` },
+  // Week 9
+  { id: "w9-unbiased", s: "w9-1", q: R`\(X_1,\dots,X_4\) are i.i.d. with mean \(\mu\). Which estimator of \(\mu\) is unbiased?`,
+    o: [R`\(\frac{X_1+X_2+X_3+X_4}{3}\)`, R`\(\frac{X_1+3X_4}{4}\)`, R`\(2X_1-X_2+X_3\)`, R`\(\frac{X_1+X_2}{4}\)`], a: 1, e: R`A weighted sum \(\sum a_iX_i\) is unbiased when the weights add to 1: \(\frac14+\frac34=1\). The others add to \(\frac43\), 2 and \(\frac12\).` },
+  { id: "w9-risk", s: "w9-1", q: "An estimator has bias 2 and variance 5. What is its risk (mean squared error)?",
+    o: ["7", "3", "9", "25"], a: 2, e: R`Risk \(=\mathrm{Var}+\mathrm{Bias}^2=5+2^2=9\). The bias is squared.` },
+  { id: "w9-mom-unif", s: "w9-2", q: R`\(X\sim\) Uniform\([0,\theta]\) and the sample is 3, 7, 5, 9. What is the method of moments estimate of \(\theta\)?`,
+    o: ["9", "6", "12", "18"], a: 2, e: R`\(E[X]=\theta/2\) and \(\overline x=6\), so \(\hat\theta=2\overline x=12\).` },
+  { id: "w9-mom-exp", s: "w9-2", q: R`Times are i.i.d. Exp\((\lambda)\) and the sample mean is 4. What is the method of moments estimate of \(\lambda\)?`,
+    o: ["4", "0.25", "2", "0.5"], a: 1, e: R`\(E[X]=1/\lambda\); setting \(1/\lambda=4\) gives \(\hat\lambda=0.25\).` },
+  { id: "w9-mle-unif", s: "w9-3", q: R`\(X\sim\) Uniform\([0,\theta]\) and the sample is 3, 7, 5, 9. What is the maximum likelihood estimate of \(\theta\)?`,
+    o: ["12", "9", "6", "7"], a: 1, e: R`\(L(\theta)=\theta^{-4}\) for \(\theta\ge9\) and 0 below, so it is largest at \(\hat\theta=\max x_i=9\). The moment estimate is 12.` },
+  { id: "w9-mle-bern", s: "w9-3", q: "There were 6 successes in 20 independent Bernoulli(p) trials. What is the maximum likelihood estimate of p?",
+    o: ["0.3", "0.6", "0.06", "0.7"], a: 0, e: R`\(L(p)=p^6(1-p)^{14}\); setting the derivative of \(\log L\) to 0 gives \(\hat p=6/20=0.3\).` },
+
+  // Week 10
+  { id: "w10-flat", s: "w10-1", q: R`With a Uniform\([0,1]\) prior on \(p\), the posterior of \(p\) is proportional to`,
+    o: ["the prior alone", "the likelihood", "a constant", "the maximum likelihood estimate"], a: 1, e: R`Posterior \(\propto\) likelihood \(\times\) prior, and the Uniform[0, 1] prior is the constant 1 on [0, 1].` },
+  { id: "w10-discrete", s: "w10-1", q: R`\(\theta\) is 1 or 2 with prior probability \(\frac12\) each. The data have likelihood 0.1 if \(\theta=1\) and 0.3 if \(\theta=2\). What is \(P(\theta=2\mid\text{data})\)?`,
+    o: ["0.3", "0.6", "0.75", "0.5"], a: 2, e: R`\(\frac{0.5(0.3)}{0.5(0.1)+0.5(0.3)}=\frac{0.15}{0.2}=0.75\).` },
+  { id: "w10-beta", s: "w10-2", q: "The prior on p is Beta(2, 3). Then 4 of 10 independent trials succeed. What is the posterior?",
+    o: ["Beta(6, 9)", "Beta(4, 6)", "Beta(6, 13)", "Beta(12, 3)"], a: 0, e: R`Beta\((\alpha+k,\ \beta+n-k)\) = Beta(2 + 4, 3 + 6) = Beta(6, 9).` },
+  { id: "w10-gamma", s: "w10-2", q: "A Poisson rate has prior Gamma(3, 1) (shape, rate). The counts are 2, 4, 3. What is the posterior mean of the rate?",
+    o: ["3", "4", "12", "2.25"], a: 0, e: R`Posterior Gamma\((\alpha+\sum x_i,\ \beta+n)\) = Gamma(12, 4), mean \(12/4=3\).` },
+  { id: "w10-prior", s: "w10-3", q: "A Gamma prior (shape α, rate β) should have mean 6 and variance 12. What are α and β?",
+    o: ["Gamma(6, 12)", "Gamma(0.5, 3)", "Gamma(3, 0.5)", "Gamma(12, 2)"], a: 2, e: R`\(\alpha/\beta=6\) and \(\alpha/\beta^2=12\) give \(\beta=6/12=0.5\) and \(\alpha=6\times0.5=3\).` },
+
+  // Week 11
+  { id: "w11-power", s: "w11-1", q: "The power of a test is",
+    o: [R`\(P(\text{reject }H_0\mid H_0\text{ true})\)`, R`\(P(\text{accept }H_0\mid H_A\text{ true})\)`, R`\(P(\text{reject }H_0\mid H_A\text{ true})\)`, R`\(1-\alpha\)`], a: 2, e: R`Power \(=1-\beta\), the chance of catching a false \(H_0\). The first option is the size \(\alpha\); the second is \(\beta\).` },
+  { id: "w11-direction", s: "w11-1", q: "A firm claims its mean delivery time is 40 minutes. You suspect the claim is too low. What is H_A?",
+    o: [R`\(\mu\lt40\)`, R`\(\mu\gt40\)`, R`\(\mu\ne40\)`, R`\(\mu=40\)`], a: 1, e: R`If the claimed 40 is too low, the true mean is higher: \(H_A:\mu\gt40\). The direction comes from the suspicion, not from the data.` },
+  { id: "w11-crit", s: "w11-2", q: R`\(\sigma=10\), \(n=25\), \(H_0:\mu=100\) against \(H_A:\mu\gt100\) at 5%. What is the critical value \(c\) for \(\overline X\)? (\(z_{0.95}=1.645\))`,
+    o: ["101.645", "103.29", "116.45", "103.92"], a: 1, e: R`\(c=\mu_0+z_{0.95}\,\sigma/\sqrt n=100+1.645\times2=103.29\). 103.92 uses the two-sided 1.96.` },
+  { id: "w11-size", s: "w11-2", q: R`With \(\sigma=10\) and \(n=25\), a test rejects \(H_0:\mu=100\) if \(\overline X\gt c\). Its size is`,
+    o: [R`\(F_Z\!\big(\frac{c-100}{2}\big)\)`, R`\(1-F_Z\!\big(\frac{c-100}{2}\big)\)`, R`\(1-F_Z\!\big(\frac{c-100}{10}\big)\)`, R`\(1-F_Z\!\big(\frac{c}{2}\big)\)`], a: 1, e: R`Under \(H_0\), \(\overline X\sim N(100,\ 100/25)\) with SD 2, so \(P(\overline X\gt c)=1-F_Z\!\big(\frac{c-100}{2}\big)\). Dividing by 10 forgets the \(\sqrt n\).` },
+  { id: "w11-pvalue", s: "w11-3", q: R`A two-sided z-test gives \(z=2\). What is the p-value? (\(F_Z(2)=0.9772\))`,
+    o: ["0.0228", "0.0456", "0.9772", "0.9544"], a: 1, e: R`Two-sided: \(2(1-F_Z(2))=2\times0.0228=0.0456\). 0.0228 is the one-sided value.` },
+  { id: "w11-decide", s: "w11-3", q: "A test gives a p-value of 0.03. What do you conclude?",
+    o: ["reject at 5%, accept at 1%", "accept at 5%, reject at 1%", "reject at both 5% and 1%", "accept at both"], a: 0, e: R`Reject exactly when the p-value \(\le\alpha\): \(0.03\le0.05\) but \(0.03\gt0.01\).` },
+  { id: "w11-binom", s: "w11-4", q: "A claim says p = 0.5. In 6 independent trials you reject the claim only if all 6 succeed. What is the size of this test?",
+    o: ["0.0156", "0.5", "0.0938", "0.1094"], a: 0, e: R`Size \(=P(X=6\mid p=0.5)=0.5^6=0.0156\).` },
+
+  // Week 12
+  { id: "w12-t", s: "w12-1", q: R`Normal data with \(\sigma\) unknown and \(n=10\). Under \(H_0\), \(\frac{\overline X-\mu_0}{S/\sqrt n}\) follows`,
+    o: ["t with 10 degrees of freedom", "t with 9 degrees of freedom", "the standard normal", "χ² with 9 degrees of freedom"], a: 1, e: R`Replacing \(\sigma\) by \(S\) gives a t distribution with \(n-1=9\) degrees of freedom.` },
+  { id: "w12-chi", s: "w12-2", q: R`\(n=9\) normal values have \(s^2=8\). For \(H_0:\sigma^2=4\), what is the χ² statistic \(\frac{(n-1)s^2}{\sigma_0^2}\)?`,
+    o: ["18", "16", "2", "14"], a: 1, e: R`\(\frac{8\times8}{4}=16\), compared with χ² on 8 degrees of freedom.` },
+  { id: "w12-two", s: "w12-3", q: R`Independent samples: \(n_1=9\) with \(\sigma_1^2=9\), and \(n_2=4\) with \(\sigma_2^2=16\). What is the SD of \(\overline X-\overline Y\)?`,
+    o: [R`\(\sqrt5\)`, R`\(5\)`, R`\(1\)`, R`\(\sqrt3\)`], a: 0, e: R`\(\mathrm{Var}=\frac99+\frac{16}4=5\), so the SD is \(\sqrt5\approx2.24\). The variances add.` },
+  { id: "w12-f", s: "w12-4", q: R`Two normal samples: \(n_1=10\), \(s_1^2=12\); \(n_2=8\), \(s_2^2=4\). For \(H_0:\sigma_1=\sigma_2\), the F statistic and its distribution are`,
+    o: ["3, with F(9, 7)", "3, with F(10, 8)", "1/3, with F(7, 9)", "8, with F(9, 7)"], a: 0, e: R`\(F=s_1^2/s_2^2=3\), with \(n_1-1=9\) and \(n_2-1=7\) degrees of freedom.` },
+  { id: "w12-which", s: "w12-5", q: R`Normal data, \(\sigma\) unknown. You want to test whether the variance is more than 4. Which test?`,
+    o: ["z-test", "t-test", "χ² test", "F-test"], a: 2, e: R`One variance: \((n-1)S^2/\sigma_0^2\sim\chi^2_{n-1}\), right-tailed. The t-test is for a mean, the F-test compares two variances.` }
 ];

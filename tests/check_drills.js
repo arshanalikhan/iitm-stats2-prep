@@ -1,7 +1,7 @@
 // Runs every drill generator many times and checks each problem is well formed.
 // Run: node tests/check_drills.js [runs-per-drill]
 const load = require("./load");
-const { DRILLS, PAT, PAT2 } = load();
+const { DRILLS, PAT, PAT2, PAT3 } = load();
 const RUNS = Number(process.argv[2]) || 2000;
 let seed = 12345;
 const random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -25,6 +25,6 @@ DRILLS.forEach(d => {
   problems += bad;
 });
 // every drill a pattern links to must exist
-PAT.patterns.concat(PAT2.patterns).forEach(p => { if (!ids.has(p.drill)) { console.error(`pattern ${p.c} links to missing drill ${p.drill}`); problems++; } });
+PAT.patterns.concat(PAT2.patterns, PAT3.patterns).forEach(p => { if (!ids.has(p.drill)) { console.error(`pattern ${p.c} links to missing drill ${p.drill}`); problems++; } });
 if (problems) { console.error(`\n${problems} problem(s)`); process.exit(1); }
 console.log(`OK: ${DRILLS.length} drills x ${RUNS} runs`);

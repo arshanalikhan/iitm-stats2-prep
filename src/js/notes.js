@@ -1,9 +1,9 @@
 /* ---------- Week notes: one week at a time, reviewed flags, week footers ---------- */
 const WEEKS_KEY = KEY + "-weeks", CURWEEK_KEY = KEY + "-curweek";
 let reviewed = loadJSON(WEEKS_KEY, {});
-let curWeek = loadJSON(CURWEEK_KEY, "w5");
+let curWeek = loadJSON(CURWEEK_KEY, "w9");
 const WEEK_IDS = [...document.querySelectorAll("#notes .week")].map(a => a.id);
-if (!WEEK_IDS.includes(curWeek)) curWeek = "w5";
+if (!WEEK_IDS.includes(curWeek)) curWeek = "w9";
 function paintWeekNav() {
   document.querySelectorAll("#notes .weeknav a").forEach(a => {
     const id = a.getAttribute("href").slice(1), on = id === curWeek;

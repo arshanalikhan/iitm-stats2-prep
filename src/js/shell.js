@@ -165,6 +165,7 @@ window.addEventListener("scroll", () => { if (tocRaf) return; tocRaf = requestAn
     document.querySelectorAll("#traps .traps li").forEach(li => { const b = li.querySelector("b"); add(b ? textOf(b) : textOf(li).slice(0, 70), "Last-minute traps", "traps", li, textOf(li)); });
     document.querySelectorAll("#worked .wx").forEach(wx => { const h = wx.querySelector("h4"); if (h) add(textOf(h), "Worked examples", "worked", wx, textOf(wx.querySelector(".wq"))); });
     DRILLS.forEach(d => add(d.name, "Drill · Week " + d.w, "d-" + d.id, null, d.desc));
+    PAT3.patterns.forEach(p => add(p.name, "End-term pattern · Week " + p.w, "patterns", null, p.desc));
     PAT2.patterns.forEach(p => add(p.name, "Quiz 2 pattern · Week " + p.w, "patterns", null, p.desc));
     PAT.patterns.forEach(p => add(p.name, "Quiz 1 pattern · Week " + p.w, "patterns", null, p.desc));
     GA.forEach(w => w.items.forEach(it => add(it.topic, "GA" + w.w + " · Q" + it.q, "ga" + w.w, null, it.idea)));
@@ -347,7 +348,7 @@ function route(hIn) {
     if (page === "patterns") renderPatterns();
     if (page === "ga") renderGA();
     heroAnim(page === "home");
-    document.title = (page === "home" ? "" : PAGE_NAMES[page] + " · ") + "Stats 2 Quiz 2 Prep";
+    document.title = (page === "home" ? "" : PAGE_NAMES[page] + " · ") + "Stats 2 End Term Prep";
     const t = target ? document.getElementById(target) : null;
     // jump straight there when arriving from another page or a shared link; glide only within the same page
     if (t) t.scrollIntoView({ behavior: pageChanged ? "instant" : "smooth" }); else window.scrollTo({ top: 0, behavior: "instant" });

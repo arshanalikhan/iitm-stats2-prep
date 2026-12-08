@@ -1,13 +1,13 @@
 // Validates the practice bank, the mock papers, the pattern statistics and the graded-assignment notes.
 // Run: node tests/check_data.js
 const load = require("./load");
-const { QS, MOCKS, PAT, PAT2, GA, RECALL, SEC_PAT } = load();
+const { QS, MOCKS, PAT, PAT2, PAT3, GA, RECALL, SEC_PAT } = load();
 const fs = require("fs"), path = require("path");
 const errors = [];
 const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 
 function checkQuestion(q, where) {
-  if (![0, 1, 2, 3, 4, 5, 6, 7, 8].includes(q.w)) fail(where, `bad week ${q.w}`);
+  if (!(Number.isInteger(q.w) && q.w >= 0 && q.w <= 12)) fail(where, `bad week ${q.w}`);
   if (!q.q || typeof q.q !== "string") fail(where, "missing question text");
   if (!q.e) fail(where, "missing explanation");
   if (/undefined|NaN/.test(q.q + (q.c || "") + q.e)) fail(where, "text contains undefined/NaN");
@@ -30,7 +30,7 @@ MOCKS.forEach(m => {
   if (total !== 40) fail(`Mock ${m.id}`, `totals ${total} marks, expected 40`);
 });
 
-[["PAT", PAT], ["PAT2", PAT2]].forEach(([name, P]) => {
+[["PAT", PAT], ["PAT2", PAT2], ["PAT3", PAT3]].forEach(([name, P]) => {
   if (!P || !Array.isArray(P.sittings) || !P.patterns.length) { fail(name, "pattern data missing"); return; }
   P.patterns.forEach(p => {
     Object.keys(p.m).forEach(d => { if (!P.sittings.includes(d)) fail(`${name} ${p.c}`, `unknown sitting ${d}`); });
@@ -63,9 +63,9 @@ const secCount = {};
 notesHtml.split('<article class="week" id="').slice(1).forEach(part => { const id = part.slice(0, part.indexOf('"')); secCount[id] = (part.split("</article>")[0].match(/<h3>/g) || []).length; });
 Object.entries(secCount).forEach(([w, n]) => { for (let i = 1; i <= n; i++) if (!SEC_PAT[w + "-" + i]) fail("SEC_PAT", `no entry for section ${w}-${i}`); });
 Object.entries(SEC_PAT).forEach(([key, sp]) => {
-  const m = /^w([0-8])-(\d+)$/.exec(key);
+  const m = /^w(\d{1,2})-(\d+)$/.exec(key);
   if (!m || !secCount["w" + m[1]] || +m[2] > secCount["w" + m[1]]) { fail("SEC_PAT", `${key} is not a notes section`); return; }
-  [["q2", PAT2], ["q1", PAT]].forEach(([k, P]) => (sp[k] || []).forEach(c => {
+  [["q2", PAT2], ["q1", PAT], ["q3", PAT3]].forEach(([k, P]) => (sp[k] || []).forEach(c => {
     const p = P.patterns.find(x => x.c === c);
     if (!p) fail(`SEC_PAT ${key}`, `unknown ${k} code ${c}`); else if (p.w !== +m[1]) fail(`SEC_PAT ${key}`, `${c} is a Week ${p.w} pattern`);
   }));

@@ -16,7 +16,7 @@ for line in open(os.path.join(QP, "tags.tsv"), encoding="utf-8"):
     k, c, note = line.rstrip("\n").split("\t")
     tags[int(k)], notes[int(k)] = c, note
 # fill-in-the-blank sets: count them under the topic they test (key = first item of the set)
-FB_TOPIC = {"1": {572: "J1", 681: "M1", 710: "P2"}, "2": {575: "U1", 592: "L1"}}[QUIZ]
+FB_TOPIC = {"1": {572: "J1", 681: "M1", 710: "P2"}, "2": {575: "U1", 592: "L1"}, "3": {}}[QUIZ]   # end term: fill-in blanks tagged with their topic directly
 
 CAT = {
     "J1": (1, "Probability from a joint table", "Read event, marginal or conditional probabilities off a joint PMF table; often fill missing cells from given marginals first.", "Divide by the probability of the condition, not of the event.", "jointcond"),
@@ -62,8 +62,23 @@ CAT2 = {
     "G1": (8, "Moment generating functions", "MGF of a PMF, PMF from an MGF, moments from M(λ), MGF of a sum (product of MGFs) or of X̄ (M(λ/n)ⁿ); recognise a normal MGF.", "M_{X+Y} = M_X M_Y only for independent variables; for aX + b it is e^{bλ} M_X(aλ).", "mgf"),
     "L1": (8, "Central limit theorem", "Approximate a sum, mean, count or proportion by a normal; P(sum > a), P(a < X̄ < b), or solve for a or n from a given probability.", "Sum: mean nμ, variance nσ²; mean: μ and σ²/n. Standardise before using F_Z.", "clt"),
 }
+# Weeks 9-12 patterns (end term; Week 8's normal-sample facts too). The end term tests Weeks 1-12 with all codes.
+CAT3 = {
+    "G2": (8, "Samples from a normal: chi-square, t and F", "Which statistic has a chi-square, t or F distribution for normal samples: (n − 1)S²/σ², (X̄ − μ)/(S/√n), ratios of sample variances.", "With σ known it is Z; with S in place of σ it is t with n − 1 degrees of freedom.", "testsize"),
+    "N1": (9, "Bias, variance and risk of an estimator", "Is an estimator unbiased; bias, variance and risk (MSE = bias² + variance) of combinations such as aX̄ + b, (X₁ + X₂)/2 or k·X̄ for a uniform; make an estimator unbiased.", "Risk = Var + Bias²; Var(Σ aᵢXᵢ) = σ² Σ aᵢ², so dropping samples raises the variance.", "estbias"),
+    "N2": (9, "Method of moments", "Set the sample mean (and if needed the second moment) equal to the distribution's and solve: exponential, uniform end points, a PMF or density with a parameter.", "Match E[X] to the sample mean of the data given, not to its median or the largest value.", "mom"),
+    "N3": (9, "Maximum likelihood", "Write the likelihood, take logs, differentiate: Bernoulli, binomial, Poisson, exponential, normal mean, a PMF table with θ; for Uniform[0, θ] the answer is the sample maximum.", "For Uniform[0, θ] the derivative never vanishes: the likelihood 1/θⁿ is largest at θ = max Xᵢ.", "mle"),
+    "Y1": (10, "Bayesian estimation (conjugate priors)", "Beta prior with Bernoulli, binomial or geometric data; gamma prior with Poisson or exponential data: posterior parameters, posterior mean, prior parameters from a prior mean.", "Beta(α, β) + k successes in n trials → Beta(α + k, β + n − k); Gamma(α, β) + Poisson total S over n → Gamma(α + S, β + n).", "bayespost"),
+    "Z1": (11, "Hypotheses, size and power", "State H₀ and H_A; significance level (size) and power of a test with a given cutoff, for a normal mean or a binomial count; type I and II error statements; pick the right test.", "Size = P(reject | H₀); power = P(reject | H_A); the alternative's direction follows the suspicion, not the data.", "testsize"),
+    "Z2": (11, "z-test: p-value, critical value, decision", "Normal mean with known σ: test statistic, p-value, critical value at α, reject or accept at two levels, sample size from a rule.", "Use σ/√n, and match the tail to H_A: one-sided p-value = 1 − F_Z(z) for '>'.", "ztest"),
+    "Z3": (12, "t-test", "Normal mean with σ unknown: statistic (X̄ − μ₀)/(S/√n) with n − 1 degrees of freedom; critical value or size in terms of c.", "Degrees of freedom n − 1, and use S, the sample SD.", "ztest"),
+    "Z4": (12, "Chi-square test for a variance", "Test σ against σ₀ with (n − 1)S²/σ₀² ~ χ²(n − 1): which tail, the size in terms of c, the decision.", "The statistic uses S² and n − 1 degrees of freedom; 'more variable' is the right tail.", "testsize"),
+    "Z5": (12, "Two-sample tests", "Compare two means with known variances (two-sample z: X̄ − Ȳ ~ N(μ₁ − μ₂, σ₁²/n₁ + σ₂²/n₂)), critical values and p-values; the F-test for two variances.", "Variances of the two means add; they never subtract.", "ztest"),
+}
 if QUIZ == "2":
     CAT = {**CAT, **CAT2}
+if QUIZ == "3":
+    CAT = {**CAT, **CAT2, **CAT3}
 
 dates = sorted({it["date"] for it in items})
 marks = collections.defaultdict(lambda: collections.defaultdict(float))
@@ -120,7 +135,7 @@ else:
 pats = []
 for c, (w, name, desc, trap, drill) in CAT.items():
     m = {d: marks[c][d] for d in dates if marks[c].get(d)}
-    if QUIZ == "2" and not m:
+    if QUIZ in ("2", "3") and not m:
         continue
     pats.append({"c": c, "w": w, "name": name, "desc": desc, "trap": trap, "drill": drill, "m": m, "n": len(m)})
 pats.sort(key=lambda p: (-p["n"], -sum(p["m"].values())))
@@ -129,7 +144,7 @@ out = {"sittings": dates, "papers": papers,
        "distinct": sum(1 for it in items if it["dup_of"] is None and tags[it["k"]] != "DUP"), "fb": sorted(fb_dates),
        "patterns": pats, "weeks": {d: dict(weeks[d]) for d in dates}}
 span = f"{len(dates)} sittings, {dates[0][:7]} to {dates[-1][:7]}"
-name, var, fname = (("Quiz 1", "PAT", "patterns-data.js") if QUIZ == "1" else (f"Quiz {QUIZ}", f"PAT{QUIZ}", f"patterns{QUIZ}-data.js"))
+name, var, fname = (("Quiz 1", "PAT", "patterns-data.js") if QUIZ == "1" else ("End term" if QUIZ == "3" else f"Quiz {QUIZ}", f"PAT{QUIZ}", f"patterns{QUIZ}-data.js"))
 js = (f"/* ---------- Past {name} pattern statistics ---------- */\n"
       f"// Generated by tools/analysis/qp_stats.py {QUIZ} from hand-tagged past papers ({span}). Counts only.\n"
       f"const {var} = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
