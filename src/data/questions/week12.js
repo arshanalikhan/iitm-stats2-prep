@@ -1,0 +1,11 @@
+/* ---------- Practice bank, Week 12: t-test, chi-square test for a variance, two-sample tests ---------- */
+QS.push(
+  { w: 12, t: "num", q: R`A sample of 9 from a normal population has mean 10.8 and sample SD 1.5. Find the $t$ statistic for $H_0:\mu=10$.`, n: [1.6, 0.006], e: R`$t=\frac{10.8-10}{1.5/3}=1.6$.` },
+  { w: 12, t: "mcq", q: R`For that test ($t=1.6$, 8 degrees of freedom) against $H_A:\mu\ne10$ at level 0.05, with $t_{8,0.025}=2.306$, you`, o: [R`fail to reject $H_0$`, R`reject $H_0$`], a: [0], e: R`$|1.6|\lt2.306$.` },
+  { w: 12, t: "num", q: R`A sample of 11 from a normal population has sample variance 12. Find the chi-square statistic for $H_0:\sigma^2=8$.`, n: [15, 0.006], e: R`$\frac{(n-1)S^2}{\sigma_0^2}=\frac{10\cdot12}{8}=15$.` },
+  { w: 12, t: "mcq", q: R`With that statistic (15, 10 degrees of freedom) and $H_A:\sigma^2\gt8$ at level 0.05, where $\chi^2_{10,0.05}=18.307$, you`, o: [R`fail to reject $H_0$`, R`reject $H_0$`], a: [0], e: R`$15\lt18.307$.` },
+  { w: 12, t: "num", q: R`Two independent samples: $n_1=40$, $\overline x_1=52$, $\sigma_1=4$; $n_2=50$, $\overline x_2=49$, $\sigma_2=3$. Find the $z$ statistic for $H_0:\mu_1=\mu_2$. Enter the answer correct to two decimal places.`, n: [3.9392, 0.006], e: R`$z=\frac{3}{\sqrt{16/40+9/50}}=\frac{3}{\sqrt{0.58}}=3.94$.` },
+  { w: 12, t: "num", q: R`Two normal samples have sample variances 18 and 6. Find the $F$ statistic $\frac{S_1^2}{S_2^2}$ for testing equal variances.`, n: [3, 0.006], e: R`$\frac{18}{6}=3$.` },
+  { w: 12, t: "mcq", q: R`The $t$-test is used instead of the $z$-test for a normal mean when`, o: [R`the population SD is unknown and estimated by $S$`, R`the sample is very large`, R`the population SD is known`, R`the data are Bernoulli`], a: [0], e: R`Replacing $\sigma$ by $S$ gives a $t_{n-1}$ statistic.` },
+  { w: 12, t: "msq", q: R`Which statements are true for i.i.d. Normal$(\mu,\sigma^2)$ samples of size $n$?`, o: [R`$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$`, R`$\frac{\overline X-\mu}{S/\sqrt n}\sim t_{n-1}$`, R`$\overline X$ and $S^2$ are independent`, R`$\frac{\overline X-\mu}{S/\sqrt n}\sim$ Normal(0,1) exactly`], a: [0, 1, 2], e: R`The statistic with $S$ is $t$, not exactly normal.` }
+);

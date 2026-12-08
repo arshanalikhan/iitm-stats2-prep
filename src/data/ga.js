@@ -934,5 +934,88 @@ const GA = [
     w: 8, title: "Graded Assignment 8", due: "2026-11-29T23:59:00+05:30",
     topics: "Moment generating functions, the central limit theorem, gamma and chi-square, normal samples",
     items: []
+  },
+  {
+    w: 9, title: "Graded Assignment 9", due: "2026-12-06T23:59:00+05:30",
+    topics: "Estimators: bias, variance and risk; method of moments; maximum likelihood",
+    items: [
+      {
+        q: "1–2", mk: 2, p: "N1", topic: "Risk of a scaled sample mean",
+        idea: R`Risk $=\text{bias}^2+\text{variance}$. Scaling $\overline X$ by $k$ scales the mean by $k$ and the variance by $k^2$.`,
+        work: R`$E[18\overline X]=18\mu$, so bias $=17\mu$. $\mathrm{Var}(18\overline X)=\frac{324\sigma^2}{n}$. Risk $=\frac{324\sigma^2}{n}+289\mu^2$. The bias is not zero, so it is biased.`,
+        ans: R`Q1: $\frac{324\sigma^2}{n}+289\mu^2$. Q2: No.`,
+        twin: { w: 9, t: "num", q: R`$X_1,\dots,X_{10}$ are i.i.d. with mean $\mu=1$ and standard deviation 2. Find the risk of $\hat\mu=5\overline X$ as an estimator of $\mu$.`, n: [26, 0.006], e: R`Bias $4\mu=4$, variance $\frac{25\cdot4}{10}=10$. Risk $=16+10=26$.` }
+      },
+      {
+        q: "3", mk: 1, p: "N1", topic: "MSE of a mean that drops the first 13 samples",
+        idea: R`It is the plain mean of the remaining $n-13$ samples, so it is unbiased.`,
+        work: R`Unbiased, so MSE $=$ variance $=\frac{(n-13)\sigma^2}{(n-13)^2}=\frac{\sigma^2}{n-13}$.`,
+        ans: R`$\frac{\sigma^2}{n-13}$`,
+        twin: { w: 9, t: "mcq", q: R`$X_1,\dots,X_n$ are i.i.d. with mean $\mu$ and variance $\sigma^2$, $n\gt5$. Find the MSE of $\hat\mu=\frac1{n-5}\sum_{i=6}^nX_i$.`, o: [R`$\frac{\sigma^2}{n-5}$`, R`$\frac{\sigma^2}{n}$`, R`$\frac{\sigma^2}{n-6}$`, R`$\frac{\sigma}{n-5}$`], a: [0], e: R`Unbiased mean of $n-5$ samples: variance $\frac{\sigma^2}{n-5}$.` }
+      },
+      {
+        q: "4", mk: 1, p: "N3", topic: "Normal MLE, then a density value",
+        idea: R`The MLE of a normal mean is the sample mean. Then evaluate the Normal$(\hat\mu,1)$ density.`,
+        work: R`$\hat\mu=\frac{1610}{10}=161$. $f_X(160)=\frac1{\sqrt{2\pi}}e^{-1/2}=0.242$.`,
+        ans: R`$0.24$ (Seek accepts 0.23 to 0.25)`,
+        twin: { w: 9, t: "num", q: R`Weights are normal with unknown mean and SD 10; a sample of five gives 70, 75, 68, 74, 73. With $\hat\mu$ the MLE, let $X\sim\text{Normal}(\hat\mu,4)$. Find $f_X(70)$. Enter the answer correct to three decimal places.`, n: [0.12099, 0.0006], e: R`$\hat\mu=72$. SD 2, $z=-1$: $\frac{1}{2\sqrt{2\pi}}e^{-1/2}=0.121$.` }
+      },
+      {
+        q: "5", mk: 1, p: "N2", topic: "Method of moments for a Pareto-type density",
+        idea: R`Set $\overline X=\frac{\theta}{\theta-1}$ and solve for $\theta$.`,
+        work: R`$\overline X(\theta-1)=\theta$ gives $\theta=\frac{\overline X}{\overline X-1}$. Multiply top and bottom by 100.`,
+        ans: R`$\frac{\sum X_i}{\sum X_i-100}$`,
+        twin: { w: 9, t: "num", q: R`$f(x)=\frac{\theta}{x^{\theta+1}}$ for $x\gt1$ has mean $\frac{\theta}{\theta-1}$. A sample has mean 1.25. Find the method of moments estimate of $\theta$.`, n: [5, 0.006], e: R`$\theta=\frac{1.25}{0.25}=5$.` }
+      },
+      {
+        q: "6", mk: 1, p: "N3", topic: "Binomial MLE",
+        idea: R`For Binomial$(m,\theta)$ the MLE is $\frac{\overline X}{m}$.`,
+        work: R`$\overline X=2.5$, so $\hat\theta=\frac{2.5}{6}=0.417$.`,
+        ans: R`$0.42$ (Seek accepts 0.41 to 0.43)`,
+        twin: { w: 9, t: "num", q: R`$X_1,\dots,X_4$ are i.i.d. Binomial$(5,\theta)$ with sample 1, 2, 4, 1. Find the MLE of $\theta$.`, n: [0.4, 0.006], e: R`$\overline X=2$; $\hat\theta=\frac25=0.4$.` }
+      },
+      {
+        q: "7–8", mk: 2, p: "N2", topic: "Method of moments for a shifted exponential",
+        idea: R`Set $\overline X=\theta+1$.`,
+        work: R`$\hat\theta=\overline X-1=\frac{\sum X_i-n}{n}$. $E[\hat\theta]=\theta+1-1=\theta$, so it is unbiased.`,
+        ans: R`Q7: $\frac{\sum X_i-n}{n}$. Q8: Yes.`,
+        twin: { w: 9, t: "num", q: R`$f(x)=e^{-(x-\theta)}$ for $x\gt\theta$ (mean $\theta+1$). A sample is 3.2, 4.1, 3.5, 5.2. Find the method of moments estimate of $\theta$.`, n: [3, 0.006], e: R`$\overline X=4$, so $\hat\theta=3$.` }
+      },
+      {
+        q: "9", mk: 1, p: "N3", topic: "Exponential MLE with mean $\theta$",
+        idea: R`With density $\frac1\theta e^{-x/\theta}$, the MLE of $\theta$ is the sample mean.`,
+        work: R`$\sum x=547$, $n=10$: $\hat\theta=54.7$.`,
+        ans: R`$54.7$ (Seek accepts 54.2 to 55.2)`,
+        twin: { w: 9, t: "num", q: R`A sample 12, 20, 7, 31, 10 comes from $f(x)=\frac1\theta e^{-x/\theta}$, $x\gt0$. Find the MLE of $\theta$.`, n: [16, 0.006], e: R`$\hat\theta=\overline x=\frac{80}5=16$.` }
+      },
+      {
+        q: "10–11", mk: 2, p: "N2", topic: "Two-valued variable: moments and likelihood agree",
+        idea: R`For a 0/1 variable both methods set $P(Y=1)$ equal to the sample proportion.`,
+        work: R`$P(Y=1)=\frac{1+3\theta}{5+\theta}=\frac35$ gives $5+15\theta=15+3\theta$, $\theta=\frac56$.`,
+        ans: R`Both $0.83$ (Seek accepts 0.80 to 0.86)`,
+        twin: { w: 9, t: "num", q: R`$Y\in\{0,1\}$ with $P(Y=0)=\frac{3-\theta}{4+\theta}$. The sample is 0, 0, 1, 1, 1, 1. Find the MLE of $\theta$.`, n: [1.25, 0.006], e: R`Set $P(Y=0)=\frac13$: $9-3\theta=4+\theta$, $\theta=1.25$.` }
+      },
+      {
+        q: "12–13", mk: 2, p: "N1", topic: "Making two estimators unbiased; their variances",
+        idea: R`Choose the constant to cancel the bias. Variance ignores constants.`,
+        work: R`$E[\hat\mu_1]=\mu+c$, so $c=0$. $E[\hat\mu_2]=\frac{n-1}{n}\mu+d$, so $d=\frac{\mu}{n}$. With $\sigma=2$, $n=10$: $\mathrm{Var}(\hat\mu_1)=0.4$ (also its risk, being unbiased) and $\mathrm{Var}(\hat\mu_2)=\left(\frac{9}{100}\right)^2\cdot40=0.324$.`,
+        ans: R`Q12: $c=0$, $d=\frac\mu n$. Q13: the two options with 0.4 (and 0.324).`,
+        twin: { w: 9, t: "num", q: R`$X_1,\dots,X_8$ are i.i.d. with variance 9. Find $\mathrm{Var}\!\left(\frac{6}{64}\sum X_i\right)$. Enter the answer correct to three decimal places.`, n: [0.6328, 0.0006], e: R`$\left(\frac6{64}\right)^2\cdot8\cdot9=0.633$.` }
+      },
+      {
+        q: "14–15", mk: 2, p: "N3", topic: "Unbiasedness and MLE for a PMF table",
+        idea: R`Find $E[X]$ and $E[X^2]$ in terms of $\theta$; for the MLE, count how often each value occurs.`,
+        work: R`$E[X]=2-4\theta$, $E[X^2]=4-10\theta$. $E[T_1]=\frac{4-10\theta-10+20\theta+6}{10}=\theta$ and $E[T_2]=\frac{10-20\theta-28+70\theta+18}{50}=\theta$: both unbiased. Likelihood $\propto\theta^4(1-3\theta)^2$: $\frac4\theta=\frac{6}{1-3\theta}$, $\hat\theta=\frac29=0.222$.`,
+        ans: R`Q14: both unbiased. Q15: $0.22$ (Seek accepts 0.19 to 0.25)`,
+        twin: { w: 9, t: "num", q: R`$P(X=0)=\theta$, $P(X=1)=2\theta$, $P(X=2)=1-3\theta$. A sample is 0, 1, 1, 2, 2, 2, 2, 0. Find the MLE of $\theta$. Enter the answer correct to three decimal places.`, n: [0.16667, 0.0006], e: R`$L\propto\theta^2(2\theta)^2(1-3\theta)^4$: $\frac4\theta=\frac{12}{1-3\theta}$, $\hat\theta=\frac16$.` }
+      },
+      {
+        q: "16–22", mk: 7, p: "N2", topic: "Fill-in set: method of moments for a PMF table",
+        idea: R`Population moment $E(X)=\sum x\,P(X=x)$, set equal to the sample mean.`,
+        work: R`A $E(X)$ (1), B sample mean (3), C $x\cdot P(X=x)$ (6), D $3\cdot\frac{\theta+3}4$ (8). Summing gives $\frac{10+4\theta}{4}=\theta+2.5$: E (11). Sample mean $2.6$: F (12). So $\hat\theta=0.1$: G (14).`,
+        ans: R`1, 3, 6, 8, 11, 12, 14`,
+        twin: { w: 9, t: "num", q: R`$P(X=1)=\frac{1-\theta}{3}$, $P(X=2)=\frac13$, $P(X=3)=\frac{1+\theta}{3}$. A sample has mean 2.2. Find the method of moments estimate of $\theta$.`, n: [0.3, 0.006], e: R`$E(X)=\frac{1-\theta+2+3+3\theta}{3}=2+\frac{2\theta}3$. Set to 2.2: $\theta=0.3$.` }
+      }
+    ]
   }
 ];

@@ -50,7 +50,7 @@ GA.forEach(w => {
     const at = `${where} item ${i + 1} (Q${it.q})`;
     ["q", "topic", "idea", "work", "ans"].forEach(k => { if (!it[k]) fail(at, `missing ${k}`); });
     if (!(it.mk >= 0)) fail(at, "missing marks");
-    if (it.p && !PAT.patterns.concat(PAT2.patterns).some(p => p.c === it.p)) fail(at, `unknown pattern ${it.p}`);
+    if (it.p && !PAT.patterns.concat(PAT2.patterns, PAT3.patterns).some(p => p.c === it.p)) fail(at, `unknown pattern ${it.p}`);
     if (/undefined|NaN/.test(it.idea + it.work + it.ans)) fail(at, "text contains undefined/NaN");
     if (it.twin) { checkQuestion(it.twin, `${at} twin`); if (it.twin.w !== w.w) fail(at, "twin week does not match"); }
   });

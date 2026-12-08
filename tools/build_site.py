@@ -24,7 +24,7 @@ SCRIPTS = [
     # data
     "data/questions/helpers.js", "data/questions/week0.js", "data/questions/week1.js", "data/questions/week2.js",
     "data/questions/week3.js", "data/questions/week4.js",
-    "data/questions/week5.js", "data/questions/week6.js", "data/questions/week7.js", "data/questions/week8.js", "data/mocks.js", "data/patterns-data.js", "data/patterns2-data.js", "data/patterns3-data.js", "data/ga.js", "data/recall.js",
+    "data/questions/week5.js", "data/questions/week6.js", "data/questions/week7.js", "data/questions/week8.js", "data/questions/week9.js", "data/questions/week10.js", "data/questions/week11.js", "data/questions/week12.js", "data/mocks.js", "data/patterns-data.js", "data/patterns2-data.js", "data/patterns3-data.js", "data/ga.js", "data/recall.js",
     # app
     "js/core.js",
     "js/drills/helpers.js", "js/drills/week1.js", "js/drills/week2.js", "js/drills/week3.js", "js/drills/week4.js",
