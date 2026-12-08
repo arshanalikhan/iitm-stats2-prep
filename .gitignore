@@ -4,7 +4,7 @@ site/
 # Local course data and past papers: never commit
 raw/
 
-# Local-only notes for Claude sessions (they describe private data access)
+# Local-only working notes (they describe private data access)
 HANDOFF.md
 CLAUDE.md
 
