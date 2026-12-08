@@ -2,8 +2,11 @@
 // Quiz 2 papers first (predicted, fixed, random), then the Quiz 1 papers for revision. Mocks without a quiz field are Quiz 1.
 const mockQuiz = m => m.quiz || 1;
 const PAPERS = [
+  { id: "P3", quiz: 3, name: "Predicted End Term", note: "Built from the end-term pattern analysis: the likeliest patterns, weighted like past end-term papers (Weeks 9–12 about 70%), with fresh numbers", marks: 100 }
+].concat(MOCKS.filter(m => mockQuiz(m) === 3).map(m => ({ id: m.id, quiz: 3, name: m.name, note: m.note })), [
+  { id: "R3", quiz: 3, name: "Random End Term paper", note: "20 fresh drill questions: 14 from Weeks 9–12 and 6 from Weeks 1–8, new numbers every time", marks: 100 },
   { id: "P2", quiz: 2, name: "Predicted Quiz 2", note: "Built from the Quiz 2 pattern analysis: the most likely patterns, weighted to the usual week split, with fresh numbers" }
-].concat(MOCKS.filter(m => mockQuiz(m) === 2).map(m => ({ id: m.id, quiz: 2, name: m.name, note: m.note })), [
+], MOCKS.filter(m => mockQuiz(m) === 2).map(m => ({ id: m.id, quiz: 2, name: m.name, note: m.note })), [
   { id: "R2", quiz: 2, name: "Random Quiz 2 paper", note: "12 fresh drill questions from Weeks 5–8 and 2 from Weeks 1–4, new numbers every time" },
   { id: "P", quiz: 1, name: "Predicted Quiz 1", note: "Built from the Quiz 1 pattern analysis (Weeks 1–4)" }
 ], MOCKS.filter(m => mockQuiz(m) === 1).map(m => ({ id: m.id, quiz: 1, name: m.name, note: m.note })), [
@@ -17,6 +20,11 @@ let reviewAll = false, mockDur = loadJSON(KEY + "-dur", 60);
 function buildRandomItems(qn) {
   const r = rng(newSeed());
   let picks;
+  if (qn === 3) {
+    const late = shuf(DRILLS.filter(d => d.w >= 9), r), early = shuf(DRILLS.filter(d => d.w <= 8), r);
+    picks = late.concat(shuf(late, r)).slice(0, 14).concat(early.slice(0, 6));
+    return picks.map(d => { const q = drillToQ(d, d.gen(rng(newSeed()))); q.m = 5; return q; }).sort((a, b) => a.w - b.w);
+  }
   if (qn === 2) {
     const late = shuf(DRILLS.filter(d => d.w >= 5), r), early = shuf(DRILLS.filter(d => d.w <= 4), r);
     picks = late.concat(shuf(late, r)).slice(0, 12).concat(early.slice(0, 2));
@@ -38,8 +46,8 @@ function score(ex) {
 }
 function startExam(id, mode) {
   exam = { id, mode, st: {}, flag: {}, cur: 0, start: Date.now(), dur: mockDur ? mockDur * 60 : 0, done: false };
-  if (id === "R" || id === "R2") exam.items = buildRandomItems(id === "R2" ? 2 : 1);
-  if (id === "P" || id === "P2") exam.items = buildPredictedItems(id === "P2" ? 2 : 1);
+  if (id === "R" || id === "R2" || id === "R3") exam.items = buildRandomItems(id === "R3" ? 3 : id === "R2" ? 2 : 1);
+  if (id === "P" || id === "P2" || id === "P3") exam.items = buildPredictedItems(id === "P3" ? 3 : id === "P2" ? 2 : 1);
   saveJSON(EXAM_KEY, exam); renderMock(); focusQuestion();
 }
 // timeUp: the timer ran out (the reader may be on another page, or come back to an expired paper)
@@ -90,13 +98,14 @@ function renderPapers() {
     dp.appendChild(b);
   });
   const papers = el("div");
-  [[2, "Quiz 2 papers · Sat 5 Dec"], [1, "Quiz 1 papers · Weeks 1–4, for revision"]].forEach(([qn, title]) => {
+  [[3, "End-term papers · Sun 10 Jan"], [2, "Quiz 2 papers · Weeks 1–8, for revision"], [1, "Quiz 1 papers · Weeks 1–4, for revision"]].forEach(([qn, title]) => {
     papers.appendChild(el("h3", "papers-h", title));
     const grid = el("div", "papers");
     PAPERS.filter(p => p.quiz === qn).forEach(p => {
       const c = el("div", "paper");
-      const items = MOCKS.find(m => m.id === p.id); const n = items ? items.items.length : p.id === "P" || p.id === "P2" ? patBlueprint(p.quiz).length : 14;
-      c.append(el("p", "eyebrow", p.name), el("h3", null, p.id === "R" || p.id === "R2" ? "Fresh paper from the drills" : p.id === "P" || p.id === "P2" ? "What " + (p.quiz === 2 ? "Quiz 2" : "Quiz 1") + " will most likely ask" : "Fixed paper " + p.id), el("p", "src", p.note), el("p", "meta", n + " items · 40 marks"));
+      const items = MOCKS.find(m => m.id === p.id); const isP = p.id[0] === "P", isR = p.id[0] === "R" && p.id.length <= 2;
+      const n = items ? items.items.length : isP ? patBlueprint(p.quiz).length : p.quiz === 3 ? 20 : 14;
+      c.append(el("p", "eyebrow", p.name), el("h3", null, isR ? "Fresh paper from the drills" : isP ? "What " + (p.quiz === 3 ? "the end term" : p.quiz === 2 ? "Quiz 2" : "Quiz 1") + " will most likely ask" : "Fixed paper " + p.id), el("p", "src", p.note), el("p", "meta", n + " items · " + (p.marks || 40) + " marks"));
       ["learn", "exam"].forEach(m => {
         const b = best[p.id + "|" + m], bl = el("p", "best");
         bl.append(document.createTextNode(MODES[m] + ": "));
@@ -111,7 +120,7 @@ function renderPapers() {
     papers.appendChild(grid);
   });
   wrap.append(dp, papers);
-  wrap.appendChild(html("p", "callout", "<b>Also do Seek's own mocks.</b> This term's \"Mock for Week 5 and 6\" is open until 2 Dec. If you were enrolled in the May 2026 term, its page has \"Mock For Quiz 2\": it is the August 2025 Quiz 2, so use it as one more past paper."));
+  wrap.appendChild(html("p", "callout", "<b>Also do Seek's own mocks.</b> Watch the course page for the \"Mock for End Term\" this term, and use past end-term papers on quizpractice as timed practice."));
   return wrap;
 }
 function renderExam() {

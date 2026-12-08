@@ -128,17 +128,17 @@ def og():
     d = ImageDraw.Draw(im)
     spaced(d, (72, 62), KICKER, font(MONO, 22), GOLD, 3)
     check("og tagline", 72 + spaced(d, (72, 96), TAGLINE, font(BOLD, 18), SAGE, 2), 830)
-    d.text((70, 128), "Stats 2 Quiz 2 Prep", font=font(BOLD, 76), fill=CREAM)
-    check("og title", 70 + d.textlength("Stats 2 Quiz 2 Prep", font=font(BOLD, 76)), 830)
-    sub = "BSMA1004  ·  Weeks 1–8  ·  Quiz on Sat 5 Dec 2026"
+    d.text((70, 132), "Stats 2 End Term Prep", font=font(BOLD, 70), fill=CREAM)
+    check("og title", 70 + d.textlength("Stats 2 End Term Prep", font=font(BOLD, 70)), 830)
+    sub = "BSMA1004  ·  Weeks 1–12  ·  End term Sun 10 Jan 2027"
     d.text((72, 226), sub, font=font(REG, 28), fill=SAGE)
     check("og subtitle", 72 + d.textlength(sub, font=font(REG, 28)), 830)
     f = font(SEMI, 24)
     x = 72
-    for t in ("12 past papers analysed", "178 practice questions"):
+    for t in ("12 past end terms analysed", "212 practice questions"):
         x = chip(d, x, 290, t, f) + 12
     x = 72
-    for t in ("32 number drills", "Timed mocks", "GA answers"):
+    for t in ("39 number drills", "Timed mocks", "GA answers"):
         x = chip(d, x, 348, t, f) + 12
     check("og chips", x, 830)
     d.text((72, 560), "Built by Arshan Ali Khan, RC Lucknow Region", font=font(SEMI, 24), fill=CREAM, anchor="lm")
@@ -163,14 +163,14 @@ def poster():
     d = ImageDraw.Draw(im)
     spaced(d, (W / 2, 362), KICKER, font(MONO, 28), GOLD, 4, centre=True)
     check("poster tagline", W / 2 + spaced(d, (W / 2, 404), TAGLINE, font(BOLD, 24), SAGE, 3, centre=True) / 2, W - 60)
-    d.text((W / 2, 452), "Stats 2 Quiz 2 Prep", font=font(BOLD, 92), fill=CREAM, anchor="ma")
-    sub = "IIT Madras BS  ·  BSMA1004  ·  Weeks 1–8  ·  Quiz Sat 5 Dec"
+    d.text((W / 2, 452), "Stats 2 End Term Prep", font=font(BOLD, 92), fill=CREAM, anchor="ma")
+    sub = "IIT Madras BS  ·  BSMA1004  ·  Weeks 1–12  ·  Sun 10 Jan"
     d.text((W / 2, 572), sub, font=font(REG, 30), fill=SAGE, anchor="ma")
     check("poster subtitle", W / 2 + d.textlength(sub, font=font(REG, 30)) / 2, W - 50)
-    items = [("Every past Quiz 2 since 2022", "analysed by pattern, with a predicted paper"),
-             ("178 practice questions", "with full explanations"),
-             ("32 number drills", "fresh numbers every time, worked solutions"),
-             ("Timed 40-mark mocks", "scored like the real quiz"),
+    items = [("12 past end-term papers", "analysed by pattern, with a predicted paper"),
+             ("212 practice questions", "with full explanations"),
+             ("39 number drills", "fresh numbers every time, worked solutions"),
+             ("Timed end-term mocks", "predicted, fixed and random papers"),
              ("Weekly graded assignments", "answers and working after each deadline")]
     y, right = 660, 0
     for head, sub in items:

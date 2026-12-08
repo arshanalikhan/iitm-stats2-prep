@@ -72,7 +72,7 @@ CAT3 = {
     "Z1": (11, "Hypotheses, size and power", "State H₀ and H_A; significance level (size) and power of a test with a given cutoff, for a normal mean or a binomial count; type I and II error statements; pick the right test.", "Size = P(reject | H₀); power = P(reject | H_A); the alternative's direction follows the suspicion, not the data.", "testsize"),
     "Z2": (11, "z-test: p-value, critical value, decision", "Normal mean with known σ: test statistic, p-value, critical value at α, reject or accept at two levels, sample size from a rule.", "Use σ/√n, and match the tail to H_A: one-sided p-value = 1 − F_Z(z) for '>'.", "ztest"),
     "Z3": (12, "t-test", "Normal mean with σ unknown: statistic (X̄ − μ₀)/(S/√n) with n − 1 degrees of freedom; critical value or size in terms of c.", "Degrees of freedom n − 1, and use S, the sample SD.", "ztest"),
-    "Z4": (12, "Chi-square test for a variance", "Test σ against σ₀ with (n − 1)S²/σ₀² ~ χ²(n − 1): which tail, the size in terms of c, the decision.", "The statistic uses S² and n − 1 degrees of freedom; 'more variable' is the right tail.", "testsize"),
+    "Z4": (12, "Chi-square test for a variance", "Test σ against σ₀ with (n − 1)S²/σ₀² ~ χ²(n − 1): which tail, the size in terms of c, the decision.", "The statistic uses S² and n − 1 degrees of freedom; 'more variable' is the right tail.", "chivar"),
     "Z5": (12, "Two-sample tests", "Compare two means with known variances (two-sample z: X̄ − Ȳ ~ N(μ₁ − μ₂, σ₁²/n₁ + σ₂²/n₂)), critical values and p-values; the F-test for two variances.", "Variances of the two means add; they never subtract.", "ztest"),
 }
 if QUIZ == "2":

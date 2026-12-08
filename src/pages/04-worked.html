@@ -3,9 +3,170 @@
     <div class="sec-head">
       <p class="eyebrow">Quiz style · step by step</p>
       <h2>Worked examples</h2>
-      <p>Each one copies the shape of a question from a past Quiz 1 or Quiz 2 paper or an assignment, with new numbers. The Quiz 2 weeks (5–8) come first. Try it first, then open the working. The red line is the slip that loses the mark.</p>
+      <p>Each one copies the shape of a question from a past Quiz 1, Quiz 2 or end-term paper or an assignment, with new numbers. The end-term weeks (9–12) come first. Try it first, then open the working. The red line is the slip that loses the mark.</p>
     </div>
     <div class="actions"><div class="left"><button class="btn" id="openAll" type="button">Open all workings</button></div></div>
+
+    <div class="wgroup"><h3>Week 9 · estimators, moments, likelihood</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W9</span><span class="tag p">Numeric</span></div>
+        <h4>A biased estimator can tie with the sample mean</h4>
+        <p class="wq">\(X_1,\dots,X_4\) are i.i.d. with mean \(\mu\) and variance 4. Compare the risks of \(T_1=\overline X\) and \(T_2=\frac{X_1+X_2+X_3+X_4}{5}\) when \(\mu=3\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(T_1\) is unbiased, so its risk is its variance: \(\frac44=1\).</div></li>
+          <li><div>\(E[T_2]=\frac45\mu\), so the bias is \(-\frac\mu5=-0.6\).</div></li>
+          <li><div>\(\mathrm{Var}(T_2)=\frac{4\cdot4}{25}=0.64\).</div></li>
+          <li><div>Risk of \(T_2\) \(=0.6^2+0.64=1\). They tie at \(\mu=3\); for smaller \(\mu\), \(T_2\) wins.</div></li>
+        </ol><p class="wans">Both risks are 1</p><p class="wtrap">Trap: calling \(T_2\) worse just because it is biased. Risk adds bias² and variance; shrinking can lower the total.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W9</span><span class="tag p">Numeric</span></div>
+        <h4>Two parameters need two moments</h4>
+        <p class="wq">A sample from Uniform\((a,b)\) has \(\frac1n\sum x_i=5\) and \(\frac1n\sum x_i^2=28\). Find the method of moments estimates of \(a\) and \(b\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Match the mean: \(\frac{a+b}2=5\), so \(a+b=10\).</div></li>
+          <li><div>Match the second moment: variance \(=28-5^2=3=\frac{(b-a)^2}{12}\), so \(b-a=6\).</div></li>
+          <li><div>Solve: \(a=2\), \(b=8\).</div></li>
+        </ol><p class="wans">a = 2, b = 8</p><p class="wtrap">Trap: setting the variance equal to 28. The second moment is \(E[X^2]\), not the variance.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W9</span><span class="tag p">Numeric</span></div>
+        <h4>MLE of λ, then of P(X = 0)</h4>
+        <p class="wq">Poisson counts 1, 3, 2, 0, 4, 2. Find the MLE of \(\lambda\) and the MLE of \(P(X=0)\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(\ln L=-n\lambda+\sum x_i\ln\lambda+\text{const}\); setting the derivative to 0 gives \(\hat\lambda=\overline x=\frac{12}6=2\).</div></li>
+          <li><div>The MLE of a function of \(\lambda\) is that function of \(\hat\lambda\): \(e^{-2}=0.1353\).</div></li>
+        </ol><p class="wans">λ̂ = 2 · P̂(X = 0) ≈ 0.135</p><p class="wtrap">Trap: using the sample proportion of zeros (1/6). That is a different estimator, not the MLE.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W9</span><span class="tag p">Numeric</span></div>
+        <h4>Uniform(0, θ): the MLE is the largest value</h4>
+        <p class="wq">A sample from Uniform\((0,\theta)\) is 2.1, 4.7, 3.3, 0.8. Find the MLE and the method of moments estimate of \(\theta\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(L(\theta)=\theta^{-4}\) when \(\theta\ge\max x_i\), and 0 otherwise.</div></li>
+          <li><div>\(\theta^{-4}\) falls as \(\theta\) grows, so take the smallest allowed value: \(\hat\theta=4.7\).</div></li>
+          <li><div>Moments: \(\frac\theta2=\overline x=2.725\), so \(\tilde\theta=5.45\).</div></li>
+        </ol><p class="wans">MLE 4.7 · MoM 5.45</p><p class="wtrap">Trap: differentiating and setting to zero. The likelihood has no turning point; the maximum is at the edge.</p></details>
+      </article>
+    </div></div>
+
+    <div class="wgroup"><h3>Week 10 · Bayesian estimation</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W10</span><span class="tag p">Numeric</span></div>
+        <h4>Beta prior, Bernoulli data: mean and mode</h4>
+        <p class="wq">\(p\) has prior Beta(2, 2). In 12 trials there are 3 successes. Find the posterior mean and the posterior mode.</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Add successes to \(\alpha\), failures to \(\beta\): Beta(5, 11).</div></li>
+          <li><div>Mean \(\frac{5}{16}=0.3125\). It is the average of the prior mean 0.5 (weight 4) and the sample proportion 0.25 (weight 12).</div></li>
+          <li><div>Mode \(\frac{5-1}{5+11-2}=\frac4{14}=0.2857\).</div></li>
+        </ol><p class="wans">0.3125 · 0.2857</p><p class="wtrap">Trap: adding the number of trials (12) to β instead of the failures (9).</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W10</span><span class="tag p">Numeric</span></div>
+        <h4>Gamma prior on a Poisson rate</h4>
+        <p class="wq">\(\lambda\) has prior Gamma(shape 2, rate 0.5). Counts 6, 9, 7 are observed. Find the posterior mean of \(\lambda\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Shape gains \(\sum x_i=22\); rate gains \(n=3\): Gamma(24, 3.5).</div></li>
+          <li><div>Mean \(\frac{24}{3.5}=6.857\).</div></li>
+        </ol><p class="wans">≈ 6.857</p><p class="wtrap">Trap: treating 0.5 as a scale. With a rate, the prior mean is 2/0.5 = 4 and the rate gains n.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W10</span><span class="tag p">Numeric</span></div>
+        <h4>Geometric data with a Beta prior</h4>
+        <p class="wq">\(p\) has prior Beta(2, 3). The numbers of trials to the first success in three runs are 4, 2, 6. Find the posterior mean of \(p\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Each run has one success, so 3 successes and \(12-3=9\) failures.</div></li>
+          <li><div>Posterior Beta(5, 12); mean \(\frac5{17}=0.2941\).</div></li>
+        </ol><p class="wans">≈ 0.294</p><p class="wtrap">Trap: adding 12 (all trials) to β. Failures are trials minus successes.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W10</span><span class="tag p">Numeric</span></div>
+        <h4>Exponential lifetimes with a Gamma prior</h4>
+        <p class="wq">\(\lambda\) has prior Gamma(shape 3, rate 6). Lifetimes 1.5, 2.5, 1, 3 are observed from Exp\((\lambda)\). Find the posterior mean of \(\lambda\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>For exponential data the shape gains \(n=4\) and the rate gains \(\sum x_i=8\): Gamma(7, 14).</div></li>
+          <li><div>Mean \(\frac7{14}=0.5\).</div></li>
+        </ol><p class="wans">0.5</p><p class="wtrap">Trap: swapping the updates with the Poisson case. Poisson: shape + Σx, rate + n. Exponential: shape + n, rate + Σx.</p></details>
+      </article>
+    </div></div>
+
+    <div class="wgroup"><h3>Week 11 · tests, size and power</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W11</span><span class="tag p">Numeric</span></div>
+        <h4>Size and power of a binomial test</h4>
+        <p class="wq">\(X\sim\)Binomial(12, p). Test \(H_0:p=0.3\) against \(H_A:p\gt0.3\), rejecting when \(X\ge6\). Find the size, and the power at \(p=0.6\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Size \(=P(X\ge6\mid p=0.3)=\sum_{k=6}^{12}\binom{12}k0.3^k0.7^{12-k}=0.1178\).</div></li>
+          <li><div>Power \(=P(X\ge6\mid p=0.6)=0.8418\).</div></li>
+        </ol><p class="wans">size ≈ 0.118 · power ≈ 0.842</p><p class="wtrap">Trap: summing from k = 7. "At least 6" includes 6.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W11</span><span class="tag p">Numeric</span></div>
+        <h4>Lower-tail critical value and power</h4>
+        <p class="wq">\(\sigma=10\), \(n=25\). Test \(H_0:\mu=60\) against \(H_A:\mu\lt60\) at size 0.05 (\(z_{0.05}=1.645\)). Find the cutoff, and the power at \(\mu=55\). Use \(F_Z(0.86)=0.8051\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>SD of \(\overline X\) is 2; reject when \(\overline X\lt60-1.645\cdot2=56.71\).</div></li>
+          <li><div>Power \(=P(\overline X\lt56.71\mid\mu=55)=F_Z\!\left(\frac{1.71}2\right)\approx F_Z(0.86)=0.805\).</div></li>
+        </ol><p class="wans">c = 56.71 · power ≈ 0.805</p><p class="wtrap">Trap: putting the cutoff above 60. The rejection region points the same way as H_A.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W11</span><span class="tag p">Numeric</span></div>
+        <h4>Two-sided p-value</h4>
+        <p class="wq">\(\sigma=6\), \(n=36\), \(\overline x=101.5\). Find the p-value for \(H_0:\mu=100\) against \(H_A:\mu\ne100\). Use \(F_Z(1.5)=0.9332\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(z=\frac{1.5}{6/6}=1.5\).</div></li>
+          <li><div>Two-sided: \(2(1-0.9332)=0.1336\). Do not reject at 5%.</div></li>
+        </ol><p class="wans">≈ 0.134</p><p class="wtrap">Trap: forgetting to double for a two-sided test (0.0668).</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W11</span><span class="tag p">Numeric</span></div>
+        <h4>Sample size for a target power</h4>
+        <p class="wq">\(\sigma=8\). A one-sided test of \(H_0:\mu=\mu_0\) at size 0.05 (\(z=1.645\)) should have power 0.8413 (\(z=1\)) when the true mean is \(\mu_0+2\). Find the smallest \(n\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>The cutoff sits 1.645 SDs above \(\mu_0\) and 1 SD below \(\mu_0+2\): \((1.645+1)\frac{8}{\sqrt n}=2\).</div></li>
+          <li><div>\(\sqrt n=10.58\), \(n=111.9\), so \(n=112\).</div></li>
+        </ol><p class="wans">n = 112</p><p class="wtrap">Trap: rounding down to 111, which falls just short of the power.</p></details>
+      </article>
+    </div></div>
+
+    <div class="wgroup"><h3>Week 12 · t, chi-square and two-sample tests</h3><div class="wgrid">
+
+      <article class="wx"><div class="wmeta"><span class="tag">W12</span><span class="tag p">Numeric</span></div>
+        <h4>One-sided t-test</h4>
+        <p class="wq">A normal sample of 10 has mean 24.6 and SD 3. Test \(H_0:\mu=23\) against \(H_A:\mu\gt23\) at 5%, with \(t_{9,0.05}=1.833\).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(t=\frac{1.6}{3/\sqrt{10}}=1.687\), with 9 degrees of freedom.</div></li>
+          <li><div>\(1.687\lt1.833\): do not reject.</div></li>
+        </ol><p class="wans">t ≈ 1.69 · do not reject</p><p class="wtrap">Trap: using z = 1.645, which would reject. With σ unknown and n = 10, use t with n − 1 df.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W12</span><span class="tag p">Numeric</span></div>
+        <h4>Two-sided chi-square test for a variance</h4>
+        <p class="wq">A normal sample of 15 has \(s^2=40\). Test \(H_0:\sigma^2=25\) against \(H_A:\sigma^2\ne25\) at 5%, with \(\chi^2_{14}\) percentiles 5.629 (2.5%) and 26.119 (97.5%).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>Statistic \(\frac{14\cdot40}{25}=22.4\).</div></li>
+          <li><div>It lies between 5.629 and 26.119: do not reject.</div></li>
+        </ol><p class="wans">22.4 · do not reject</p><p class="wtrap">Trap: dividing by n instead of using n − 1 = 14.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W12</span><span class="tag p">Numeric</span></div>
+        <h4>Two-sample z-test</h4>
+        <p class="wq">Sample 1: \(n=50\), \(\overline x=78\), \(\sigma=10\). Sample 2: \(n=40\), \(\overline x=74\), \(\sigma=8\). Test equal means at 5% (two-sided, 1.96).</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>SD of the difference \(=\sqrt{\frac{100}{50}+\frac{64}{40}}=\sqrt{3.6}=1.897\).</div></li>
+          <li><div>\(z=\frac4{1.897}=2.11\gt1.96\): reject.</div></li>
+        </ol><p class="wans">z ≈ 2.11 · reject</p><p class="wtrap">Trap: subtracting the variances. Variances of independent means add.</p></details>
+      </article>
+
+      <article class="wx"><div class="wmeta"><span class="tag">W12</span><span class="tag p">Numeric</span></div>
+        <h4>F-test for equal variances</h4>
+        <p class="wq">\(s_1^2=24\) from 11 values and \(s_2^2=8\) from 13 values. Test equal variances at 5% (two-sided), with \(F_{10,12}\) 97.5th percentile 3.37.</p>
+        <details class="wsol"><summary>Working</summary><ol class="wsteps">
+          <li><div>\(F=\frac{24}8=3\) with (10, 12) degrees of freedom.</div></li>
+          <li><div>\(3\lt3.37\): do not reject.</div></li>
+        </ol><p class="wans">F = 3 · do not reject</p><p class="wtrap">Trap: using (11, 13) degrees of freedom. Each is n − 1.</p></details>
+      </article>
+    </div></div>
 
     <div class="wgroup"><h3>Week 5 · g(X), expectations, mixed pairs</h3><div class="wgrid">
 

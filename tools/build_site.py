@@ -28,7 +28,7 @@ SCRIPTS = [
     # app
     "js/core.js",
     "js/drills/helpers.js", "js/drills/week1.js", "js/drills/week2.js", "js/drills/week3.js", "js/drills/week4.js",
-    "js/drills/week5.js", "js/drills/week6.js", "js/drills/week7.js", "js/drills/week8.js", "js/drills/week9.js", "js/drills/week10.js", "js/drills/week11.js",
+    "js/drills/week5.js", "js/drills/week6.js", "js/drills/week7.js", "js/drills/week8.js", "js/drills/week9.js", "js/drills/week10.js", "js/drills/week11.js", "js/drills/week12.js",
     "js/practice.js", "js/drills-ui.js", "js/mock.js", "js/patterns.js", "js/ga.js", "js/notes.js", "js/study.js", "js/home.js", "js/share.js",
     "js/shell.js",
 ]
