@@ -8,7 +8,7 @@ function drillGen(d) { if (!dstate.seeds[d.id]) { dstate.seeds[d.id] = newSeed()
 function renderDrillGrid() {
   const g = document.getElementById("drillgrid"); if (!g) return;
   g.innerHTML = "";
-  const groups = [["Quiz 2 focus · Weeks 5–8", DRILLS.filter(d => d.w >= 5)], ["Weeks 1–4 · Quiz 1 topics, also in Quiz 2", DRILLS.filter(d => d.w <= 4)]];
+  const groups = [["End-term focus · Weeks 9–12", DRILLS.filter(d => d.w >= 9)], ["Weeks 5–8", DRILLS.filter(d => d.w >= 5 && d.w <= 8)], ["Weeks 1–4", DRILLS.filter(d => d.w <= 4)]];
   groups.forEach(([title, list]) => { g.appendChild(el("p", "drillgroup", title)); list.forEach(d => {
     const s = drillStats(d.id);
     const b = el("button", "drillpick"); b.type = "button"; b.setAttribute("aria-pressed", String(d.id === dstate.cur));

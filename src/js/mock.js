@@ -194,7 +194,7 @@ function renderResult() {
   const used = ((exam.end || Date.now()) - exam.start) / 1000;
   tiles.append(t(s.got + "/" + s.total, "Marks"), t(s.pct + "%", "Score"), t(s.right + "/" + s.n, "Items right"), t(fmt(exam.dur ? Math.min(exam.dur, used) : used), "Time used"));
   const verdict = el("p");
-  verdict.append(el("span", "pill " + (s.pct >= 60 ? "ok" : "no"), s.pct >= 80 ? "Quiz-ready" : s.pct >= 60 ? "Good" : "Keep practising"),
+  verdict.append(el("span", "pill " + (s.pct >= 60 ? "ok" : "no"), s.pct >= 80 ? "Exam-ready" : s.pct >= 60 ? "Good" : "Keep practising"),
     document.createTextNode(s.pct >= 60 ? "  Review the misses below, then try another paper." : "  Redo the weeks with the lowest score below, then retake."));
   const wk = el("div", "tbl"), tb = document.createElement("table");
   tb.innerHTML = "<thead><tr><th>Week</th><th>Marks</th><th>Share</th></tr></thead>";

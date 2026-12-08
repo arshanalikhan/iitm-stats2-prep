@@ -88,7 +88,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stats 2 End Term Prep</title>
-<meta name="description" content="End-term prep for IIT Madras BS Statistics for Data Science II (BSMA1004): week notes, formula sheet, worked examples, past quiz pattern analysis, practice questions, number drills and timed mock quizzes for Weeks 1-8.">
+<meta name="description" content="End-term prep for IIT Madras BS Statistics for Data Science II (BSMA1004): week notes, formula sheet, worked examples, past paper pattern analysis, practice questions, number drills and timed mock quizzes for Weeks 1-8.">
 <meta name="author" content="Arshan Ali Khan">
 <link rel="canonical" href="{SITE_URL}">
 <meta property="og:type" content="website">

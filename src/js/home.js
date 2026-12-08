@@ -3,14 +3,14 @@ function renderHome() {
   const box = document.getElementById("stats"); if (!box) return;
   const done = QIDS.filter(id => store[id] && store[id].done), ok = done.filter(id => store[id].ok).length;
   const dstats = Object.values(dstate.stats || {}), mastered = DRILLS.filter(d => drillStats(d.id).best >= 3).length, dright = dstats.reduce((a, s) => a + s.right, 0);
-  const bestMock = Object.values(best).reduce((m, b) => Math.max(m, b && typeof b.got === "number" ? b.got : -1), -1);
+  const bestMock = Object.values(best).reduce((m, b) => Math.max(m, b && typeof b.got === "number" ? Math.round(b.got * 100 / (b.total || 40)) : -1), -1);   // best score as a percentage, since papers are 40 or 100 marks
   // End-term order: Weeks 9-12 first, then Weeks 5-8, the recap and Weeks 1-4
   const wk = WEEK_IDS.filter(id => reviewed[id]).length, nextWeek = ["w9", "w10", "w11", "w12", "w5", "w6", "w7", "w8", "w0", "w1", "w2", "w3", "w4"].filter(id => WEEK_IDS.includes(id)).find(id => !reviewed[id]);
   const cards = [
     { icon: "calendar-check", href: "#" + (nextWeek || curWeek), label: "Weeks reviewed", v: wk + "/" + WEEK_IDS.length, sub: nextWeek ? "next up: " + weekLabel(nextWeek) : "all done", pct: wk / WEEK_IDS.length },
     { icon: "list-checks", href: "#practice", label: "Practice", v: done.length + "/" + QS.length, sub: done.length ? Math.round(ok * 100 / done.length) + "% correct so far" : "not started yet", pct: done.length / QS.length },
     { icon: "dices", href: "#drills", label: "Drills mastered", v: mastered + "/" + DRILLS.length, sub: dright ? dright + " drill problems solved" : "3 in a row masters a drill", pct: mastered / DRILLS.length },
-    { icon: "timer", href: "#mock", label: "Best mock", v: bestMock >= 0 ? bestMock + "/40" : "—", sub: bestMock >= 0 ? (bestMock >= 32 ? "quiz-ready" : "aim for 32/40") : "no paper finished yet", pct: Math.max(0, bestMock) / 40, good: bestMock >= 32 }
+    { icon: "timer", href: "#mock", label: "Best mock", v: bestMock >= 0 ? bestMock + "%" : "—", sub: bestMock >= 0 ? (bestMock >= 80 ? "exam-ready" : "aim for 80%") : "no paper finished yet", pct: Math.max(0, bestMock) / 100, good: bestMock >= 80 }
   ];
   box.innerHTML = "";
   const Cc = 2 * Math.PI * 26, fills = [];

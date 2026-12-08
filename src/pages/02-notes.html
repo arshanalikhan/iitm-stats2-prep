@@ -67,7 +67,7 @@
       <li>Conditioning on an <b>event</b> works the same way: \(P(X=t\mid A)=P(X=t, A)/P(A)\).</li>
     </ul>
     <div class="ex"><b>Two-stage example</b>
-      <p>Pick a card. If it is a face card (12 of 52) draw 2 balls from bag A, otherwise 3 balls from bag B. \(Y\) = number of red balls. Then \(f_Y(1)=P(\text{face})\,P(Y=1\mid\text{face})+P(\text{not face})\,P(Y=1\mid\text{not face})\), each conditional being hypergeometric. This "total probability over the first stage" is a standard quiz move.</p>
+      <p>Pick a card. If it is a face card (12 of 52) draw 2 balls from bag A, otherwise 3 balls from bag B. \(Y\) = number of red balls. Then \(f_Y(1)=P(\text{face})\,P(Y=1\mid\text{face})+P(\text{not face})\,P(Y=1\mid\text{not face})\), each conditional being hypergeometric. This "total probability over the first stage" is a standard exam move.</p>
     </div>
 
     <h3>4. Poisson splitting (the most repeated idea in Week 1)</h3>
@@ -85,7 +85,7 @@
       <li><b>Joint PMF</b> \(f_{X_1X_2X_3}(t_1,t_2,t_3)=P(X_1=t_1,X_2=t_2,X_3=t_3)\), usually given as a list of rows (t₁, t₂, t₃, prob).</li>
       <li><b>Marginalise</b> by summing out the variables you do not want: \(f_{X_1X_2}(t_1,t_2)=\sum_{t_3}f_{X_1X_2X_3}(t_1,t_2,t_3)\); \(f_{X_1}(t_1)=\sum_{t_2,t_3}f(t_1,t_2,t_3)\).</li>
       <li><b>Condition</b> on any subset: \(f_{X_1\mid X_2=a,X_3=b}(t)=\dfrac{f_{X_1X_2X_3}(t,a,b)}{f_{X_2X_3}(a,b)}\); \(P(X_3=1,X_4=1\mid X_1=1,X_2=1)=\dfrac{f(1,1,1,1)}{f_{X_1X_2}(1,1)}\).</li>
-      <li><b>Chain rule</b> (any order): \(f_{X_1X_2X_3}=f_{X_1\mid X_2,X_3}\cdot f_{X_2\mid X_3}\cdot f_{X_3}\). Typical quiz item: given three of these four numbers, find the fourth.</li>
+      <li><b>Chain rule</b> (any order): \(f_{X_1X_2X_3}=f_{X_1\mid X_2,X_3}\cdot f_{X_2\mid X_3}\cdot f_{X_3}\). Typical exam item: given three of these four numbers, find the fourth.</li>
       <li>\(f_{XYZ}=f_{X\mid Y,Z}\,f_{YZ}\) is always true; \(f_{X\mid Y,Z}\,f_Y\,f_Z\) is true only under independence of Y and Z.</li>
     </ul>
     <div class="ex"><b>Chain-rule example</b>
@@ -219,7 +219,7 @@
       <li><b>Markov with a strict inequality on an integer variable:</b> \(P(X\gt 50)=P(X\ge51)\le\frac{\mu}{51}\).</li>
       <li><b>Chebyshev needs a symmetric interval around μ.</b> "Between 5 and 15" with μ = 10 means \(|X-10|\lt5\). If the interval is not symmetric, use the half-width of the largest symmetric interval inside it.</li>
       <li>"At least 130 or at most 70 heads in 200 fair tosses": μ = 100, σ² = 50, \(P(|X-100|\ge30)\le50/900=1/18\).</li>
-      <li>Chebyshev with k ≤ 1 gives a useless bound (≥ 1). The quiz still asks for it: answer 1.</li>
+      <li>Chebyshev with k ≤ 1 gives a useless bound (≥ 1). The exam still asks for it: answer 1.</li>
       <li>Find n so that a Chebyshev bound on \(P(|\bar X-\mu|\ge\varepsilon)\) is below δ: \(\frac{\sigma^2}{n\varepsilon^2}\lt\delta\) ⇒ \(n\gt\frac{\sigma^2}{\varepsilon^2\delta}\).</li>
     </ul>
   </div>
@@ -228,7 +228,7 @@
 <article class="week" id="w4">
   <div class="rail"><span class="num">04</span><span class="lecs">L4.1–L4.7<br>Continuous random variables</span></div>
   <div class="body">
-    <p class="callout"><b>Week 4 in Quiz 2.</b> It came up in 8 of the 12 past Quiz 2 papers, for 2 to 6 marks, and Weeks 5–8 use its CDFs and densities all the time, so keep it fresh.</p>
+    <p class="callout"><b>Week 4 in the end term.</b> About 5% of past end-term marks come from it directly, and Weeks 5–12 use its CDFs and densities all the time, so keep it fresh.</p>
     <h3>1. Cumulative distribution function (CDF)</h3>
     <div class="defn"><b>Definition</b><p>\(F_X(x)=P(X\le x)\) for every real x. It is non-decreasing, goes to 0 as \(x\to-\infty\), goes to 1 as \(x\to\infty\), and is right-continuous.</p></div>
     <ul class="notes">
@@ -493,7 +493,7 @@
       <li><b>Gamma(α, β):</b> PDF \(\propto x^{\alpha-1}e^{-\beta x}\) for \(x\gt0\); mean \(\frac\alpha\beta\), variance \(\frac{\alpha}{\beta^2}\). Gamma(1, β) is Exp(β); a sum of \(n\) i.i.d. Exp(β) is Gamma(n, β); a sum of independent Gamma(\(\alpha_i\), β) is Gamma(\(\sum\alpha_i\), β).</li>
       <li><b>Beta(α, β):</b> PDF \(\propto x^{\alpha-1}(1-x)^{\beta-1}\) on [0, 1]; mean \(\frac{\alpha}{\alpha+\beta}\).</li>
       <li><b>Chi-square with \(n\) degrees of freedom:</b> \(Z_1^2+\cdots+Z_n^2\) for i.i.d. standard normals; it is Gamma(\(\frac n2,\frac12\)), mean \(n\), variance \(2n\).</li>
-      <li>The quiz paper's formula file prints the gamma and beta PDFs. Past Quiz 2 papers have never asked these, so learn the facts but spend your time on MGFs and the CLT.</li>
+      <li>The exam paper's formula file prints the gamma and beta PDFs. Past Quiz 2 papers have never asked these, so learn the facts but spend your time on MGFs and the CLT.</li>
     </ul>
 
     <h3>4. Samples from a normal distribution</h3>
@@ -501,7 +501,7 @@
       <li>\(\overline X\sim\text{Normal}(\mu,\sigma^2/n)\) <b>exactly</b> (no CLT needed when the data are normal).</li>
       <li>\(\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}\), and \(\overline X\) and \(S^2\) are independent.</li>
     </ul>
-    <div class="warn"><b>Week 9 onwards</b><p>Estimation (method of moments, maximum likelihood) starts in Week 9 and is not in the Quiz 2 syllabus.</p></div>
+    <div class="warn"><b>Week 9 onwards</b><p>Estimation (method of moments, maximum likelihood) starts in Week 9: see the Week 9 notes. It carries about a quarter of the end-term marks.</p></div>
   </div>
 </article>
 

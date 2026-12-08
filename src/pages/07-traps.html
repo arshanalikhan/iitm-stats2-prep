@@ -1,13 +1,25 @@
 <section id="traps" class="page" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Read on quiz morning</p>
+      <p class="eyebrow">Read on exam morning</p>
       <h2>Last-minute traps</h2>
-      <p>Small slips that cost marks in this course, Quiz 2 topics first. Each line is a rule to apply, not a fact to recall.</p>
+      <p>Small slips that cost marks in this course, end-term weeks first. Each line is a rule to apply, not a fact to recall.</p>
     </div>
-    <h3>Quiz 2: Weeks 5–8</h3>
+    <h3>End term: Weeks 9–12</h3>
     <ul class="traps">
-      <li><b>Sample mean vs one observation:</b> Var(X̄) = σ²/n and SD(X̄) = σ/√n. Using σ² instead is the most common Quiz 2 slip, in Chebyshev and the CLT alike.</li>
+      <li><b>Risk is bias² plus variance:</b> a biased estimator can still have the smaller risk. Square the bias before adding.</li>
+      <li><b>Second moment is not the variance:</b> in the method of moments, (1/n)Σxᵢ² matches E[X²] = Var(X) + E[X]².</li>
+      <li><b>MLE at an edge:</b> for Uniform(0, θ) the likelihood has no turning point; the MLE is the largest observation.</li>
+      <li><b>Beta updates:</b> add successes to α and failures (not trials) to β. Geometric data: one success per run.</li>
+      <li><b>Gamma updates:</b> Poisson data add Σx to the shape and n to the rate; exponential data add n to the shape and Σx to the rate.</li>
+      <li><b>Size vs power:</b> size is P(reject | H₀), power is P(reject | H_A). The rejection region points the same way as H_A.</li>
+      <li><b>Two-sided p-value:</b> double the tail. Reject only when the p-value is at most α.</li>
+      <li><b>t and χ² use n − 1:</b> t has n − 1 degrees of freedom, and the variance statistic is (n − 1)S²/σ₀².</li>
+      <li><b>Two-sample tests:</b> the variances of the two means add, never subtract.</li>
+    </ul>
+    <h3>Weeks 5–8</h3>
+    <ul class="traps">
+      <li><b>Sample mean vs one observation:</b> Var(X̄) = σ²/n and SD(X̄) = σ/√n. Using σ² instead is the most common Weeks 5–8 slip, in Chebyshev and the CLT alike.</li>
       <li><b>Sum vs mean in the CLT:</b> a total has mean nμ and SD σ√n; a mean has mean μ and SD σ/√n. Standardise before you look up F_Z.</li>
       <li><b>Chebyshev "smallest n":</b> n ≥ σ²/(δc²), rounded up. c is half the width of the interval around μ.</li>
       <li><b>Variances add, even for differences:</b> Var(X₁ − X₂) = 2σ², Var(X̄₁ − X̄₂) = σ²/n₁ + σ²/n₂, Var(3X₁ − 2X₂) = 13σ².</li>

@@ -199,7 +199,7 @@ function buildFormulaePane(art, w) {
     });
     grid.appendChild(k);
   });
-  pane.append(grid, html("p", "wk-more", 'Every week on one page, with what the quiz paper prints for you: <a href="#formulas">Formula sheet →</a>'));
+  pane.append(grid, html("p", "wk-more", 'Every week on one page, with what the exam paper prints for you: <a href="#formulas">Formula sheet →</a>'));
   typeset(pane);
 }
 
@@ -267,7 +267,7 @@ function buildQuizzesPane(art, w) {
   const l1 = n >= 1 && n <= 4 ? PAT.patterns.filter(p => p.w === n).sort((a, b) => Object.keys(b.m).length - Object.keys(a.m).length) : [];
   if (l1.length) { pane.appendChild(el("h3", null, "In Quiz 1 papers")); pane.appendChild(grid(l1, PAT, 1)); }
   const idx = QS.map((q, i) => i).filter(i => QS[i].w === n);
-  pane.appendChild(el("h3", null, "Practise " + wl + " in the quiz style"));
+  pane.appendChild(el("h3", null, "Practise " + wl + " in the exam style"));
   pane.appendChild(el("p", "wk-lead", idx.length + " original questions in the shapes above, with full working. Answers given here and on the Practice page are the same record."));
   const score = el("p", "wk-score"); score.id = "wqs-" + w;
   const list = el("div", "qlist wk-qlist");
@@ -279,7 +279,7 @@ function buildQuizzesPane(art, w) {
   DRILLS.filter(d => d.w === n).forEach(d => add("#d-" + d.id, "Drill: " + d.name));
   if (n >= 1) add("#worked", "Worked examples");
   if (GA.some(g => g.w === n && g.items.length)) add("#ga" + n, "Graded assignment " + n + " notes");
-  add("#patterns", "Every past-quiz pattern");
+  add("#patterns", "Every past-paper pattern");
   pane.appendChild(more);
 }
 

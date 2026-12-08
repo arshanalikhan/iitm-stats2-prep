@@ -1,7 +1,7 @@
 /* ---------- Shell: theme, phone helpers, page routing and boot. Loaded last. ---------- */
 let currentPage = null;
 const PAGE_ORDER = ["home", "notes", "ga", "formulas", "worked", "patterns", "practice", "drills", "mock", "traps", "resources"];
-const PAGE_NAMES = { home: "Home", notes: "Week notes", ga: "Graded assignments", formulas: "Formula sheet", worked: "Worked examples", patterns: "Past quiz patterns", practice: "Practice", drills: "Number drills", mock: "Mock quizzes", traps: "Last-minute traps", resources: "Resources" };
+const PAGE_NAMES = { home: "Home", notes: "Week notes", ga: "Graded assignments", formulas: "Formula sheet", worked: "Worked examples", patterns: "Past paper patterns", practice: "Practice", drills: "Number drills", mock: "Mock papers", traps: "Last-minute traps", resources: "Resources" };
 const ALIAS = { plan: ["home", "plan"], about: ["home", "about"] };
 const MORE_PAGES = ["ga", "formulas", "worked", "patterns", "traps", "resources"];
 
